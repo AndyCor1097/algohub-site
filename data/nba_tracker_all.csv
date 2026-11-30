@@ -240,3 +240,8 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401909334,2026-11-27,Nuggets @ Jazz,120-107,Nuggets,74.1,W,Jazz,2.2,L
 401909335,2026-11-27,Pelicans @ Clippers,105-104,Clippers,57.2,L,Clippers,0.4,L
 401909336,2026-11-27,Warriors @ Trail Blazers,94-116,Trail Blazers,74.9,W,Warriors,1.0,L
+401910046,2026-11-28,Magic @ Wizards,116-91,Magic,57.0,W,Wizards,1.2,L
+401910047,2026-11-28,Nets @ Hornets,118-116,Hornets,70.5,L,Nets,0.0,W
+401910048,2026-11-28,Pacers @ Bulls,107-108,Bulls,57.6,W,Bulls,1.2,L
+401910049,2026-11-28,Thunder @ Bucks,111-119,Thunder,84.4,L,Thunder,0.9,L
+401910050,2026-11-28,76ers @ Rockets,93-131,Rockets,79.0,W,76ers,1.3,L

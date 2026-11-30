@@ -10,3 +10,5 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 2026-11-07_Leeds_Tottenham,2026-11-07,Tottenham @ Leeds,0-1,RESULT,LEAN,Leeds ML,169.0,4.4,W,1.69
 2026-11-08_CrystalPalace_Liverpool,2026-11-08,Liverpool @ Crystal Palace,3-1,RESULT,LEAN,Crystal Palace ML,415.0,3.3,L,-1.0
 2026-11-22_Hull_Brighton,2026-11-22,Brighton @ Hull,0-2,RESULT,LEAN,Hull ML,522.0,4.0,W,5.22
+2026-11-29_Sunderland_Tottenham,2026-11-29,Tottenham @ Sunderland,2-0,RESULT,PLAY,Sunderland ML,262.0,5.2,L,-1.0
+2026-11-29_Everton_Liverpool,2026-11-29,Liverpool @ Everton,1-1,RESULT,LEAN,Everton ML,333.0,3.3,L,-1.0

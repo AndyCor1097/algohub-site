@@ -49,3 +49,13 @@ game_id,date,matchup,score,proj,proj_result,actual,hit,top_score,exact,ou_lean,o
 2026-11-22_Liverpool_ManUnited,2026-11-22,Man United @ Liverpool,0-4,1.2-2.0,H,H,1,1-1,0,Over,1
 2026-11-22_Hull_Brighton,2026-11-22,Brighton @ Hull,0-2,1.4-0.9,A,H,0,1-1,0,Over,0
 2026-11-23_Brentford_Everton,2026-11-23,Everton @ Brentford,0-4,1.0-1.5,H,H,1,1-1,0,Over,1
+2026-11-27_Nott'mForest_Chelsea,2026-11-27,Chelsea @ Nott'm Forest,2-3,1.3-1.5,H,H,1,1-1,0,Over,1
+2026-11-29_Sunderland_Tottenham,2026-11-29,Tottenham @ Sunderland,2-0,1.1-1.2,A,A,1,1-1,0,Under,1
+2026-11-28_Leeds_Coventry,2026-11-28,Coventry @ Leeds,0-3,0.8-1.9,H,H,1,2-0,0,Over,1
+2026-11-28_ManUnited_Brentford,2026-11-28,Brentford @ Man United,4-0,1.5-1.6,H,A,0,1-1,0,Over,1
+2026-11-28_Ipswich_AstonVilla,2026-11-28,Aston Villa @ Ipswich,2-2,1.9-1.2,A,D,0,1-1,0,Over,1
+2026-11-29_Everton_Liverpool,2026-11-29,Liverpool @ Everton,1-1,1.4-1.1,A,D,0,1-1,1,Over,0
+2026-11-29_Brighton_Newcastle,2026-11-29,Newcastle @ Brighton,1-0,1.2-1.9,H,A,0,1-1,0,Over,0
+2026-11-29_CrystalPalace_Hull,2026-11-29,Hull @ Crystal Palace,3-2,1.1-1.2,H,A,0,1-1,0,Over,1
+2026-11-29_Fulham_Bournemouth,2026-11-29,Bournemouth @ Fulham,2-1,1.2-1.3,A,A,1,1-1,0,Over,1
+2026-11-29_Arsenal_ManCity,2026-11-29,Man City @ Arsenal,2-2,1.0-1.5,H,D,0,1-1,0,Over,1
