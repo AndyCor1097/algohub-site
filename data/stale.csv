@@ -1,1 +1,4 @@
 sport,day,game,market,bet,dk,sharp,ev,model_agrees
+nfl,2026-12-06,LAC @ TB,Spread,LAC +7.5,-110 (assumed),Novig 54%,2.6,False
+nfl,2026-12-06,CIN @ CLE,Spread,CLE +7.5,-110 (assumed),Novig 54%,2.1,False
+nfl,2026-12-06,HOU @ PIT,Spread,HOU -2.5,-110 (assumed),Novig 54%,2.1,False

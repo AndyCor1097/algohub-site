@@ -1,5 +1,5 @@
 matchup,day,market,side,model,novig_fair,novig_ask,edge,ask_qty,bid,market_id,outcome_id
-Louisiana Tech @ Georgia Southern,11/28/2026,Moneyline,Georgia Southern ML,0.619,0.58,0.59,0.029,486486,0.57,01a22471-0fa0-7c50-a208-3d87b68ac0d1,01a22471-0fa0-7c50-a208-3d99119ab51f
-Louisiana Tech @ Georgia Southern,11/28/2026,Moneyline,Louisiana Tech ML,0.381,0.42,0.43,-0.049,427500,0.41,01a22471-0fa0-7c50-a208-3d87b68ac0d1,01a22471-0fa0-7c50-a208-3da30045bc9a
-Louisiana Tech @ Georgia Southern,11/28/2026,Spread,Georgia Southern -1.5,0.5539,0.545,0.555,-0.0011,50180,0.535,01a22471-0fa1-7271-9f6c-2c8b7fdbcc98,01a22471-0fa1-7271-9f6c-2c9670615be5
-Louisiana Tech @ Georgia Southern,11/28/2026,Spread,Louisiana Tech +1.5,0.4461,0.455,0.465,-0.0189,59746,0.445,01a22471-0fa1-7271-9f6c-2c8b7fdbcc98,01a22471-0fa1-7271-9f6c-2ca670254e24
+Louisiana Tech @ Georgia Southern,11/28/2026,Moneyline,Georgia Southern ML,0.619,0.575,0.585,0.034,502021,0.565,01a22471-0fa0-7c50-a208-3d87b68ac0d1,01a22471-0fa0-7c50-a208-3d99119ab51f
+Louisiana Tech @ Georgia Southern,11/28/2026,Moneyline,Louisiana Tech ML,0.381,0.425,0.435,-0.054,964428,0.415,01a22471-0fa0-7c50-a208-3d87b68ac0d1,01a22471-0fa0-7c50-a208-3da30045bc9a
+Louisiana Tech @ Georgia Southern,11/28/2026,Spread,Georgia Southern -1.5,0.5539,0.5425,0.555,-0.0011,68108,0.53,01a22471-0fa1-7271-9f6c-2c8b7fdbcc98,01a22471-0fa1-7271-9f6c-2c9670615be5
+Louisiana Tech @ Georgia Southern,11/28/2026,Spread,Louisiana Tech +1.5,0.4461,0.4575,0.47,-0.0239,99870,0.445,01a22471-0fa1-7271-9f6c-2c8b7fdbcc98,01a22471-0fa1-7271-9f6c-2ca670254e24

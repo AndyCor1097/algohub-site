@@ -59,6 +59,8 @@ nhl,2026-11-27,UTA @ NSH,ML,LEAN,UTA ML,53%,0.8,%
 nhl,2026-11-28,ANA @ LAK,ML,LEAN,ANA ML,43%,-0.2,%
 nhl,2026-11-28,ANA @ LAK,PUCK LINE,LEAN,ANA +1.5,+1.5,-1.7,%
 nhl,2026-11-28,ANA @ LAK,TOTAL,LEAN,UNDER 6.5,6.5,-0.7,%
+nhl,2026-11-30,MTL @ UTA,ML,PLAY,UTA ML,46%,-2.3,%
+nhl,2026-11-30,MTL @ UTA,PUCK LINE,LEAN,UTA +1.5,+1.5,-1.2,%
 cbb,2026-11-20,Temple @ Middle Tennessee,ML,VALUE,Middle Tennessee ML,40%,-1.8,%
 cbb,2026-11-20,Harvard @ Holy Cross,ML,VALUE,Holy Cross ML,13%,-0.3,%
 cbb,2026-11-20,Kansas City @ Iona,ML,VALUE,Iona ML,64%,-2.3,%
@@ -90,6 +92,7 @@ cbb,2026-11-28,Hampton @ Radford,ML,VALUE,Radford ML,54%,-3.2,%
 cbb,2026-11-28,Alcorn State @ Georgia Tech,SPREAD,LEAN,Alcorn State +27.5,+26.5,1.0,pts
 cbb,2026-11-28,Wofford @ Purdue Fort Wayne,ML,VALUE,Purdue Fort Wayne ML,54%,-4.4,%
 cbb,2026-11-28,Vermont @ Colgate,ML,VALUE,Colgate ML,61%,-2.9,%
+cbb,2026-11-30,Montana @ Arizona State,SPREAD,PLAY,Montana +22.5,+21.5,1.0,pts
 nba,2026-11-10,Clippers @ Suns,SPREAD,LEAN,Clippers +3.5,+3.5,0.0,pts
 nba,2026-11-10,Clippers @ Suns,ML,VALUE,Clippers ML,38%,-3.4,%
 nba,2026-11-10,Heat @ Jazz,SPREAD,LEAN,Jazz +8.5,+8.5,0.0,pts
