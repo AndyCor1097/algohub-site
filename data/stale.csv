@@ -1,3 +1,4 @@
 sport,day,game,market,bet,dk,sharp,ev,model_agrees
-nfl,2026-12-06,JAX @ CHI,Spread,CHI -2.5,-110 (assumed),Novig 55%,5.5,False
-nfl,2026-12-06,CIN @ CLE,Spread,CLE +7.5,-110 (assumed),Novig 54%,2.1,False
+cbb,2026-12-03,Binghamton @ Le Moyne,Total,Under 147.5,147.5 (-110),Pinnacle 145.5,3.1,True
+nfl,2026-12-06,JAX @ CHI,Spread,CHI -2.5,-110 (assumed),Novig 56%,6.0,False
+nfl,2026-12-06,CIN @ CLE,Spread,CIN -6.5,-110 (assumed),Novig 54%,2.1,False

@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector
 <header class="ah-hero">
   <a href="/" class="ah-mark" aria-label="The AlgoHub home"><span>The</span>AlgoHub</a>
   <div class="ah-today"><b>Thursday, December 3</b>
-    <span>14 plays on the board across 5 sports</span></div>
+    <span>12 plays on the board across 5 sports</span></div>
 </header><section class="ah-board" aria-label="Top plays today">
   <div class="ah-slip s-low" data-sport="NFL" data-pick="OVER 43.5" data-game="KC at LA">
     <div class="ah-slip-top"><span class="ah-sport">NFL</span><span class="ah-tier">Lean</span></div>
@@ -238,8 +238,8 @@ document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector
     <div class="ah-sub">KC at LA, Thu</div>
     <div class="ah-stat"><em>+4.3</em><small>pts edge</small></div>
   </div>
-  <div class="ah-slip s-low" data-sport="CBB" data-pick="Coppin State +30.5" data-game="Coppin State at VCU">
-    <div class="ah-slip-top"><span class="ah-sport">CBB</span><span class="ah-tier">Lean</span></div>
+  <div class="ah-slip s-mid" data-sport="CBB" data-pick="Coppin State +30.5" data-game="Coppin State at VCU">
+    <div class="ah-slip-top"><span class="ah-sport">CBB</span><span class="ah-tier">Play</span></div>
     <div class="ah-pick">Coppin State +30.5<span>-110</span></div>
     <div class="ah-sub">Coppin State at VCU, 7:00 PM</div>
     <div class="ah-stat"><em>+6.4</em><small>pts edge</small></div>
@@ -252,9 +252,9 @@ document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector
   </div>
   <div class="ah-slip s-mid" data-sport="NHL" data-pick="SEA ML" data-game="DAL at SEA">
     <div class="ah-slip-top"><span class="ah-sport">NHL</span><span class="ah-tier">Play</span></div>
-    <div class="ah-pick">SEA ML<span>+178</span></div>
+    <div class="ah-pick">SEA ML<span>+182</span></div>
     <div class="ah-sub">DAL at SEA, 10:00 PM</div>
-    <div class="ah-stat"><em>+5.9</em><small>% edge</small></div>
+    <div class="ah-stat"><em>+6.3</em><small>% edge</small></div>
   </div>
   <div class="ah-slip s-low" data-sport="EPL" data-pick="Fulham ML" data-game="Fulham at Tottenham">
     <div class="ah-slip-top"><span class="ah-sport">EPL</span><span class="ah-tier">Lean</span></div>
@@ -268,27 +268,21 @@ document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector
     <div class="ah-sub">KC at LA, Thu</div>
     <div class="ah-stat"><em>+3.7</em><small>pts edge</small></div>
   </div>
-  <div class="ah-slip s-low" data-sport="CBB" data-pick="Princeton -1.5" data-game="Princeton at Vermont">
-    <div class="ah-slip-top"><span class="ah-sport">CBB</span><span class="ah-tier">Lean</span></div>
-    <div class="ah-pick">Princeton -1.5<span>-110</span></div>
-    <div class="ah-sub">Princeton at Vermont, 6:00 PM</div>
-    <div class="ah-stat"><em>+5.4</em><small>pts edge</small></div>
-  </div>
-  <div class="ah-slip s-low" data-sport="NBA" data-pick="OVER 231.5" data-game="Wizards at Heat">
+  <div class="ah-slip s-low" data-sport="NBA" data-pick="OVER 230.5" data-game="Wizards at Heat">
     <div class="ah-slip-top"><span class="ah-sport">NBA</span><span class="ah-tier">Lean</span></div>
-    <div class="ah-pick">OVER 231.5<span>-110</span></div>
+    <div class="ah-pick">OVER 230.5<span>-110</span></div>
     <div class="ah-sub">Wizards at Heat, 7:30 PM</div>
-    <div class="ah-stat"><em>+2.1</em><small>pts edge</small></div>
+    <div class="ah-stat"><em>+2.5</em><small>pts edge</small></div>
   </div>
-  <div class="ah-slip s-low" data-sport="NHL" data-pick="SEA +1.5" data-game="DAL at SEA">
-    <div class="ah-slip-top"><span class="ah-sport">NHL</span><span class="ah-tier">Lean</span></div>
-    <div class="ah-pick">SEA +1.5<span>-147</span></div>
-    <div class="ah-sub">DAL at SEA, 10:00 PM</div>
-    <div class="ah-stat"><em>+5.7</em><small>% edge</small></div>
+  <div class="ah-slip s-mid" data-sport="NHL" data-pick="NJD ML" data-game="NJD at OTT">
+    <div class="ah-slip-top"><span class="ah-sport">NHL</span><span class="ah-tier">Play</span></div>
+    <div class="ah-pick">NJD ML<span>+130</span></div>
+    <div class="ah-sub">NJD at OTT, 7:00 PM</div>
+    <div class="ah-stat"><em>+6.0</em><small>% edge</small></div>
   </div></section>
 <nav class="sports" aria-label="Sports"><a href="/nfl/" class="live">NFL</a><a href="/cfb/" class="">CFB</a><a href="/cbb/" class="live">CBB</a><a href="/nba/" class="live" aria-current=page>NBA</a><a href="/nhl/" class="live">NHL</a><a href="/epl/" class="live">Premier League</a><a href="/mlb/" class="">MLB</a><a href="/hr/" class="">Home Runs</a><a href="/golf/" class="">Golf</a></nav>
-<main><div class="bar"><div class="panes" role="tablist"><button role="tab" data-p="p-cards" aria-selected="true">Cards</button><button role="tab" data-p="p-bestbets" aria-selected="false">Best bets</button><button role="tab" data-p="p-props" aria-selected="false">Props</button><button role="tab" data-p="p-record" aria-selected="false">Record</button></div><label class="slate">Slate <select onchange="location=this.value" aria-label="Pick a slate"><option value="/nba/2026-12-03.html">Thu Dec 3</option><option value="/nba/2026-12-02.html">Wed Dec 2</option><option value="/nba/2026-12-01.html">Tue Dec 1</option><option value="/nba/2026-11-30.html">Mon Nov 30</option><option value="/nba/2026-11-28.html">Sat Nov 28</option><option value="/nba/2026-11-27.html">Fri Nov 27</option><option value="/nba/2026-11-25.html">Wed Nov 25</option><option value="/nba/2026-11-24.html" selected>Tue Nov 24</option><option value="/nba/2026-11-23.html">Mon Nov 23</option><option value="/nba/2026-11-22.html">Sun Nov 22</option><option value="/nba/2026-11-21.html">Sat Nov 21</option><option value="/nba/2026-11-20.html">Fri Nov 20</option><option value="/nba/2026-11-19.html">Thu Nov 19</option><option value="/nba/2026-11-18.html">Wed Nov 18</option></select></label></div><details class="mu"><summary><b>How plays work</b><span>edge needed for each tier</span></summary><div style="padding:10px 14px 14px"><p class="note" style="margin:0 0 8px">Edge = how far our number is from the market. Under the LEAN cutoff the card says NO PLAY: the model has a side, but not enough to bet.</p><ul style="margin:0;padding-left:18px;line-height:1.7"><li><b>Spread:</b> LEAN 1.5+ pts · PLAY 2.5+ · HAMMER 3.5+</li><li><b>Total:</b> LEAN 2+ pts · PLAY 3+ · HAMMER 4.5+</li><li><b>Moneyline value:</b> win % 4+ pts over the no-vig line</li><li><b>Player props:</b> LEAN 3+ pts over the price&#x27;s break-even · PLAY 5+ · HAMMER 7+</li></ul></div></details><section class="pane" id="p-cards"><p class="note">No new slate yet. This is the last run (Tue Nov 24).</p><iframe class="cards" src="/cards/nba_2026-11-24.html" title="NBA cards" loading="lazy" onload="fit(this)"></iframe></section><section class="pane" id="p-bestbets" hidden><p class="hint"><b>How it works:</b> opponent-adjusted offense, defense and pace for every team, rebuilt every morning, then blended with the sharp line (the market knows injuries first). Edge = points vs the line after that blend. First week of the season: LEAN max while the ratings lean on last year.</p><div class="tiles"><div class="tile"><small>Hammers</small><b>0</b></div><div class="tile"><small>Plays</small><b>1</b></div><div class="tile"><small>Leans</small><b>1</b></div></div><div class="mfilt" id="mf93565972"><div class="mf-btns" role="group" aria-label="Filter by market"><button class="on" data-v="">All</button><button data-v="Spread">Spread <small>1</small></button><button data-v="Total">Total <small>1</small></button></div><div class="tbl"><table><thead><tr><th>Time</th><th>Matchup</th><th>Market</th><th>Pick</th><th>Tier</th><th>Edge</th><th>Book</th><th>Model</th></tr></thead><tbody><tr><td>7:00 PM</td><td>Pistons @ Magic</td><td>Total</td><td>OVER 212.5</td><td><span class="tg tg-2">Play</span></td><td>3.9</td><td>212.5</td><td>216.4</td></tr><tr><td>10:00 PM</td><td>Mavericks @ Nuggets</td><td>Spread</td><td>Mavericks +8.5</td><td><span class="tg tg-1">Lean</span></td><td>1.5</td><td>-8.5</td><td>-7.0</td></tr></tbody></table></div></div>
-<script>(function(){const w=document.getElementById('mf93565972');w.querySelectorAll('.mf-btns button').forEach(b=>b.onclick=()=>{
+<main><div class="bar"><div class="panes" role="tablist"><button role="tab" data-p="p-cards" aria-selected="true">Cards</button><button role="tab" data-p="p-bestbets" aria-selected="false">Best bets</button><button role="tab" data-p="p-props" aria-selected="false">Props</button><button role="tab" data-p="p-record" aria-selected="false">Record</button></div><label class="slate">Slate <select onchange="location=this.value" aria-label="Pick a slate"><option value="/nba/2026-12-03.html">Thu Dec 3</option><option value="/nba/2026-12-02.html">Wed Dec 2</option><option value="/nba/2026-12-01.html">Tue Dec 1</option><option value="/nba/2026-11-30.html">Mon Nov 30</option><option value="/nba/2026-11-28.html">Sat Nov 28</option><option value="/nba/2026-11-27.html">Fri Nov 27</option><option value="/nba/2026-11-25.html">Wed Nov 25</option><option value="/nba/2026-11-24.html" selected>Tue Nov 24</option><option value="/nba/2026-11-23.html">Mon Nov 23</option><option value="/nba/2026-11-22.html">Sun Nov 22</option><option value="/nba/2026-11-21.html">Sat Nov 21</option><option value="/nba/2026-11-20.html">Fri Nov 20</option><option value="/nba/2026-11-19.html">Thu Nov 19</option><option value="/nba/2026-11-18.html">Wed Nov 18</option></select></label></div><details class="mu"><summary><b>How plays work</b><span>edge needed for each tier</span></summary><div style="padding:10px 14px 14px"><p class="note" style="margin:0 0 8px">Edge = how far our number is from the market. Under the LEAN cutoff the card says NO PLAY: the model has a side, but not enough to bet.</p><ul style="margin:0;padding-left:18px;line-height:1.7"><li><b>Spread:</b> LEAN 1.5+ pts · PLAY 2.5+ · HAMMER 3.5+</li><li><b>Total:</b> LEAN 2+ pts · PLAY 3+ · HAMMER 4.5+</li><li><b>Moneyline value:</b> win % 4+ pts over the no-vig line</li><li><b>Player props:</b> LEAN 3+ pts over the price&#x27;s break-even · PLAY 5+ · HAMMER 7+</li></ul></div></details><section class="pane" id="p-cards"><p class="note">No new slate yet. This is the last run (Tue Nov 24).</p><iframe class="cards" src="/cards/nba_2026-11-24.html" title="NBA cards" loading="lazy" onload="fit(this)"></iframe></section><section class="pane" id="p-bestbets" hidden><p class="hint"><b>How it works:</b> opponent-adjusted offense, defense and pace for every team, rebuilt every morning, then blended with the sharp line (the market knows injuries first). Edge = points vs the line after that blend. First week of the season: LEAN max while the ratings lean on last year.</p><div class="tiles"><div class="tile"><small>Hammers</small><b>0</b></div><div class="tile"><small>Plays</small><b>1</b></div><div class="tile"><small>Leans</small><b>1</b></div></div><div class="mfilt" id="mf9368387"><div class="mf-btns" role="group" aria-label="Filter by market"><button class="on" data-v="">All</button><button data-v="Spread">Spread <small>1</small></button><button data-v="Total">Total <small>1</small></button></div><div class="tbl"><table><thead><tr><th>Time</th><th>Matchup</th><th>Market</th><th>Pick</th><th>Tier</th><th>Edge</th><th>Book</th><th>Model</th></tr></thead><tbody><tr><td>7:00 PM</td><td>Pistons @ Magic</td><td>Total</td><td>OVER 212.5</td><td><span class="tg tg-2">Play</span></td><td>3.9</td><td>212.5</td><td>216.4</td></tr><tr><td>10:00 PM</td><td>Mavericks @ Nuggets</td><td>Spread</td><td>Mavericks +8.5</td><td><span class="tg tg-1">Lean</span></td><td>1.5</td><td>-8.5</td><td>-7.0</td></tr></tbody></table></div></div>
+<script>(function(){const w=document.getElementById('mf9368387');w.querySelectorAll('.mf-btns button').forEach(b=>b.onclick=()=>{
 w.querySelectorAll('.mf-btns button').forEach(x=>x.classList.toggle('on',x===b));const v=b.dataset.v;
 w.querySelectorAll('tbody tr').forEach(tr=>{const c=tr.children[2];tr.hidden=!!v&&(!c||c.textContent!==v);});});})();</script></section><section class="pane" id="p-props" hidden><p class="note">Props for this slate aren&#x27;t priced yet.</p></section><section class="pane" id="p-record" hidden><div class="tiles"><div class="tile"><small>Record</small><b>54-65-0</b></div><div class="tile"><small>Win rate</small><b>45.4%</b></div><div class="tile"><small>Units</small><b>-11.13</b></div><div class="tile"><small>ROI</small><b>-9.4%</b></div></div><figure class="chart"><figcaption>Units over the season, -11.13 so far</figcaption>
 <svg viewBox="0 0 900 220" role="img" aria-label="Cumulative units, now -11.13">
@@ -309,7 +303,7 @@ document.querySelectorAll('.panes button').forEach(b=>b.onclick=()=>{
 const h=location.hash.slice(1); const hb=h&&document.querySelector('.panes button[data-p="'+h+'"]'); if(hb) hb.click();
 </script><script>
 (function(){
-const PICKS=[{"sport": "NFL", "pick": "LA +1.5", "game": "KC at LA"}, {"sport": "NFL", "pick": "OVER 43.5", "game": "KC at LA"}, {"sport": "CBB", "pick": "Princeton -1.5", "game": "Princeton at Vermont"}, {"sport": "CBB", "pick": "Coppin State +30.5", "game": "Coppin State at VCU"}, {"sport": "NBA", "pick": "OVER 231.5", "game": "Wizards at Heat"}, {"sport": "NBA", "pick": "OVER 236.5", "game": "Cavaliers at Bulls"}, {"sport": "NHL", "pick": "NJD ML", "game": "NJD at OTT"}, {"sport": "NHL", "pick": "NJD +1.5", "game": "NJD at OTT"}, {"sport": "NHL", "pick": "CHI ML", "game": "CHI at NSH"}, {"sport": "NHL", "pick": "CGY ML", "game": "BUF at CGY"}, {"sport": "NHL", "pick": "SEA ML", "game": "DAL at SEA"}, {"sport": "NHL", "pick": "SEA +1.5", "game": "DAL at SEA"}, {"sport": "NHL", "pick": "UNDER 6.5", "game": "UTA at VGK"}, {"sport": "EPL", "pick": "Fulham ML", "game": "Fulham at Tottenham"}], SP={"CBB": ["basketball/mens-college-basketball", "&groups=50&limit=400"], "EPL": ["soccer/eng.1", ""], "NBA": ["basketball/nba", ""], "NFL": ["football/nfl", ""], "NHL": ["hockey/nhl", ""]};
+const PICKS=[{"sport": "NFL", "pick": "LA +1.5", "game": "KC at LA"}, {"sport": "NFL", "pick": "OVER 43.5", "game": "KC at LA"}, {"sport": "CBB", "pick": "Coppin State +30.5", "game": "Coppin State at VCU"}, {"sport": "NBA", "pick": "OVER 230.5", "game": "Wizards at Heat"}, {"sport": "NBA", "pick": "OVER 236.5", "game": "Cavaliers at Bulls"}, {"sport": "NHL", "pick": "NJD ML", "game": "NJD at OTT"}, {"sport": "NHL", "pick": "NJD +1.5", "game": "NJD at OTT"}, {"sport": "NHL", "pick": "CHI ML", "game": "CHI at NSH"}, {"sport": "NHL", "pick": "CGY ML", "game": "BUF at CGY"}, {"sport": "NHL", "pick": "SEA ML", "game": "DAL at SEA"}, {"sport": "NHL", "pick": "SEA +1.5", "game": "DAL at SEA"}, {"sport": "EPL", "pick": "Fulham ML", "game": "Fulham at Tottenham"}], SP={"CBB": ["basketball/mens-college-basketball", "&groups=50&limit=400"], "EPL": ["soccer/eng.1", ""], "NBA": ["basketball/nba", ""], "NFL": ["football/nfl", ""], "NHL": ["hockey/nhl", ""]};
 const ALIAS={NHL:{TBL:'TB',NJD:'NJ',SJS:'SJ',LAK:'LA',UTA:'UTAH'},MLB:{CWS:'CHW',TBR:'TB',KCR:'KC',SDP:'SD',SFG:'SF',WSN:'WSH'},NFL:{LA:'LAR',WAS:'WSH'},EPL:{'Man United':'Manchester United','Man City':'Manchester City',"Nott'm Forest":'Nottingham Forest',Wolves:'Wolverhampton Wanderers'}};
 const norm=s=>(s||'').toLowerCase().replace(/&/g,'and').replace(/\bstate\b/g,'st').replace(/\bsaint\b/g,'st').replace(/[^a-z0-9]/g,'');
 const keys=t=>[t.abbreviation,t.displayName,t.shortDisplayName,t.location,t.nickname,(t.location||'')+' '+(t.name||'')].filter(Boolean).map(norm);

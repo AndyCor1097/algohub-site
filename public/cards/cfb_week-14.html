@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TheCFBAlgo Week 14</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e13;--card:#12161d;--card2:#171c25;--line:#222a35;--tx:#e6edf3;--mu:#7d8590;
+--lean:#58a6ff;--edge:#3fb950;--strong:#f2b134;--neg:#f85149}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.4 Inter,system-ui,sans-serif;padding:28px 16px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+.proj,.cols span,.top h1,.wplab,.pick{font-family:"Barlow Condensed",sans-serif}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.top .k{color:var(--mu);font-size:12px;letter-spacing:.18em;font-weight:600}
+.top h1{font-size:44px;font-weight:800;letter-spacing:.02em;line-height:1}
+.stats{display:flex;gap:22px} .stats div{text-align:right} .stats small{display:block;color:var(--mu);font-size:11px;letter-spacing:.14em}
+.stats b{font-size:30px} .stats .s b{color:var(--strong)} .stats .p b{color:var(--edge)}
+.tabs{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--mu);padding:7px 14px;border-radius:999px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer}
+.tabs button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
+.dayhead h2{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.16em} .dayhead span{color:var(--mu);font-size:11px;letter-spacing:.14em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;border-top:3px solid var(--line)}
+.card.b-lean{border-top-color:var(--lean)} .card.b-edge{border-top-color:var(--edge)}
+.card.b-strong{border-top-color:var(--strong);box-shadow:0 0 0 1px rgba(242,177,52,.25),0 8px 30px rgba(242,177,52,.08)}
+.meta{display:flex;justify-content:space-between;gap:10px;padding:11px 16px;color:var(--mu);font-size:11px;letter-spacing:.08em;border-bottom:1px solid var(--line)}
+.teams{display:flex;align-items:center;gap:8px;padding:12px 16px}
+.team{flex:1;min-width:0} .team.fav .tname b{color:var(--tx)} .team.fav .proj{color:var(--tx)}
+.tname b{display:block;font-size:15px;font-weight:600;color:var(--mu)} .tname small{color:var(--mu);font-size:11px;opacity:.7}
+.proj{font-size:36px;font-weight:700;color:var(--mu);font-family:"Barlow Condensed",sans-serif;line-height:1}
+.wx{margin:0 16px 14px;display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mu);font-size:11px;letter-spacing:.06em}
+.wx.windy{color:#58a6ff;border-color:#58a6ff}
+.at{color:var(--mu);font-size:12px;letter-spacing:.1em;font-weight:600;flex:none;padding:0 4px}
+.wp{padding:6px 16px 14px} .wplab{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:6px}
+.wplab .cap{color:var(--mu);font:600 10px Inter,system-ui,sans-serif;letter-spacing:.16em;align-self:center}
+.wpbar{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px;background:var(--line)} .wpbar i{display:block;height:100%}
+.mkt{border-top:1px solid var(--line);padding:12px 16px;background:var(--card2)}
+.mlabel{color:var(--mu);font:600 10px Inter,system-ui,sans-serif;letter-spacing:.18em;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px} .cols small{display:block;color:var(--mu);font-size:10px;letter-spacing:.14em}
+.cols span{font-size:20px;font-weight:700} .edge span{color:var(--mu)} .edge.hot span{color:var(--tx);font-size:26px}
+.pick{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;letter-spacing:.02em}
+.pick .tier{font:800 11px Inter,system-ui,sans-serif;letter-spacing:.14em;padding:4px 8px;border-radius:6px;color:#0b0e13}
+.t-lean .tier{background:var(--lean)} .t-edge .tier{background:var(--edge)} .t-strong .tier{background:var(--strong)}
+.pin{font:800 10px Inter,system-ui,sans-serif;letter-spacing:.12em;color:#8b949e;margin-top:6px} .pin.up{color:#3fb950} .pin.down{color:#f85149}
+.t-strong{color:var(--strong)} .pick.none{color:#4b535d;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.16em}
+.foot{color:var(--mu);font-size:11px;margin-top:30px;letter-spacing:.06em}
+.hide{display:none}
+.tabs .conf{background:transparent;border:1px solid var(--line);color:var(--tx);padding:7px 12px;border-radius:999px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer}
+.tabs .conf option{background:var(--card);color:var(--tx)}
+</style></head><body><div class="wrap">
+  <div class="top">
+    <div><div class="k">THE ALGOHUB · CFB GAME ALGO · 2026</div><h1>WEEK 14</h1></div>
+    <div class="stats">
+      <div><small>GAMES</small><b>9</b></div>
+      <div class="p"><small>PLAYS</small><b>5</b></div>
+      <div class="s"><small>STRONG</small><b>0</b></div>
+      <div><small>UPDATED</small><b style="font-size:18px">2026-12-03</b></div>
+    </div>
+  </div>
+  <div class="tabs"><button class="on" data-f="all">ALL</button><button data-f="plays">PLAYS ONLY</button><button data-f="FRI">FRI</button><button data-f="SAT">SAT</button><select class="conf" aria-label="Filter by conference"><option value="">ALL CONFERENCES</option><option value="ACC">ACC</option><option value="American Athletic">AMERICAN ATHLETIC</option><option value="Big 12">BIG 12</option><option value="Big Ten">BIG TEN</option><option value="Conference USA">CONFERENCE USA</option><option value="Mid-American">MID-AMERICAN</option><option value="Pac-12">PAC-12</option><option value="SEC">SEC</option><option value="Sun Belt">SUN BELT</option></select></div>
+  
+  <section class="day" data-day="FRI">
+    <div class="dayhead"><h2>FRIDAY, DECEMBER 4</h2><span>4 GAMES</span></div>
+    <div class="grid">
+    <article class="card b-lean" data-day="FRI" data-play="1" data-rank="1" data-conf="Conference USA|Conference USA">
+      <header class="meta"><span>FRI · Wk14 · 7:00 PM ET</span><span>Liberty vs Jacksonville State</span></header>
+      <div class="teams">
+        <div class="team ">
+          <div class="tname"><b>Jacksonville State</b><small>ELO 1497</small></div>
+          <div class="proj">18</div>
+        </div>
+        <div class="at">@</div>
+        <div class="team fav">
+          <div class="tname"><b>Liberty</b><small>ELO 1819</small></div>
+          <div class="proj">34</div>
+        </div>
+      </div>
+      
+      <div class="wp">
+        <div class="wplab"><span>Jacksonville State 10%</span><span class="cap">WIN PROB</span><span>Liberty 90%</span></div>
+        <div class="wpbar"><i style="width:10.0%;background:#58a6ff"></i><i style="width:90.0%;background:#3fb950"></i></div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">SPREAD</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>-13.5</span></div>
+          <div><small>MODEL</small><span>+16.5</span></div>
+          <div class="edge hot"><small>EDGE</small><span>3.0</span></div>
+        </div>
+        <div class="pick t-lean"><span class="tier">LEAN</span>HOME 3.0</div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">TOTAL</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>51.5</span></div>
+          <div><small>MODEL</small><span>52.0</span></div>
+          <div class="edge "><small>EDGE</small><span>0.5</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      
+    </article>
+    <article class="card b-edge" data-day="FRI" data-play="1" data-rank="2" data-conf="Sun Belt|Sun Belt">
+      <header class="meta"><span>FRI · Wk14 · 8:00 PM ET</span><span>Georgia Southern vs Louisiana Tech</span></header>
+      <div class="teams">
+        <div class="team ">
+          <div class="tname"><b>Louisiana Tech</b><small>ELO 1549</small></div>
+          <div class="proj">20</div>
+        </div>
+        <div class="at">@</div>
+        <div class="team fav">
+          <div class="tname"><b>Georgia Southern</b><small>ELO 1723</small></div>
+          <div class="proj">31</div>
+        </div>
+      </div>
+      
+      <div class="wp">
+        <div class="wplab"><span>Louisiana Tech 19%</span><span class="cap">WIN PROB</span><span>Georgia Southern 80%</span></div>
+        <div class="wpbar"><i style="width:19.5%;background:#58a6ff"></i><i style="width:80.5%;background:#3fb950"></i></div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">SPREAD</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>-3.0</span></div>
+          <div><small>MODEL</small><span>+10.7</span></div>
+          <div class="edge hot"><small>EDGE</small><span>7.7</span></div>
+        </div>
+        <div class="pick t-edge"><span class="tier">EDGE</span>HOME 7.7</div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">TOTAL</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>51.5</span></div>
+          <div><small>MODEL</small><span>51.0</span></div>
+          <div class="edge "><small>EDGE</small><span>-0.5</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      
+    </article>
+    <article class="card b-none" data-day="FRI" data-play="0" data-rank="0" data-conf="Pac-12|Pac-12">
+      <header class="meta"><span>FRI · Wk14 · 9:00 PM ET</span><span>Boise State vs San Diego State</span></header>
+      <div class="teams">
+        <div class="team ">
+          <div class="tname"><b>San Diego State</b><small>ELO 1342</small></div>
+          <div class="proj">19</div>
+        </div>
+        <div class="at">@</div>
+        <div class="team fav">
+          <div class="tname"><b>Boise State</b><small>ELO 1676</small></div>
+          <div class="proj">39</div>
+        </div>
+      </div>
+      
+      <div class="wp">
+        <div class="wplab"><span>San Diego State 7%</span><span class="cap">WIN PROB</span><span>Boise State 93%</span></div>
+        <div class="wpbar"><i style="width:6.8%;background:#58a6ff"></i><i style="width:93.2%;background:#3fb950"></i></div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">SPREAD</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>-17.5</span></div>
+          <div><small>MODEL</small><span>+19.6</span></div>
+          <div class="edge "><small>EDGE</small><span>2.1</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div><div class="pin up">PINNACLE DISAGREES</div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">TOTAL</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>57.5</span></div>
+          <div><small>MODEL</small><span>58.0</span></div>
+          <div class="edge "><small>EDGE</small><span>0.5</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      
+    </article>
+    <article class="card b-none" data-day="FRI" data-play="0" data-rank="0" data-conf="Big 12|Big 12">
+      <header class="meta"><span>FRI · Wk14 · 9:00 PM ET</span><span>Utah vs Texas Tech · NEUTRAL</span></header>
+      <div class="teams">
+        <div class="team ">
+          <div class="tname"><b>Texas Tech</b><small>ELO 1890</small></div>
+          <div class="proj">29</div>
+        </div>
+        <div class="at">@</div>
+        <div class="team fav">
+          <div class="tname"><b>Utah</b><small>ELO 1936</small></div>
+          <div class="proj">33</div>
+        </div>
+      </div>
+      
+      <div class="wp">
+        <div class="wplab"><span>Texas Tech 36%</span><span class="cap">WIN PROB</span><span>Utah 64%</span></div>
+        <div class="wpbar"><i style="width:36.4%;background:#58a6ff"></i><i style="width:63.6%;background:#3fb950"></i></div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">SPREAD</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>-2.5</span></div>
+          <div><small>MODEL</small><span>+4.2</span></div>
+          <div class="edge "><small>EDGE</small><span>1.7</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">TOTAL</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>61.5</span></div>
+          <div><small>MODEL</small><span>62.0</span></div>
+          <div class="edge "><small>EDGE</small><span>0.5</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      <div class="wx">DOME</div>
+    </article></div>
+  </section>
+  <section class="day" data-day="SAT">
+    <div class="dayhead"><h2>SATURDAY, DECEMBER 5</h2><span>5 GAMES</span></div>
+    <div class="grid">
+    <article class="card b-edge" data-day="SAT" data-play="1" data-rank="2" data-conf="Mid-American|Mid-American">
+      <header class="meta"><span>SAT · Wk14 · 1:00 PM ET</span><span>Buffalo vs Toledo · NEUTRAL</span></header>
+      <div class="teams">
+        <div class="team fav">
+          <div class="tname"><b>Toledo</b><small>ELO 1552</small></div>
+          <div class="proj">26</div>
+        </div>
+        <div class="at">@</div>
+        <div class="team ">
+          <div class="tname"><b>Buffalo</b><small>ELO 1399</small></div>
+          <div class="proj">23</div>
+        </div>
+      </div>
+      
+      <div class="wp">
+        <div class="wplab"><span>Toledo 60%</span><span class="cap">WIN PROB</span><span>Buffalo 40%</span></div>
+        <div class="wpbar"><i style="width:60.2%;background:#58a6ff"></i><i style="width:39.8%;background:#3fb950"></i></div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">SPREAD</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>+7.5</span></div>
+          <div><small>MODEL</small><span>-3.1</span></div>
+          <div class="edge hot"><small>EDGE</small><span>4.4</span></div>
+        </div>
+        <div class="pick t-edge"><span class="tier">EDGE</span>HOME 4.4</div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">TOTAL</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>48.5</span></div>
+          <div><small>MODEL</small><span>49.0</span></div>
+          <div class="edge "><small>EDGE</small><span>0.5</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      <div class="wx">DOME</div>
+    </article>
+    <article class="card b-none" data-day="SAT" data-play="0" data-rank="0" data-conf="ACC|ACC">
+      <header class="meta"><span>SAT · Wk14 · 1:00 PM ET</span><span>Miami vs Wake Forest · NEUTRAL</span></header>
+      <div class="teams">
+        <div class="team ">
+          <div class="tname"><b>Wake Forest</b><small>ELO 2016</small></div>
+          <div class="proj">27</div>
+        </div>
+        <div class="at">@</div>
+        <div class="team fav">
+          <div class="tname"><b>Miami</b><small>ELO 1999</small></div>
+          <div class="proj">30</div>
+        </div>
+      </div>
+      
+      <div class="wp">
+        <div class="wplab"><span>Wake Forest 40%</span><span class="cap">WIN PROB</span><span>Miami 60%</span></div>
+        <div class="wpbar"><i style="width:40.3%;background:#58a6ff"></i><i style="width:59.7%;background:#3fb950"></i></div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">SPREAD</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>-3.0</span></div>
+          <div><small>MODEL</small><span>+3.0</span></div>
+          <div class="edge "><small>EDGE</small><span>-0.0</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">TOTAL</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>56.5</span></div>
+          <div><small>MODEL</small><span>57.0</span></div>
+          <div class="edge "><small>EDGE</small><span>0.5</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      
+    </article>
+    <article class="card b-lean" data-day="SAT" data-play="1" data-rank="1" data-conf="SEC|SEC">
+      <header class="meta"><span>SAT · Wk14 · 5:00 PM ET</span><span>Georgia vs Texas · NEUTRAL</span></header>
+      <div class="teams">
+        <div class="team ">
+          <div class="tname"><b>Texas</b><small>ELO 2017</small></div>
+          <div class="proj">15</div>
+        </div>
+        <div class="at">@</div>
+        <div class="team fav">
+          <div class="tname"><b>Georgia</b><small>ELO 2266</small></div>
+          <div class="proj">28</div>
+        </div>
+      </div>
+      
+      <div class="wp">
+        <div class="wplab"><span>Texas 15%</span><span class="cap">WIN PROB</span><span>Georgia 85%</span></div>
+        <div class="wpbar"><i style="width:15.0%;background:#58a6ff"></i><i style="width:85.0%;background:#3fb950"></i></div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">SPREAD</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>-8.5</span></div>
+          <div><small>MODEL</small><span>+13.0</span></div>
+          <div class="edge hot"><small>EDGE</small><span>4.5</span></div>
+        </div>
+        <div class="pick t-lean"><span class="tier">LEAN</span>HOME 4.5</div><div class="pin up">PINNACLE DISAGREES</div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">TOTAL</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>43.5</span></div>
+          <div><small>MODEL</small><span>43.0</span></div>
+          <div class="edge "><small>EDGE</small><span>-0.5</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      <div class="wx">DOME</div>
+    </article>
+    <article class="card b-none" data-day="SAT" data-play="0" data-rank="0" data-conf="Big Ten|Big Ten">
+      <header class="meta"><span>SAT · Wk14 · 9:00 PM ET</span><span>UCLA vs Indiana · NEUTRAL</span></header>
+      <div class="teams">
+        <div class="team fav">
+          <div class="tname"><b>Indiana</b><small>ELO 2052</small></div>
+          <div class="proj">26</div>
+        </div>
+        <div class="at">@</div>
+        <div class="team ">
+          <div class="tname"><b>UCLA</b><small>ELO 1657</small></div>
+          <div class="proj">12</div>
+        </div>
+      </div>
+      
+      <div class="wp">
+        <div class="wplab"><span>Indiana 87%</span><span class="cap">WIN PROB</span><span>UCLA 13%</span></div>
+        <div class="wpbar"><i style="width:87.0%;background:#58a6ff"></i><i style="width:13.0%;background:#3fb950"></i></div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">SPREAD</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>+14.5</span></div>
+          <div><small>MODEL</small><span>-14.2</span></div>
+          <div class="edge "><small>EDGE</small><span>0.3</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">TOTAL</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>38.5</span></div>
+          <div><small>MODEL</small><span>38.0</span></div>
+          <div class="edge "><small>EDGE</small><span>-0.5</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      <div class="wx">DOME</div>
+    </article>
+    <article class="card b-edge" data-day="SAT" data-play="1" data-rank="2" data-conf="American Athletic|American Athletic">
+      <header class="meta"><span>SAT · Wk14 · 9:00 PM ET</span><span>UTSA vs North Texas</span></header>
+      <div class="teams">
+        <div class="team ">
+          <div class="tname"><b>North Texas</b><small>ELO 1615</small></div>
+          <div class="proj">26</div>
+        </div>
+        <div class="at">@</div>
+        <div class="team fav">
+          <div class="tname"><b>UTSA</b><small>ELO 1531</small></div>
+          <div class="proj">28</div>
+        </div>
+      </div>
+      
+      <div class="wp">
+        <div class="wplab"><span>North Texas 43%</span><span class="cap">WIN PROB</span><span>UTSA 57%</span></div>
+        <div class="wpbar"><i style="width:43.1%;background:#58a6ff"></i><i style="width:56.9%;background:#3fb950"></i></div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">SPREAD</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>-6.5</span></div>
+          <div><small>MODEL</small><span>+2.1</span></div>
+          <div class="edge hot"><small>EDGE</small><span>-4.4</span></div>
+        </div>
+        <div class="pick t-edge"><span class="tier">EDGE</span>AWAY 4.4</div>
+      </div>
+      
+      <div class="mkt">
+        <div class="mlabel">TOTAL</div>
+        <div class="cols">
+          <div><small>BOOK</small><span>54.5</span></div>
+          <div><small>MODEL</small><span>54.0</span></div>
+          <div class="edge "><small>EDGE</small><span>-0.5</span></div>
+        </div>
+        <div class="pick none">NO PLAY</div>
+      </div>
+      <div class="wx">DOME</div>
+    </article></div>
+  </section>
+  <p class="foot">Model trained on opponent-adjusted EPA, success rate, and Elo ratings. Edges in points vs. market. LEAN / EDGE / STRONG tiers. Not betting advice.</p>
+</div>
+<script>
+let F='all', C='';
+function apply(){
+  document.querySelectorAll('.card').forEach(c=>{
+    const okF = F==='plays' ? c.dataset.play==='1' : (F==='all' || c.dataset.day===F);
+    const okC = !C || (c.dataset.conf||'').split('|').includes(C);
+    c.classList.toggle('hide', !(okF && okC));
+  });
+  document.querySelectorAll('.day').forEach(s=>s.classList.toggle('hide', !s.querySelector('.card:not(.hide)')));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  F=b.dataset.f; apply();
+});
+const cs=document.querySelector('.tabs .conf'); if(cs) cs.onchange=()=>{C=cs.value; apply();};
+</script></body></html>
