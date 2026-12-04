@@ -45,10 +45,6 @@ cfb,2026-11-28,Illinois @ Northwestern,SPREAD,LEAN,Northwestern -5.5,-4.5,-1.0,p
 cfb,2026-11-28,Kennesaw State @ Western Kentucky,SPREAD,EDGE,Western Kentucky +3.5,+3.5,0.0,pts
 cfb,2026-11-28,Arizona State @ Arizona,SPREAD,EDGE,Arizona -9.5,-9.5,0.0,pts
 cfb,2026-11-28,Texas State @ Utah State,SPREAD,LEAN,Texas State -7,-6.5,-0.5,pts
-nhl,2026-11-09,PHI @ VAN,ML,PLAY,VAN ML,44%,-1.3,%
-nhl,2026-11-09,PHI @ VAN,PUCK LINE,PLAY,VAN +1.5,+1.5,-0.3,%
-nhl,2026-11-09,PHI @ VAN,TOTAL,LEAN,UNDER 6.5,6.5,-2.7,%
-nhl,2026-11-09,NYI @ SJS,ML,LEAN,SJS ML,43%,-0.2,%
 nhl,2026-11-10,DET @ STL,ML,PLAY,DET ML,43%,-0.4,%
 nhl,2026-11-10,DET @ STL,PUCK LINE,LEAN,DET +1.5,+1.5,0.3,%
 nhl,2026-11-11,UTA @ VGK,TOTAL,LEAN,UNDER 6.5,6.5,1.8,%
@@ -61,7 +57,6 @@ nhl,2026-11-28,ANA @ LAK,PUCK LINE,LEAN,ANA +1.5,+1.5,-1.7,%
 nhl,2026-11-28,ANA @ LAK,TOTAL,LEAN,UNDER 6.5,6.5,-0.7,%
 nhl,2026-11-30,MTL @ UTA,ML,PLAY,UTA ML,46%,-2.3,%
 nhl,2026-11-30,MTL @ UTA,PUCK LINE,LEAN,UTA +1.5,+1.5,-1.2,%
-cbb,2026-11-21,New Hampshire @ New Haven,ML,VALUE,New Haven ML,47%,-0.4,%
 cbb,2026-11-22,Towson @ American University,ML,VALUE,American University ML,51%,-2.2,%
 cbb,2026-11-22,Fairfield @ Long Island University,ML,VALUE,Long Island University ML,57%,-2.9,%
 cbb,2026-11-22,Dayton @ Northwestern,ML,VALUE,Northwestern ML,40%,-2.6,%
@@ -86,10 +81,6 @@ cbb,2026-11-28,Alcorn State @ Georgia Tech,SPREAD,LEAN,Alcorn State +27.5,+26.5,
 cbb,2026-11-28,Wofford @ Purdue Fort Wayne,ML,VALUE,Purdue Fort Wayne ML,54%,-4.4,%
 cbb,2026-11-28,Vermont @ Colgate,ML,VALUE,Colgate ML,61%,-2.9,%
 cbb,2026-11-30,Montana @ Arizona State,SPREAD,PLAY,Montana +22.5,+21.5,1.0,pts
-nba,2026-11-10,Clippers @ Suns,SPREAD,LEAN,Clippers +3.5,+3.5,0.0,pts
-nba,2026-11-10,Clippers @ Suns,ML,VALUE,Clippers ML,38%,-3.4,%
-nba,2026-11-10,Heat @ Jazz,SPREAD,LEAN,Jazz +8.5,+8.5,0.0,pts
-nba,2026-11-10,Heat @ Jazz,ML,VALUE,Jazz ML,23%,-3.1,%
 nba,2026-11-11,Nuggets @ Grizzlies,SPREAD,LEAN,Grizzlies +3.5,+3.5,0.0,pts
 nba,2026-11-11,Nuggets @ Grizzlies,ML,VALUE,Grizzlies ML,40%,0.5,%
 nba,2026-11-11,Magic @ Jazz,TOTAL,LEAN,OVER 214.5,215.5,1.0,pts

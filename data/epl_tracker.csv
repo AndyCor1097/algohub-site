@@ -15,3 +15,4 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 2026-12-01_Coventry_Ipswich,2026-12-01,Ipswich @ Coventry,0-2,TOTAL,LEAN,Over 2.5,-147.0,3.5,L,-1.0
 2026-12-02_Newcastle_ManUnited,2026-12-02,Man United @ Newcastle,1-2,RESULT,LEAN,Newcastle ML,126.0,3.2,W,1.26
 2026-12-02_Hull_Nott'mForest,2026-12-02,Nott'm Forest @ Hull,1-1,RESULT,PLAY,Hull ML,280.0,5.7,L,-1.0
+2026-12-03_Tottenham_Fulham,2026-12-03,Fulham @ Tottenham,1-1,RESULT,LEAN,Fulham ML,350.0,3.5,L,-1.0

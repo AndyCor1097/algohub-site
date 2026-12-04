@@ -271,3 +271,6 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401910084,2026-12-02,Timberwolves @ Clippers,124-122,Timberwolves,71.6,W,Timberwolves,2.2,L
 401910085,2026-12-02,Pacers @ Hawks,127-119,Hawks,68.8,L,Hawks,1.3,L
 401910088,2026-12-02,Raptors @ Spurs,109-120,Spurs,81.8,W,Raptors,1.0,W
+401910086,2026-12-03,Wizards @ Heat,121-125,Heat,79.6,W,Heat,0.0,L
+401910087,2026-12-03,Cavaliers @ Bulls,116-104,Cavaliers,56.1,W,Bulls,1.0,L
+401910089,2026-12-03,Jazz @ Trail Blazers,109-118,Trail Blazers,78.3,W,Trail Blazers,0.4,L

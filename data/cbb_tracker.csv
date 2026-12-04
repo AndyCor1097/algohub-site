@@ -247,32 +247,44 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 378164,2026-12-01,Mercer @ Georgia State,87-86,ML,VALUE,Georgia State ML,-115.0,14.4,L,-1.0
 378169,2026-12-01,Drexel @ Old Dominion,55-65,ML,VALUE,Old Dominion ML,-250.0,5.1,W,0.4
 378170,2026-12-01,Little Rock @ Jacksonville State,59-73,ML,VALUE,Jacksonville State ML,-161.0,7.0,W,0.6211180124223602
-373000,2026-12-02,American University @ Maryland,81-89,SPREAD,LEAN,American University +18.5,-110.0,-5.4,W,0.9090909090909091
-373002,2026-12-02,Grand Canyon @ Oklahoma State,58-77,ML,VALUE,Oklahoma State ML,-238.0,10.4,W,0.42016806722689076
+373000,2026-12-02,American University @ Maryland,81-89,SPREAD,LEAN,American University +18.5,-110.0,-5.4,W,0.9090909090909092
+373002,2026-12-02,Grand Canyon @ Oklahoma State,58-77,ML,VALUE,Oklahoma State ML,-238.0,10.4,W,0.4201680672268907
 373005,2026-12-02,Toledo @ Ohio,85-82,ML,VALUE,Ohio ML,-162.0,10.4,L,-1.0
 373008,2026-12-02,Bowling Green @ Kent State,74-82,ML,VALUE,Kent State ML,-170.0,5.4,W,0.5882352941176471
-373013,2026-12-02,UMass Lowell @ Georgetown,82-93,SPREAD,HAMMER,UMass Lowell +19.5,-110.0,-9.5,W,0.9090909090909091
+373013,2026-12-02,UMass Lowell @ Georgetown,82-93,SPREAD,HAMMER,UMass Lowell +19.5,-110.0,-9.5,W,0.9090909090909092
 373013,2026-12-02,UMass Lowell @ Georgetown,82-93,ML,VALUE,UMass Lowell ML,1400.0,11.3,L,-1.0
-373015,2026-12-02,Alabama @ Miami,68-101,ML,VALUE,Miami ML,-270.0,17.8,W,0.37037037037037035
+373015,2026-12-02,Alabama @ Miami,68-101,ML,VALUE,Miami ML,-270.0,17.8,W,0.3703703703703703
 373017,2026-12-02,UMBC @ Army,72-58,ML,VALUE,Army ML,-142.0,4.2,L,-1.0
-375515,2026-12-02,Charleston @ Charlotte,65-75,ML,VALUE,Charlotte ML,-218.0,8.8,W,0.45871559633027525
+375515,2026-12-02,Charleston @ Charlotte,65-75,ML,VALUE,Charlotte ML,-218.0,8.8,W,0.4587155963302752
 375521,2026-12-02,Minnesota @ Michigan State,67-81,ML,VALUE,Minnesota ML,300.0,4.8,L,-1.0
-375524,2026-12-02,UNLV @ San Francisco,75-58,SPREAD,LEAN,UNLV +1.5,-110.0,-4.4,W,0.9090909090909091
-375524,2026-12-02,UNLV @ San Francisco,75-58,ML,VALUE,UNLV ML,-105.0,11.7,W,0.9523809523809523
+375524,2026-12-02,UNLV @ San Francisco,75-58,SPREAD,LEAN,UNLV +1.5,-110.0,-4.4,W,0.9090909090909092
+375524,2026-12-02,UNLV @ San Francisco,75-58,ML,VALUE,UNLV ML,-105.0,11.7,W,0.9523809523809524
 375525,2026-12-02,Georgia Southern @ South Carolina Upstate,81-88,ML,VALUE,Georgia Southern ML,-185.0,13.9,L,-1.0
 375526,2026-12-02,Bellarmine @ Morehead State,58-51,ML,VALUE,Bellarmine ML,-125.0,9.8,W,0.8
 375527,2026-12-02,UNC Wilmington @ Marshall,86-75,SPREAD,LEAN,Marshall +3.5,-110.0,7.0,L,-1.0
 375527,2026-12-02,UNC Wilmington @ Marshall,86-75,ML,VALUE,Marshall ML,145.0,23.7,L,-1.0
 375528,2026-12-02,Holy Cross @ Northeastern,54-89,ML,VALUE,Holy Cross ML,850.0,9.8,L,-1.0
 375529,2026-12-02,Cornell @ Long Island University,92-81,ML,VALUE,Cornell ML,-123.5,22.9,W,0.8097165991902834
-375537,2026-12-02,California @ Utah,78-74,SPREAD,PLAY,California +1.5,-110.0,-6.8,W,0.9090909090909091
-375537,2026-12-02,California @ Utah,78-74,ML,VALUE,California ML,-105.0,20.0,W,0.9523809523809523
+375537,2026-12-02,California @ Utah,78-74,SPREAD,PLAY,California +1.5,-110.0,-6.8,W,0.9090909090909092
+375537,2026-12-02,California @ Utah,78-74,ML,VALUE,California ML,-105.0,20.0,W,0.9523809523809524
 375540,2026-12-02,Central Arkansas @ Houston,38-77,SPREAD,PLAY,Central Arkansas +32.5,-110.0,-7.6,L,-1.0
 375542,2026-12-02,Harvard @ New Hampshire,48-55,ML,VALUE,New Hampshire ML,180.0,9.1,W,1.8
 375543,2026-12-02,Robert Morris @ IU Indianapolis,67-70,ML,VALUE,IU Indianapolis ML,-148.0,14.0,W,0.6756756756756757
 375545,2026-12-02,Saint Peter's @ Manhattan,79-72,ML,VALUE,Manhattan ML,-180.0,7.2,L,-1.0
 375548,2026-12-02,Bucknell @ Delaware,54-79,ML,VALUE,Delaware ML,-250.0,14.7,W,0.4
 375549,2026-12-02,Navy @ NJIT,58-74,ML,VALUE,Navy ML,102.0,11.9,L,-1.0
-375551,2026-12-02,Dartmouth @ Davidson,59-74,SPREAD,PLAY,Davidson -13.5,-110.0,5.9,W,0.9090909090909091
-375557,2026-12-02,Houston Christian @ Louisiana,68-63,SPREAD,LEAN,Houston Christian +1.5,-110.0,-1.5,W,0.9090909090909091
+375551,2026-12-02,Dartmouth @ Davidson,59-74,SPREAD,PLAY,Davidson -13.5,-110.0,5.9,W,0.9090909090909092
+375557,2026-12-02,Houston Christian @ Louisiana,68-63,SPREAD,LEAN,Houston Christian +1.5,-110.0,-1.5,W,0.9090909090909092
 378180,2026-12-02,UT Martin @ Eastern Kentucky,72-67,ML,VALUE,Eastern Kentucky ML,154.0,10.0,L,-1.0
+373019,2026-12-03,Weber State @ Utah Tech,77-82,ML,VALUE,Utah Tech ML,-245.0,4.6,W,0.40816326530612246
+373020,2026-12-03,Montana @ Northern Arizona,80-62,ML,VALUE,Northern Arizona ML,-120.0,25.2,L,-1.0
+373022,2026-12-03,Idaho @ Northern Colorado,74-76,ML,VALUE,Idaho ML,-111.0,6.1,L,-1.0
+373023,2026-12-03,Eastern Washington @ Portland State,71-86,ML,VALUE,Portland State ML,-230.0,6.9,W,0.43478260869565216
+375562,2026-12-03,UT Rio Grande Valley @ Nicholls,77-72,ML,VALUE,Nicholls ML,120.0,5.7,L,-1.0
+375563,2026-12-03,South Dakota @ North Florida,78-67,ML,VALUE,North Florida ML,-130.0,9.8,L,-1.0
+375568,2026-12-03,Princeton @ Vermont,78-73,ML,VALUE,Princeton ML,-130.0,19.6,W,0.7692307692307693
+375569,2026-12-03,Coppin State @ VCU,55-93,SPREAD,PLAY,Coppin State +30.5,-110.0,-6.4,L,-1.0
+375570,2026-12-03,Northern Illinois @ Green Bay,74-71,ML,VALUE,Northern Illinois ML,105.0,6.5,W,1.05
+375571,2026-12-03,Washington State @ Southern Illinois,69-84,ML,VALUE,Washington State ML,-120.0,5.2,L,-1.0
+375575,2026-12-03,Utah Valley @ Long Beach State,68-80,ML,VALUE,Long Beach State ML,230.0,6.6,W,2.3
+375576,2026-12-03,Sacramento State @ Cal State Fullerton,84-94,ML,VALUE,Cal State Fullerton ML,-298.0,15.9,W,0.33557046979865773

@@ -68,3 +68,4 @@ game_id,date,matchup,score,proj,proj_result,actual,hit,top_score,exact,ou_lean,o
 2026-12-02_Liverpool_Sunderland,2026-12-02,Sunderland @ Liverpool,1-2,0.8-1.9,H,H,1,1-0,0,Over,1
 2026-12-02_Hull_Nott'mForest,2026-12-02,Nott'm Forest @ Hull,1-1,1.0-1.2,A,D,0,1-1,1,Under,1
 2026-12-02_Chelsea_CrystalPalace,2026-12-02,Crystal Palace @ Chelsea,1-2,1.2-2.1,H,H,1,2-1,1,Over,1
+2026-12-03_Tottenham_Fulham,2026-12-03,Fulham @ Tottenham,1-1,1.1-1.4,H,D,0,1-1,1,Over,0
