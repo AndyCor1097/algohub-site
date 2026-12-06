@@ -45,8 +45,8 @@ cfb,2026-11-28,Illinois @ Northwestern,SPREAD,LEAN,Northwestern -5.5,-4.5,-1.0,p
 cfb,2026-11-28,Kennesaw State @ Western Kentucky,SPREAD,EDGE,Western Kentucky +3.5,+3.5,0.0,pts
 cfb,2026-11-28,Arizona State @ Arizona,SPREAD,EDGE,Arizona -9.5,-9.5,0.0,pts
 cfb,2026-11-28,Texas State @ Utah State,SPREAD,LEAN,Texas State -7,-6.5,-0.5,pts
-nhl,2026-11-10,DET @ STL,ML,PLAY,DET ML,43%,-0.4,%
-nhl,2026-11-10,DET @ STL,PUCK LINE,LEAN,DET +1.5,+1.5,0.3,%
+cfb,2026-12-04,San Diego State @ Boise State,SPREAD,LEAN,Boise State -17.5,-17.5,0.0,pts
+cfb,2026-12-04,Texas Tech @ Utah,SPREAD,LEAN,Utah -1.5,-1.5,0.0,pts
 nhl,2026-11-11,UTA @ VGK,TOTAL,LEAN,UNDER 6.5,6.5,1.8,%
 nhl,2026-11-11,NSH @ ANA,ML,LEAN,ANA ML,56%,-0.2,%
 nhl,2026-11-12,TBL @ CBJ,TOTAL,LEAN,UNDER 6.5,6.5,-0.7,%
@@ -57,9 +57,7 @@ nhl,2026-11-28,ANA @ LAK,PUCK LINE,LEAN,ANA +1.5,+1.5,-1.7,%
 nhl,2026-11-28,ANA @ LAK,TOTAL,LEAN,UNDER 6.5,6.5,-0.7,%
 nhl,2026-11-30,MTL @ UTA,ML,PLAY,UTA ML,46%,-2.3,%
 nhl,2026-11-30,MTL @ UTA,PUCK LINE,LEAN,UTA +1.5,+1.5,-1.2,%
-cbb,2026-11-22,Towson @ American University,ML,VALUE,American University ML,51%,-2.2,%
-cbb,2026-11-22,Fairfield @ Long Island University,ML,VALUE,Long Island University ML,57%,-2.9,%
-cbb,2026-11-22,Dayton @ Northwestern,ML,VALUE,Northwestern ML,40%,-2.6,%
+nhl,2026-12-04,CHI @ STL,ML,LEAN,CHI ML,28%,-1.2,%
 cbb,2026-11-24,Ole Miss @ BYU,ML,VALUE,Ole Miss ML,55%,13.1,%
 cbb,2026-11-24,TCU @ Miami,ML,VALUE,Miami ML,66%,-3.0,%
 cbb,2026-11-24,Tennessee @ Maryland,ML,VALUE,Tennessee ML,56%,-0.9,%
@@ -81,9 +79,10 @@ cbb,2026-11-28,Alcorn State @ Georgia Tech,SPREAD,LEAN,Alcorn State +27.5,+26.5,
 cbb,2026-11-28,Wofford @ Purdue Fort Wayne,ML,VALUE,Purdue Fort Wayne ML,54%,-4.4,%
 cbb,2026-11-28,Vermont @ Colgate,ML,VALUE,Colgate ML,61%,-2.9,%
 cbb,2026-11-30,Montana @ Arizona State,SPREAD,PLAY,Montana +22.5,+21.5,1.0,pts
-nba,2026-11-11,Nuggets @ Grizzlies,SPREAD,LEAN,Grizzlies +3.5,+3.5,0.0,pts
-nba,2026-11-11,Nuggets @ Grizzlies,ML,VALUE,Grizzlies ML,40%,0.5,%
-nba,2026-11-11,Magic @ Jazz,TOTAL,LEAN,OVER 214.5,215.5,1.0,pts
+cbb,2026-12-04,Sam Houston @ Rice,ML,VALUE,Sam Houston ML,51%,-2.7,%
+cbb,2026-12-05,Xavier @ Cincinnati,ML,VALUE,Cincinnati ML,62%,-1.4,%
+cbb,2026-12-05,Florida Gulf Coast @ Pepperdine,ML,VALUE,Florida Gulf Coast ML,20%,-1.5,%
+cbb,2026-12-05,Weber State @ Southern Utah,ML,VALUE,Southern Utah ML,60%,-2.7,%
 nba,2026-11-12,Raptors @ 76ers,SPREAD,LEAN,Raptors +8.5,+7.5,1.0,pts
 nba,2026-11-12,Raptors @ 76ers,ML,VALUE,Raptors ML,28%,1.5,%
 nba,2026-11-15,Hornets @ Clippers,SPREAD,PLAY,Clippers +1.5,-1.5,3.0,pts

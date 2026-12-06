@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlgoHub CBB 2026-12-06</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e13;--card:#12161d;--card2:#171c25;--line:#222a35;--tx:#e6edf3;--mu:#7d8590;--lean:#58a6ff;--play:#3fb950;--ham:#f2b134}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.4 Inter,system-ui,sans-serif;padding:28px 16px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+.proj,.cols span,.top h1,.stats b,.wplab,.pick,.srow i{font-family:"Barlow Condensed",sans-serif}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.top .k{color:var(--mu);font-size:12px;letter-spacing:.18em;font-weight:600}
+.top h1{font-size:44px;font-weight:800;line-height:1}
+.stats{display:flex;gap:22px} .stats div{text-align:right} .stats small{display:block;color:var(--mu);font-size:11px;letter-spacing:.14em}
+.stats b{font-size:30px} .stats .h b{color:var(--ham)} .stats .p b{color:var(--play)}
+.tools{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap;align-items:center}
+.tools button{background:transparent;border:1px solid var(--line);color:var(--mu);padding:7px 14px;border-radius:999px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer}
+.tools button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.tools input{flex:1;min-width:180px;max-width:320px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:8px 14px;font:500 13px Inter,sans-serif}
+.tools input:focus,.tools button:focus-visible{outline:2px solid var(--ham);outline-offset:2px}
+.count{color:var(--mu);font-size:12px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;border-top:3px solid var(--line)}
+.card.b-lean{border-top-color:var(--lean)} .card.b-play{border-top-color:var(--play)}
+.card.b-hammer{border-top-color:var(--ham);box-shadow:0 0 0 1px rgba(242,177,52,.25),0 8px 30px rgba(242,177,52,.08)}
+.meta{display:flex;justify-content:space-between;gap:10px;padding:11px 16px;color:var(--mu);font-size:11px;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+.meta span:last-child{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.badge{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:800 12px "Barlow Condensed";flex:none}
+.tname{flex:1;min-width:0} .tname b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tname small{color:var(--mu);font-size:12px} .rk{font-style:normal;color:var(--mu);font-size:12px;font-weight:600;margin-right:6px}
+.proj{font-size:32px;font-weight:700;color:var(--mu)} .team.fav .proj{color:var(--tx)}
+.alt{padding:0 16px 10px;color:var(--mu);font-size:12px;letter-spacing:.04em}
+.wp{padding:6px 16px 14px} .wplab{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:6px}
+.wplab .cap{color:var(--mu);font:600 10px Inter,system-ui,sans-serif;letter-spacing:.16em;align-self:center}
+.wpbar{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px;background:var(--line)} .wpbar i{display:block;height:100%}
+.mkt{border-top:1px solid var(--line);padding:12px 16px;background:var(--card2)}
+.mlabel{color:var(--mu);font:600 10px Inter,system-ui,sans-serif;letter-spacing:.18em;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:1.4fr 1.4fr .6fr;gap:8px} .cols small{display:block;color:var(--mu);font-size:10px;letter-spacing:.14em}
+.cols span{font-size:17px;font-weight:700} .edge span{color:var(--mu)} .edge.hot span{color:var(--tx);font-size:24px}
+.pick{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;flex-wrap:wrap}
+.pick small{color:var(--mu);font:600 12px Inter,sans-serif}
+.pick .tier{font:800 11px Inter,system-ui,sans-serif;letter-spacing:.14em;padding:4px 8px;border-radius:6px;color:#0b0e13}
+.t-lean .tier{background:var(--lean)} .t-play .tier{background:var(--play)} .t-hammer .tier{background:var(--ham)}
+.t-hammer{color:var(--ham)} .pick.none{color:#4b535d;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.16em}
+.ml{border-top:1px solid var(--line);padding:10px 16px;font-size:12px;color:var(--mu);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ml b{color:var(--play);font-size:14px}
+.strip{border-top:1px solid var(--line);padding:12px 16px}
+.srow{display:flex;gap:16px;font-size:11px;color:var(--mu);letter-spacing:.06em;padding:3px 0;align-items:baseline}
+.srow b{color:var(--tx);width:40px;font-size:12px} .srow i{font-style:normal;color:var(--tx);font-size:15px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.chip{font:600 10px Inter,system-ui,sans-serif;letter-spacing:.1em;color:#c9d1d9;border:1px solid var(--line);background:#0f1319;padding:4px 8px;border-radius:6px}
+.chip.out{color:#ffb4ab;border-color:#5a2a27;background:#1d1212}
+.foot{color:var(--mu);font-size:11px;margin-top:30px}
+.hide{display:none}
+</style></head><body><div class="wrap">
+  <div class="top"><div><div class="k">THE ALGOHUB · CBB GAME ALGO</div><h1>SUNDAY, DECEMBER 6</h1></div>
+    <div class="stats"><div><small>GAMES</small><b>34</b></div><div class="p"><small>PLAYS</small><b>4</b></div>
+      <div class="h"><small>HAMMERS</small><b>0</b></div></div></div>
+  <div class="tools">
+    <button data-f="plays" class="on">PLAYS ONLY</button><button data-f="all" class="">ALL GAMES</button>
+    <input type="search" placeholder="Find a team" aria-label="Find a team">
+    <span class="count"></span>
+  </div>
+  <div class="grid">
+    <article class="card b-play" data-play="1" data-s="florida vermont fla uvm">
+      <header class="meta"><span>12:00 PM ET</span><span>Stephen C. O&#x27;Connell Center</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#154734;color:#fff">UVM</span>
+        <div class="tname"><b><i class="rk">#271</i>Vermont</b><small>2-8</small></div>
+        <div class="proj">60</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#0021a5;color:#fff">FLA</span>
+        <div class="tname"><b><i class="rk">#14</i>Florida</b><small>7-2</small></div>
+        <div class="proj">87</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>UVM 1%</span><span class="cap">WIN PROB</span><span>FLA 99%</span></div>
+        <div class="wpbar"><i style="width:0.6%;background:#154734"></i><i style="width:99.4%;background:#0021a5"></i></div></div>
+      <div class="alt">CBBD ratings: UVM 65 - FLA 82</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Florida -33.5</span></div>
+          <div><small>MODEL</small><span>Florida -27.1</span></div>
+          <div class="edge hot"><small>EDGE</small><span>6.4</span></div></div>
+        <div class="pick t-play"><span class="tier">PLAY</span>Vermont +33.5 <small>56% to cover</small></div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>139.5</span></div>
+          <div><small>MODEL</small><span>147.4</span></div>
+          <div class="edge "><small>EDGE</small><span>7.9</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>UVM</b><span>OFF <i>#140</i></span><span>DEF <i>#360</i></span><span>TEMPO <i>#355</i></span></div><div class="srow"><b>FLA</b><span>OFF <i>#2</i></span><span>DEF <i>#42</i></span><span>TEMPO <i>#282</i></span></div></div>
+      <div class="chips"><span class="chip out">UVM MISSED LAST GAME: Gus Yalden (29 mpg), Darrel Yepdo (25 mpg)</span><span class="chip out">FLA MISSED LAST GAME: Boogie Fland (25 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="ohio state maryland osu md">
+      <header class="meta"><span>12:00 PM ET</span><span>Schottenstein Center</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#D5002B;color:#fff">MD</span>
+        <div class="tname"><b><i class="rk">#85</i>Maryland</b><small>4-5</small></div>
+        <div class="proj">74</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#ce1141;color:#fff">OSU</span>
+        <div class="tname"><b><i class="rk">#40</i>Ohio State</b><small>6-3</small></div>
+        <div class="proj">82</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>MD 26%</span><span class="cap">WIN PROB</span><span>OSU 74%</span></div>
+        <div class="wpbar"><i style="width:25.5%;background:#D5002B"></i><i style="width:74.5%;background:#ce1141"></i></div></div>
+      <div class="alt">CBBD ratings: MD 74 - OSU 82</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Ohio State -7.5</span></div>
+          <div><small>MODEL</small><span>Ohio State -7.1</span></div>
+          <div class="edge "><small>EDGE</small><span>0.4</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>155.5</span></div>
+          <div><small>MODEL</small><span>155.9</span></div>
+          <div class="edge "><small>EDGE</small><span>0.4</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>MD</b><span>OFF <i>#75</i></span><span>DEF <i>#100</i></span><span>TEMPO <i>#143</i></span></div><div class="srow"><b>OSU</b><span>OFF <i>#25</i></span><span>DEF <i>#68</i></span><span>TEMPO <i>#167</i></span></div></div>
+      <div class="chips"><span class="chip">CONF</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="south carolina ut martin sc utm">
+      <header class="meta"><span>12:00 PM ET</span><span>Colonial Life Arena</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#FF6700;color:#fff">UTM</span>
+        <div class="tname"><b><i class="rk">#142</i>UT Martin</b><small>4-3</small></div>
+        <div class="proj">65</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#73000a;color:#fff">SC</span>
+        <div class="tname"><b><i class="rk">#64</i>South Carolina</b><small>7-1</small></div>
+        <div class="proj">79</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>UTM 9%</span><span class="cap">WIN PROB</span><span>SC 91%</span></div>
+        <div class="wpbar"><i style="width:9.4%;background:#FF6700"></i><i style="width:90.6%;background:#73000a"></i></div></div>
+      <div class="alt">CBBD ratings: UTM 69 - SC 75</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>South Carolina -13.5</span></div>
+          <div><small>MODEL</small><span>South Carolina -14.2</span></div>
+          <div class="edge "><small>EDGE</small><span>0.7</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>138.5</span></div>
+          <div><small>MODEL</small><span>143.2</span></div>
+          <div class="edge "><small>EDGE</small><span>4.7</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>UTM</b><span>OFF <i>#148</i></span><span>DEF <i>#164</i></span><span>TEMPO <i>#184</i></span></div><div class="srow"><b>SC</b><span>OFF <i>#70</i></span><span>DEF <i>#60</i></span><span>TEMPO <i>#322</i></span></div></div>
+      <div class="chips"><span class="chip">EARLY SEASON</span><span class="chip out">UTM MISSED LAST GAME: Vladimir Khryapa (20 mpg), Armandas Bancevicius (17 mpg)</span></div>
+    </article>
+    <article class="card b-play" data-play="1" data-s="ucf american university ucf amer">
+      <header class="meta"><span>1:00 PM ET</span><span>Addition Financial Arena</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#c41130;color:#fff">AMER</span>
+        <div class="tname"><b><i class="rk">#148</i>American University</b><small>5-4</small></div>
+        <div class="proj">73</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#000000;color:#fff">UCF</span>
+        <div class="tname"><b><i class="rk">#90</i>UCF</b><small>6-3</small></div>
+        <div class="proj">83</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>AMER 20%</span><span class="cap">WIN PROB</span><span>UCF 80%</span></div>
+        <div class="wpbar"><i style="width:19.6%;background:#c41130"></i><i style="width:80.4%;background:#000000"></i></div></div>
+      <div class="alt">CBBD ratings: AMER 75 - UCF 81</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>UCF -15.5</span></div>
+          <div><small>MODEL</small><span>UCF -9.3</span></div>
+          <div class="edge hot"><small>EDGE</small><span>6.2</span></div></div>
+        <div class="pick t-play"><span class="tier">PLAY</span>American University +15.5 <small>56% to cover</small></div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>151.5</span></div>
+          <div><small>MODEL</small><span>156.1</span></div>
+          <div class="edge "><small>EDGE</small><span>4.6</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>AMER</b><span>OFF <i>#147</i></span><span>DEF <i>#180</i></span><span>TEMPO <i>#264</i></span></div><div class="srow"><b>UCF</b><span>OFF <i>#52</i></span><span>DEF <i>#152</i></span><span>TEMPO <i>#73</i></span></div></div>
+      <div class="chips"><span class="chip out">UCF MISSED LAST GAME: Isaiah Malone (20 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="wake forest massachusetts wake mass">
+      <header class="meta"><span>1:00 PM ET</span><span>MassMutual Center</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#880007;color:#fff">MASS</span>
+        <div class="tname"><b><i class="rk">#161</i>Massachusetts</b><small>4-3</small></div>
+        <div class="proj">68</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#000000;color:#fff">WAKE</span>
+        <div class="tname"><b><i class="rk">#69</i>Wake Forest</b><small>6-3</small></div>
+        <div class="proj">78</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>MASS 16%</span><span class="cap">WIN PROB</span><span>WAKE 84%</span></div>
+        <div class="wpbar"><i style="width:16.0%;background:#880007"></i><i style="width:84.0%;background:#000000"></i></div></div>
+      <div class="alt">CBBD ratings: MASS 70 - WAKE 76</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Wake Forest -11.5</span></div>
+          <div><small>MODEL</small><span>Wake Forest -10.8</span></div>
+          <div class="edge "><small>EDGE</small><span>0.7</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>145.5</span></div>
+          <div><small>MODEL</small><span>146.1</span></div>
+          <div class="edge "><small>EDGE</small><span>0.6</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>MASS</b><span>OFF <i>#284</i></span><span>DEF <i>#71</i></span><span>TEMPO <i>#103</i></span></div><div class="srow"><b>WAKE</b><span>OFF <i>#58</i></span><span>DEF <i>#79</i></span><span>TEMPO <i>#190</i></span></div></div>
+      <div class="chips"><span class="chip">NEUTRAL</span><span class="chip">EARLY SEASON</span></div>
+    </article>
+    <article class="card b-none" data-play="1" data-s="northeastern princeton ne prin">
+      <header class="meta"><span>1:00 PM ET</span><span>Cabot Center</span></header>
+      
+      <div class="team fav">
+        <span class="badge" style="background:#000000;color:#fff">PRIN</span>
+        <div class="tname"><b><i class="rk">#145</i>Princeton</b><small>6-3</small></div>
+        <div class="proj">76</div>
+      </div>
+      <div class="team ">
+        <span class="badge" style="background:#CC0001;color:#fff">NE</span>
+        <div class="tname"><b><i class="rk">#216</i>Northeastern</b><small>3-6</small></div>
+        <div class="proj">73</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>PRIN 63%</span><span class="cap">WIN PROB</span><span>NE 37%</span></div>
+        <div class="wpbar"><i style="width:63.1%;background:#000000"></i><i style="width:36.9%;background:#CC0001"></i></div></div>
+      <div class="alt">CBBD ratings: PRIN 75 - NE 74</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Princeton -1.5</span></div>
+          <div><small>MODEL</small><span>Princeton -3.6</span></div>
+          <div class="edge "><small>EDGE</small><span>2.1</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>147.5</span></div>
+          <div><small>MODEL</small><span>149.1</span></div>
+          <div class="edge "><small>EDGE</small><span>1.6</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      <div class="ml">ML VALUE <b>Princeton -115</b><span>+12.0% vs no-vig</span></div>
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>PRIN</b><span>OFF <i>#190</i></span><span>DEF <i>#133</i></span><span>TEMPO <i>#305</i></span></div><div class="srow"><b>NE</b><span>OFF <i>#156</i></span><span>DEF <i>#288</i></span><span>TEMPO <i>#99</i></span></div></div>
+      <div class="chips"><span class="chip out">NE MISSED LAST GAME: Liam Koelsch (14 mpg)</span></div>
+    </article>
+    <article class="card b-play" data-play="1" data-s="clemson le moyne clem lem">
+      <header class="meta"><span>1:00 PM ET</span><span>Littlejohn Coliseum</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#30363d;color:#fff">LEM</span>
+        <div class="tname"><b><i class="rk">#309</i>Le Moyne</b><small>2-7</small></div>
+        <div class="proj">64</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#f56600;color:#fff">CLEM</span>
+        <div class="tname"><b><i class="rk">#108</i>Clemson</b><small>4-5</small></div>
+        <div class="proj">82</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>LEM 5%</span><span class="cap">WIN PROB</span><span>CLEM 95%</span></div>
+        <div class="wpbar"><i style="width:5.0%;background:#30363d"></i><i style="width:95.0%;background:#f56600"></i></div></div>
+      <div class="alt">CBBD ratings: LEM 69 - CLEM 77</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Clemson -25.5</span></div>
+          <div><small>MODEL</small><span>Clemson -17.8</span></div>
+          <div class="edge hot"><small>EDGE</small><span>7.7</span></div></div>
+        <div class="pick t-play"><span class="tier">PLAY</span>Le Moyne +25.5 <small>58% to cover</small></div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>146.5</span></div>
+          <div><small>MODEL</small><span>145.9</span></div>
+          <div class="edge "><small>EDGE</small><span>0.6</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>LEM</b><span>OFF <i>#312</i></span><span>DEF <i>#280</i></span><span>TEMPO <i>#129</i></span></div><div class="srow"><b>CLEM</b><span>OFF <i>#87</i></span><span>DEF <i>#156</i></span><span>TEMPO <i>#332</i></span></div></div>
+      <div class="chips"><span class="chip out">CLEM MISSED LAST GAME: Harris Reynolds (14 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="merrimack fairfield mrmk fair">
+      <header class="meta"><span>1:00 PM ET</span><span>Lawler Arena</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#000000;color:#fff">FAIR</span>
+        <div class="tname"><b><i class="rk">#256</i>Fairfield</b><small>6-2</small></div>
+        <div class="proj">62</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#2f4f93;color:#fff">MRMK</span>
+        <div class="tname"><b><i class="rk">#198</i>Merrimack</b><small>3-6</small></div>
+        <div class="proj">67</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>FAIR 32%</span><span class="cap">WIN PROB</span><span>MRMK 68%</span></div>
+        <div class="wpbar"><i style="width:32.5%;background:#000000"></i><i style="width:67.5%;background:#2f4f93"></i></div></div>
+      <div class="alt">CBBD ratings: FAIR 62 - MRMK 67</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Merrimack -6.5</span></div>
+          <div><small>MODEL</small><span>Merrimack -4.9</span></div>
+          <div class="edge "><small>EDGE</small><span>1.6</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>129.5</span></div>
+          <div><small>MODEL</small><span>128.7</span></div>
+          <div class="edge "><small>EDGE</small><span>0.8</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>FAIR</b><span>OFF <i>#313</i></span><span>DEF <i>#151</i></span><span>TEMPO <i>#218</i></span></div><div class="srow"><b>MRMK</b><span>OFF <i>#266</i></span><span>DEF <i>#135</i></span><span>TEMPO <i>#365</i></span></div></div>
+      <div class="chips"><span class="chip">CONF</span><span class="chip out">FAIR MISSED LAST GAME: Eric Mejia (12 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="indiana state southern indiana inst usi">
+      <header class="meta"><span>1:00 PM ET</span><span>Hulman Center</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#CF102D;color:#fff">USI</span>
+        <div class="tname"><b><i class="rk">#331</i>Southern Indiana</b><small>0-8</small></div>
+        <div class="proj">68</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#00669a;color:#fff">INST</span>
+        <div class="tname"><b><i class="rk">#233</i>Indiana State</b><small>3-4</small></div>
+        <div class="proj">78</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>USI 19%</span><span class="cap">WIN PROB</span><span>INST 81%</span></div>
+        <div class="wpbar"><i style="width:18.5%;background:#CF102D"></i><i style="width:81.5%;background:#00669a"></i></div></div>
+      <div class="alt">CBBD ratings: USI 70 - INST 76</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Indiana State -10.5</span></div>
+          <div><small>MODEL</small><span>Indiana State -9.7</span></div>
+          <div class="edge "><small>EDGE</small><span>0.8</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>142.5</span></div>
+          <div><small>MODEL</small><span>145.8</span></div>
+          <div class="edge "><small>EDGE</small><span>3.3</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>USI</b><span>OFF <i>#333</i></span><span>DEF <i>#267</i></span><span>TEMPO <i>#106</i></span></div><div class="srow"><b>INST</b><span>OFF <i>#288</i></span><span>DEF <i>#167</i></span><span>TEMPO <i>#130</i></span></div></div>
+      <div class="chips"><span class="chip">EARLY SEASON</span><span class="chip out">USI MISSED LAST GAME: Donovan Hunter (19 mpg)</span><span class="chip out">INST MISSED LAST GAME: EJ McQuillan (12 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="iona marist iona mrst">
+      <header class="meta"><span>1:00 PM ET</span><span>Hynes Athletics Center</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#e53730;color:#fff">MRST</span>
+        <div class="tname"><b><i class="rk">#318</i>Marist</b><small>3-5</small></div>
+        <div class="proj">64</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#6f2c3e;color:#fff">IONA</span>
+        <div class="tname"><b><i class="rk">#284</i>Iona</b><small>4-6</small></div>
+        <div class="proj">67</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>MRST 38%</span><span class="cap">WIN PROB</span><span>IONA 62%</span></div>
+        <div class="wpbar"><i style="width:38.5%;background:#e53730"></i><i style="width:61.5%;background:#6f2c3e"></i></div></div>
+      <div class="alt">CBBD ratings: MRST 63 - IONA 67</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Iona -4.5</span></div>
+          <div><small>MODEL</small><span>Iona -3.2</span></div>
+          <div class="edge "><small>EDGE</small><span>1.3</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>127.5</span></div>
+          <div><small>MODEL</small><span>130.5</span></div>
+          <div class="edge "><small>EDGE</small><span>3.0</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>MRST</b><span>OFF <i>#353</i></span><span>DEF <i>#173</i></span><span>TEMPO <i>#336</i></span></div><div class="srow"><b>IONA</b><span>OFF <i>#330</i></span><span>DEF <i>#178</i></span><span>TEMPO <i>#231</i></span></div></div>
+      <div class="chips"><span class="chip">CONF</span><span class="chip out">IONA MISSED LAST GAME: Kosy Akametu (24 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="canisius mount st. mary&#x27;s can msm">
+      <header class="meta"><span>1:00 PM ET</span><span>Koessler Athletic Center</span></header>
+      
+      <div class="team fav">
+        <span class="badge" style="background:#005596;color:#fff">MSM</span>
+        <div class="tname"><b><i class="rk">#353</i>Mount St. Mary&#x27;s</b><small>2-6</small></div>
+        <div class="proj">73</div>
+      </div>
+      <div class="team ">
+        <span class="badge" style="background:#004a81;color:#fff">CAN</span>
+        <div class="tname"><b><i class="rk">#360</i>Canisius</b><small>3-6</small></div>
+        <div class="proj">70</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>MSM 59%</span><span class="cap">WIN PROB</span><span>CAN 41%</span></div>
+        <div class="wpbar"><i style="width:58.6%;background:#005596"></i><i style="width:41.4%;background:#004a81"></i></div></div>
+      <div class="alt">CBBD ratings: MSM 71 - CAN 72</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Mount St. Mary&#x27;s -3.5</span></div>
+          <div><small>MODEL</small><span>Mount St. Mary&#x27;s -2.3</span></div>
+          <div class="edge "><small>EDGE</small><span>1.2</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>141.5</span></div>
+          <div><small>MODEL</small><span>143.0</span></div>
+          <div class="edge "><small>EDGE</small><span>1.5</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>MSM</b><span>OFF <i>#349</i></span><span>DEF <i>#307</i></span><span>TEMPO <i>#162</i></span></div><div class="srow"><b>CAN</b><span>OFF <i>#348</i></span><span>DEF <i>#356</i></span><span>TEMPO <i>#237</i></span></div></div>
+      <div class="chips"><span class="chip">CONF</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="saint louis southeast missouri state slu semo">
+      <header class="meta"><span>2:00 PM ET</span><span>Chaifetz Arena</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#c8102e;color:#fff">SEMO</span>
+        <div class="tname"><b><i class="rk">#310</i>Southeast Missouri State</b><small>1-6</small></div>
+        <div class="proj">69</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#00539C;color:#fff">SLU</span>
+        <div class="tname"><b><i class="rk">#51</i>Saint Louis</b><small>5-4</small></div>
+        <div class="proj">94</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>SEMO 1%</span><span class="cap">WIN PROB</span><span>SLU 99%</span></div>
+        <div class="wpbar"><i style="width:1.1%;background:#c8102e"></i><i style="width:98.9%;background:#00539C"></i></div></div>
+      <div class="alt">CBBD ratings: SEMO 72 - SLU 91</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Saint Louis -24.5</span></div>
+          <div><small>MODEL</small><span>Saint Louis -24.9</span></div>
+          <div class="edge "><small>EDGE</small><span>0.4</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>160.5</span></div>
+          <div><small>MODEL</small><span>163.1</span></div>
+          <div class="edge "><small>EDGE</small><span>2.6</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>SEMO</b><span>OFF <i>#217</i></span><span>DEF <i>#359</i></span><span>TEMPO <i>#119</i></span></div><div class="srow"><b>SLU</b><span>OFF <i>#40</i></span><span>DEF <i>#69</i></span><span>TEMPO <i>#41</i></span></div></div>
+      <div class="chips"><span class="chip">EARLY SEASON</span><span class="chip out">SEMO MISSED LAST GAME: Clayton Jewell (19 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="1" data-s="air force navy afa navy">
+      <header class="meta"><span>2:00 PM ET</span><span>Clune Arena</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#00225b;color:#fff">NAVY</span>
+        <div class="tname"><b><i class="rk">#351</i>Navy</b><small>4-5</small></div>
+        <div class="proj">72</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#004a7b;color:#fff">AFA</span>
+        <div class="tname"><b><i class="rk">#314</i>Air Force</b><small>4-4</small></div>
+        <div class="proj">80</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>NAVY 23%</span><span class="cap">WIN PROB</span><span>AFA 77%</span></div>
+        <div class="wpbar"><i style="width:23.1%;background:#00225b"></i><i style="width:76.9%;background:#004a7b"></i></div></div>
+      <div class="alt">CBBD ratings: NAVY 72 - AFA 80</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Air Force -6.5</span></div>
+          <div><small>MODEL</small><span>Air Force -7.9</span></div>
+          <div class="edge "><small>EDGE</small><span>1.4</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>148.5</span></div>
+          <div><small>MODEL</small><span>152.1</span></div>
+          <div class="edge "><small>EDGE</small><span>3.6</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      <div class="ml">ML VALUE <b>Air Force -295</b><span>+5.7% vs no-vig</span></div>
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>NAVY</b><span>OFF <i>#346</i></span><span>DEF <i>#303</i></span><span>TEMPO <i>#351</i></span></div><div class="srow"><b>AFA</b><span>OFF <i>#233</i></span><span>DEF <i>#357</i></span><span>TEMPO <i>#10</i></span></div></div>
+      
+    </article>
+    <article class="card b-none" data-play="0" data-s="charlotte north alabama clt una">
+      <header class="meta"><span>2:00 PM ET</span><span>Halton Arena</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#663399;color:#fff">UNA</span>
+        <div class="tname"><b><i class="rk">#265</i>North Alabama</b><small>2-3</small></div>
+        <div class="proj">67</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#ffffff;color:#0b0e13">CLT</span>
+        <div class="tname"><b><i class="rk">#107</i>Charlotte</b><small>7-2</small></div>
+        <div class="proj">82</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>UNA 8%</span><span class="cap">WIN PROB</span><span>CLT 92%</span></div>
+        <div class="wpbar"><i style="width:8.5%;background:#663399"></i><i style="width:91.5%;background:#ffffff"></i></div></div>
+      <div class="alt">CBBD ratings: UNA 70 - CLT 79</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Charlotte -16.5</span></div>
+          <div><small>MODEL</small><span>Charlotte -14.8</span></div>
+          <div class="edge "><small>EDGE</small><span>1.7</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>145.5</span></div>
+          <div><small>MODEL</small><span>148.9</span></div>
+          <div class="edge "><small>EDGE</small><span>3.4</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>UNA</b><span>OFF <i>#216</i></span><span>DEF <i>#312</i></span><span>TEMPO <i>#102</i></span></div><div class="srow"><b>CLT</b><span>OFF <i>#119</i></span><span>DEF <i>#114</i></span><span>TEMPO <i>#285</i></span></div></div>
+      <div class="chips"><span class="chip">EARLY SEASON</span><span class="chip out">UNA MISSED LAST GAME: Jarron Talley (19 mpg), Ansar Osman (17 mpg)</span><span class="chip out">CLT MISSED LAST GAME: Miguel Allen (16 mpg), Jordi Rodriguez-Stegemeijer (15 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="saint peter&#x27;s sacred heart spu shu">
+      <header class="meta"><span>2:00 PM ET</span><span>Yanitelli Center</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#a40012;color:#fff">SHU</span>
+        <div class="tname"><b><i class="rk">#306</i>Sacred Heart</b><small>3-4</small></div>
+        <div class="proj">70</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#004CC2;color:#fff">SPU</span>
+        <div class="tname"><b><i class="rk">#339</i>Saint Peter&#x27;s</b><small>1-7</small></div>
+        <div class="proj">70</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>SHU 50%</span><span class="cap">WIN PROB</span><span>SPU 50%</span></div>
+        <div class="wpbar"><i style="width:49.5%;background:#a40012"></i><i style="width:50.5%;background:#004CC2"></i></div></div>
+      <div class="alt">CBBD ratings: SHU 70 - SPU 70</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Sacred Heart -1.5</span></div>
+          <div><small>MODEL</small><span>PK</span></div>
+          <div class="edge "><small>EDGE</small><span>1.6</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>133.5</span></div>
+          <div><small>MODEL</small><span>139.1</span></div>
+          <div class="edge "><small>EDGE</small><span>5.6</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>SHU</b><span>OFF <i>#161</i></span><span>DEF <i>#364</i></span><span>TEMPO <i>#116</i></span></div><div class="srow"><b>SPU</b><span>OFF <i>#361</i></span><span>DEF <i>#188</i></span><span>TEMPO <i>#362</i></span></div></div>
+      <div class="chips"><span class="chip">CONF</span><span class="chip">EARLY SEASON</span><span class="chip out">SHU MISSED LAST GAME: Jo Van Buggenhout (19 mpg)</span><span class="chip out">SPU MISSED LAST GAME: Phoenix Glassnor (19 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="1" data-s="quinnipiac siena quin sie">
+      <header class="meta"><span>2:00 PM ET</span><span>M&amp;T Bank Arena</span></header>
+      
+      <div class="team fav">
+        <span class="badge" style="background:#037961;color:#fff">SIE</span>
+        <div class="tname"><b><i class="rk">#181</i>Siena</b><small>6-3</small></div>
+        <div class="proj">85</div>
+      </div>
+      <div class="team ">
+        <span class="badge" style="background:#041B43;color:#fff">QUIN</span>
+        <div class="tname"><b><i class="rk">#281</i>Quinnipiac</b><small>2-6</small></div>
+        <div class="proj">80</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>SIE 69%</span><span class="cap">WIN PROB</span><span>QUIN 31%</span></div>
+        <div class="wpbar"><i style="width:69.0%;background:#037961"></i><i style="width:31.0%;background:#041B43"></i></div></div>
+      <div class="alt">CBBD ratings: SIE 84 - QUIN 81</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Siena -2.5</span></div>
+          <div><small>MODEL</small><span>Siena -5.4</span></div>
+          <div class="edge "><small>EDGE</small><span>2.9</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>162.5</span></div>
+          <div><small>MODEL</small><span>165.6</span></div>
+          <div class="edge "><small>EDGE</small><span>3.1</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      <div class="ml">ML VALUE <b>Siena -150</b><span>+11.5% vs no-vig</span></div>
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>SIE</b><span>OFF <i>#120</i></span><span>DEF <i>#275</i></span><span>TEMPO <i>#5</i></span></div><div class="srow"><b>QUIN</b><span>OFF <i>#275</i></span><span>DEF <i>#282</i></span><span>TEMPO <i>#171</i></span></div></div>
+      <div class="chips"><span class="chip">CONF</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="niagara rider nia rid">
+      <header class="meta"><span>2:00 PM ET</span><span>Gallagher Center</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#a80532;color:#fff">RID</span>
+        <div class="tname"><b><i class="rk">#358</i>Rider</b><small>2-8</small></div>
+        <div class="proj">72</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#69207E;color:#fff">NIA</span>
+        <div class="tname"><b><i class="rk">#343</i>Niagara</b><small>3-6</small></div>
+        <div class="proj">76</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>RID 35%</span><span class="cap">WIN PROB</span><span>NIA 65%</span></div>
+        <div class="wpbar"><i style="width:35.2%;background:#a80532"></i><i style="width:64.8%;background:#69207E"></i></div></div>
+      <div class="alt">CBBD ratings: RID 70 - NIA 77</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Niagara -5.5</span></div>
+          <div><small>MODEL</small><span>Niagara -4.1</span></div>
+          <div class="edge "><small>EDGE</small><span>1.4</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>140.5</span></div>
+          <div><small>MODEL</small><span>147.4</span></div>
+          <div class="edge "><small>EDGE</small><span>6.9</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>RID</b><span>OFF <i>#328</i></span><span>DEF <i>#363</i></span><span>TEMPO <i>#309</i></span></div><div class="srow"><b>NIA</b><span>OFF <i>#317</i></span><span>DEF <i>#336</i></span><span>TEMPO <i>#101</i></span></div></div>
+      <div class="chips"><span class="chip">CONF</span></div>
+    </article>
+    <article class="card b-none" data-play="1" data-s="tulane louisiana tuln ul">
+      <header class="meta"><span>2:00 PM ET</span><span>Devlin Fieldhouse</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#ce181e;color:#fff">UL</span>
+        <div class="tname"><b><i class="rk">#298</i>Louisiana</b><small>0-6</small></div>
+        <div class="proj">66</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#006547;color:#fff">TULN</span>
+        <div class="tname"><b><i class="rk">#228</i>Tulane</b><small>4-5</small></div>
+        <div class="proj">73</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>UL 27%</span><span class="cap">WIN PROB</span><span>TULN 73%</span></div>
+        <div class="wpbar"><i style="width:26.5%;background:#ce181e"></i><i style="width:73.5%;background:#006547"></i></div></div>
+      <div class="alt">CBBD ratings: UL 65 - TULN 74</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Tulane -4.5</span></div>
+          <div><small>MODEL</small><span>Tulane -6.8</span></div>
+          <div class="edge "><small>EDGE</small><span>2.3</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>134.5</span></div>
+          <div><small>MODEL</small><span>138.4</span></div>
+          <div class="edge "><small>EDGE</small><span>3.9</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      <div class="ml">ML VALUE <b>Tulane -207</b><span>+9.0% vs no-vig</span></div>
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>UL</b><span>OFF <i>#338</i></span><span>DEF <i>#179</i></span><span>TEMPO <i>#345</i></span></div><div class="srow"><b>TULN</b><span>OFF <i>#221</i></span><span>DEF <i>#242</i></span><span>TEMPO <i>#122</i></span></div></div>
+      <div class="chips"><span class="chip">EARLY SEASON</span><span class="chip out">TULN MISSED LAST GAME: Joah Chappelle (21 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="1" data-s="charleston davidson cofc dav">
+      <header class="meta"><span>2:00 PM ET</span><span>TD Arena</span></header>
+      
+      <div class="team fav">
+        <span class="badge" style="background:#000000;color:#fff">DAV</span>
+        <div class="tname"><b><i class="rk">#88</i>Davidson</b><small>7-2</small></div>
+        <div class="proj">73</div>
+      </div>
+      <div class="team ">
+        <span class="badge" style="background:#7a2531;color:#fff">COFC</span>
+        <div class="tname"><b><i class="rk">#147</i>Charleston</b><small>4-3</small></div>
+        <div class="proj">71</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>DAV 59%</span><span class="cap">WIN PROB</span><span>COFC 41%</span></div>
+        <div class="wpbar"><i style="width:59.2%;background:#000000"></i><i style="width:40.8%;background:#7a2531"></i></div></div>
+      <div class="alt">CBBD ratings: DAV 74 - COFC 71</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Davidson -1.5</span></div>
+          <div><small>MODEL</small><span>Davidson -2.5</span></div>
+          <div class="edge "><small>EDGE</small><span>1.0</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>149.5</span></div>
+          <div><small>MODEL</small><span>144.2</span></div>
+          <div class="edge "><small>EDGE</small><span>5.3</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      <div class="ml">ML VALUE <b>Davidson -120</b><span>+7.0% vs no-vig</span></div>
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>DAV</b><span>OFF <i>#170</i></span><span>DEF <i>#31</i></span><span>TEMPO <i>#337</i></span></div><div class="srow"><b>COFC</b><span>OFF <i>#159</i></span><span>DEF <i>#153</i></span><span>TEMPO <i>#25</i></span></div></div>
+      <div class="chips"><span class="chip">EARLY SEASON</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="north carolina butler unc but">
+      <header class="meta"><span>3:00 PM ET</span><span>Dean E. Smith Center</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#0d1361;color:#fff">BUT</span>
+        <div class="tname"><b><i class="rk">#75</i>Butler</b><small>6-3</small></div>
+        <div class="proj">74</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#7bafd4;color:#0b0e13">UNC</span>
+        <div class="tname"><b><i class="rk">#49</i>North Carolina</b><small>5-3</small></div>
+        <div class="proj">81</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>BUT 28%</span><span class="cap">WIN PROB</span><span>UNC 72%</span></div>
+        <div class="wpbar"><i style="width:27.8%;background:#0d1361"></i><i style="width:72.2%;background:#7bafd4"></i></div></div>
+      <div class="alt">CBBD ratings: BUT 77 - UNC 78</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>North Carolina -6.5</span></div>
+          <div><small>MODEL</small><span>North Carolina -6.4</span></div>
+          <div class="edge "><small>EDGE</small><span>0.1</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>156.5</span></div>
+          <div><small>MODEL</small><span>155.0</span></div>
+          <div class="edge "><small>EDGE</small><span>1.5</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>BUT</b><span>OFF <i>#68</i></span><span>DEF <i>#83</i></span><span>TEMPO <i>#100</i></span></div><div class="srow"><b>UNC</b><span>OFF <i>#62</i></span><span>DEF <i>#46</i></span><span>TEMPO <i>#131</i></span></div></div>
+      <div class="chips"><span class="chip out">BUT MISSED LAST GAME: Treyson Anderson (19 mpg)</span><span class="chip out">UNC MISSED LAST GAME: Neo Avdalas (24 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="arkansas state little rock arst lr">
+      <header class="meta"><span>3:00 PM ET</span><span>First National Bank Arena</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#AD0000;color:#fff">LR</span>
+        <div class="tname"><b><i class="rk">#292</i>Little Rock</b><small>2-5</small></div>
+        <div class="proj">79</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#e81018;color:#fff">ARST</span>
+        <div class="tname"><b><i class="rk">#156</i>Arkansas State</b><small>7-2</small></div>
+        <div class="proj">93</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>LR 10%</span><span class="cap">WIN PROB</span><span>ARST 90%</span></div>
+        <div class="wpbar"><i style="width:9.9%;background:#AD0000"></i><i style="width:90.1%;background:#e81018"></i></div></div>
+      <div class="alt">CBBD ratings: LR 81 - ARST 91</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Arkansas State -11.5</span></div>
+          <div><small>MODEL</small><span>Arkansas State -13.9</span></div>
+          <div class="edge "><small>EDGE</small><span>2.4</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>170.5</span></div>
+          <div><small>MODEL</small><span>172.4</span></div>
+          <div class="edge "><small>EDGE</small><span>1.9</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>LR</b><span>OFF <i>#205</i></span><span>DEF <i>#355</i></span><span>TEMPO <i>#199</i></span></div><div class="srow"><b>ARST</b><span>OFF <i>#146</i></span><span>DEF <i>#206</i></span><span>TEMPO <i>#1</i></span></div></div>
+      <div class="chips"><span class="chip">EARLY SEASON</span><span class="chip out">ARST MISSED LAST GAME: Royal Blue Smith (18 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="brown central connecticut brwn ccsu">
+      <header class="meta"><span>3:30 PM ET</span><span>MassMutual Center</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#1B49A2;color:#fff">CCSU</span>
+        <div class="tname"><b><i class="rk">#350</i>Central Connecticut</b><small>3-4</small></div>
+        <div class="proj">63</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#411e09;color:#fff">BRWN</span>
+        <div class="tname"><b><i class="rk">#282</i>Brown</b><small>3-7</small></div>
+        <div class="proj">67</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>CCSU 34%</span><span class="cap">WIN PROB</span><span>BRWN 66%</span></div>
+        <div class="wpbar"><i style="width:33.7%;background:#1B49A2"></i><i style="width:66.3%;background:#411e09"></i></div></div>
+      <div class="alt">CBBD ratings: CCSU 63 - BRWN 67</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Brown -5.5</span></div>
+          <div><small>MODEL</small><span>Brown -4.5</span></div>
+          <div class="edge "><small>EDGE</small><span>1.0</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>130.5</span></div>
+          <div><small>MODEL</small><span>129.8</span></div>
+          <div class="edge "><small>EDGE</small><span>0.7</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>CCSU</b><span>OFF <i>#337</i></span><span>DEF <i>#314</i></span><span>TEMPO <i>#361</i></span></div><div class="srow"><b>BRWN</b><span>OFF <i>#306</i></span><span>DEF <i>#227</i></span><span>TEMPO <i>#287</i></span></div></div>
+      <div class="chips"><span class="chip">NEUTRAL</span><span class="chip">EARLY SEASON</span><span class="chip out">CCSU MISSED LAST GAME: Brayden Jackson (14 mpg)</span><span class="chip out">BRWN MISSED LAST GAME: Jerrell Barron Jr. (15 mpg), Rykan Woo (15 mpg)</span></div>
+    </article>
+    <article class="card b-play" data-play="1" data-s="north texas mississippi valley state unt mvsu">
+      <header class="meta"><span>4:00 PM ET</span><span>The Super Pit</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#005328;color:#fff">MVSU</span>
+        <div class="tname"><b><i class="rk">#344</i>Mississippi Valley State</b><small>0-7</small></div>
+        <div class="proj">62</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#ffffff;color:#0b0e13">UNT</span>
+        <div class="tname"><b><i class="rk">#120</i>North Texas</b><small>5-3</small></div>
+        <div class="proj">78</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>MVSU 7%</span><span class="cap">WIN PROB</span><span>UNT 93%</span></div>
+        <div class="wpbar"><i style="width:6.7%;background:#005328"></i><i style="width:93.3%;background:#ffffff"></i></div></div>
+      <div class="alt">CBBD ratings: MVSU 64 - UNT 77</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>North Texas -26.5</span></div>
+          <div><small>MODEL</small><span>North Texas -16.2</span></div>
+          <div class="edge hot"><small>EDGE</small><span>10.3</span></div></div>
+        <div class="pick t-play"><span class="tier">PLAY</span>Mississippi Valley State +26.5 <small>60% to cover</small></div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>142.5</span></div>
+          <div><small>MODEL</small><span>140.6</span></div>
+          <div class="edge "><small>EDGE</small><span>1.9</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>MVSU</b><span>OFF <i>#311</i></span><span>DEF <i>#344</i></span><span>TEMPO <i>#198</i></span></div><div class="srow"><b>UNT</b><span>OFF <i>#192</i></span><span>DEF <i>#85</i></span><span>TEMPO <i>#302</i></span></div></div>
+      <div class="chips"><span class="chip">EARLY SEASON</span><span class="chip">NO PINNACLE LINE</span><span class="chip out">MVSU MISSED LAST GAME: Matt Anglo (27 mpg), AJ Abrams (22 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="texas a&amp;m arkansas-pine bluff ta&amp;m uapb">
+      <header class="meta"><span>4:00 PM ET</span><span>Reed Arena</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#e0aa0f;color:#0b0e13">UAPB</span>
+        <div class="tname"><b><i class="rk">#365</i>Arkansas-Pine Bluff</b><small>0-9</small></div>
+        <div class="proj">60</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#500000;color:#fff">TA&amp;M</span>
+        <div class="tname"><b><i class="rk">#31</i>Texas A&amp;M</b><small>8-1</small></div>
+        <div class="proj">108</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>UAPB 0%</span><span class="cap">WIN PROB</span><span>TA&amp;M 100%</span></div>
+        <div class="wpbar"><i style="width:0.0%;background:#e0aa0f"></i><i style="width:100.0%;background:#500000"></i></div></div>
+      <div class="alt">CBBD ratings: UAPB 63 - TA&amp;M 105</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Texas A&amp;M -49.5</span></div>
+          <div><small>MODEL</small><span>Texas A&amp;M -48.0</span></div>
+          <div class="edge "><small>EDGE</small><span>1.5</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>168.5</span></div>
+          <div><small>MODEL</small><span>167.4</span></div>
+          <div class="edge "><small>EDGE</small><span>1.1</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>UAPB</b><span>OFF <i>#364</i></span><span>DEF <i>#365</i></span><span>TEMPO <i>#78</i></span></div><div class="srow"><b>TA&amp;M</b><span>OFF <i>#45</i></span><span>DEF <i>#25</i></span><span>TEMPO <i>#2</i></span></div></div>
+      <div class="chips"><span class="chip out">UAPB MISSED LAST GAME: Harrison Pickett (23 mpg), Macaleab Rich (20 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="auburn eastern kentucky aub eku">
+      <header class="meta"><span>4:00 PM ET</span><span>Neville Arena</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#660819;color:#fff">EKU</span>
+        <div class="tname"><b><i class="rk">#263</i>Eastern Kentucky</b><small>1-5</small></div>
+        <div class="proj">58</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#002b5c;color:#fff">AUB</span>
+        <div class="tname"><b><i class="rk">#29</i>Auburn</b><small>5-3</small></div>
+        <div class="proj">86</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>EKU 1%</span><span class="cap">WIN PROB</span><span>AUB 99%</span></div>
+        <div class="wpbar"><i style="width:0.5%;background:#660819"></i><i style="width:99.5%;background:#002b5c"></i></div></div>
+      <div class="alt">CBBD ratings: EKU 64 - AUB 80</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Auburn -29.5</span></div>
+          <div><small>MODEL</small><span>Auburn -27.5</span></div>
+          <div class="edge "><small>EDGE</small><span>2.0</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>153.5</span></div>
+          <div><small>MODEL</small><span>144.2</span></div>
+          <div class="edge "><small>EDGE</small><span>9.3</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>EKU</b><span>OFF <i>#297</i></span><span>DEF <i>#197</i></span><span>TEMPO <i>#178</i></span></div><div class="srow"><b>AUB</b><span>OFF <i>#36</i></span><span>DEF <i>#26</i></span><span>TEMPO <i>#203</i></span></div></div>
+      <div class="chips"><span class="chip">EARLY SEASON</span><span class="chip out">EKU MISSED LAST GAME: Shadrak Lasu (29 mpg), Drae Vasser (21 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="georgia tech murray state gt mur">
+      <header class="meta"><span>4:00 PM ET</span><span>Bridgestone Arena</span></header>
+      
+      <div class="team fav">
+        <span class="badge" style="background:#002148;color:#fff">MUR</span>
+        <div class="tname"><b><i class="rk">#78</i>Murray State</b><small>8-1</small></div>
+        <div class="proj">89</div>
+      </div>
+      <div class="team ">
+        <span class="badge" style="background:#003057;color:#fff">GT</span>
+        <div class="tname"><b><i class="rk">#177</i>Georgia Tech</b><small>6-3</small></div>
+        <div class="proj">77</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>MUR 88%</span><span class="cap">WIN PROB</span><span>GT 12%</span></div>
+        <div class="wpbar"><i style="width:87.8%;background:#002148"></i><i style="width:12.2%;background:#003057"></i></div></div>
+      <div class="alt">CBBD ratings: MUR 89 - GT 77</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Murray State -8.5</span></div>
+          <div><small>MODEL</small><span>Murray State -12.6</span></div>
+          <div class="edge "><small>EDGE</small><span>4.1</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>167.5</span></div>
+          <div><small>MODEL</small><span>166.3</span></div>
+          <div class="edge "><small>EDGE</small><span>1.2</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>MUR</b><span>OFF <i>#141</i></span><span>DEF <i>#28</i></span><span>TEMPO <i>#6</i></span></div><div class="srow"><b>GT</b><span>OFF <i>#152</i></span><span>DEF <i>#220</i></span><span>TEMPO <i>#16</i></span></div></div>
+      <div class="chips"><span class="chip">NEUTRAL</span><span class="chip out">MUR MISSED LAST GAME: Mathis Courbon (12 mpg)</span><span class="chip out">GT MISSED LAST GAME: Courtland Muldrew (12 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="stanford pacific stan pac">
+      <header class="meta"><span>4:00 PM ET</span><span>Maples Pavilion</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#F47820;color:#fff">PAC</span>
+        <div class="tname"><b><i class="rk">#162</i>Pacific</b><small>5-3</small></div>
+        <div class="proj">62</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#8c1515;color:#fff">STAN</span>
+        <div class="tname"><b><i class="rk">#91</i>Stanford</b><small>6-4</small></div>
+        <div class="proj">72</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>PAC 18%</span><span class="cap">WIN PROB</span><span>STAN 82%</span></div>
+        <div class="wpbar"><i style="width:17.5%;background:#F47820"></i><i style="width:82.5%;background:#8c1515"></i></div></div>
+      <div class="alt">CBBD ratings: PAC 64 - STAN 69</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Stanford -10.5</span></div>
+          <div><small>MODEL</small><span>Stanford -10.1</span></div>
+          <div class="edge "><small>EDGE</small><span>0.4</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>133.5</span></div>
+          <div><small>MODEL</small><span>133.1</span></div>
+          <div class="edge "><small>EDGE</small><span>0.4</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>PAC</b><span>OFF <i>#182</i></span><span>DEF <i>#166</i></span><span>TEMPO <i>#349</i></span></div><div class="srow"><b>STAN</b><span>OFF <i>#118</i></span><span>DEF <i>#58</i></span><span>TEMPO <i>#347</i></span></div></div>
+      
+    </article>
+    <article class="card b-none" data-play="0" data-s="james madison longwood jmu long">
+      <header class="meta"><span>4:00 PM ET</span><span>Atlantic Union Bank Center</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#003273;color:#fff">LONG</span>
+        <div class="tname"><b><i class="rk">#262</i>Longwood</b><small>4-4</small></div>
+        <div class="proj">72</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#450084;color:#fff">JMU</span>
+        <div class="tname"><b><i class="rk">#116</i>James Madison</b><small>5-3</small></div>
+        <div class="proj">86</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>LONG 10%</span><span class="cap">WIN PROB</span><span>JMU 90%</span></div>
+        <div class="wpbar"><i style="width:9.6%;background:#003273"></i><i style="width:90.4%;background:#450084"></i></div></div>
+      <div class="alt">CBBD ratings: LONG 73 - JMU 84</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>James Madison -9.5</span></div>
+          <div><small>MODEL</small><span>James Madison -14.1</span></div>
+          <div class="edge "><small>EDGE</small><span>4.6</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>158.5</span></div>
+          <div><small>MODEL</small><span>157.4</span></div>
+          <div class="edge "><small>EDGE</small><span>1.1</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>LONG</b><span>OFF <i>#253</i></span><span>DEF <i>#260</i></span><span>TEMPO <i>#21</i></span></div><div class="srow"><b>JMU</b><span>OFF <i>#143</i></span><span>DEF <i>#122</i></span><span>TEMPO <i>#154</i></span></div></div>
+      <div class="chips"><span class="chip out">LONG MISSED LAST GAME: Kany Musungay (20 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="washington state north dakota state wsu ndsu">
+      <header class="meta"><span>4:00 PM ET</span><span>Beasley Coliseum</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#01402A;color:#fff">NDSU</span>
+        <div class="tname"><b><i class="rk">#274</i>North Dakota State</b><small>1-9</small></div>
+        <div class="proj">70</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#981e32;color:#fff">WSU</span>
+        <div class="tname"><b><i class="rk">#121</i>Washington State</b><small>3-6</small></div>
+        <div class="proj">80</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>NDSU 17%</span><span class="cap">WIN PROB</span><span>WSU 83%</span></div>
+        <div class="wpbar"><i style="width:17.4%;background:#01402A"></i><i style="width:82.6%;background:#981e32"></i></div></div>
+      <div class="alt">CBBD ratings: NDSU 69 - WSU 81</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Washington State -10.5</span></div>
+          <div><small>MODEL</small><span>Washington State -10.1</span></div>
+          <div class="edge "><small>EDGE</small><span>0.4</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>148.5</span></div>
+          <div><small>MODEL</small><span>149.7</span></div>
+          <div class="edge "><small>EDGE</small><span>1.2</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>NDSU</b><span>OFF <i>#164</i></span><span>DEF <i>#353</i></span><span>TEMPO <i>#219</i></span></div><div class="srow"><b>WSU</b><span>OFF <i>#112</i></span><span>DEF <i>#169</i></span><span>TEMPO <i>#308</i></span></div></div>
+      <div class="chips"><span class="chip out">NDSU MISSED LAST GAME: Kaden Tate (20 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="1" data-s="jacksonville state louisiana tech jvst lt">
+      <header class="meta"><span>4:00 PM ET</span><span>Pete Mathews Coliseum</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#002d65;color:#fff">LT</span>
+        <div class="tname"><b><i class="rk">#230</i>Louisiana Tech</b><small>4-4</small></div>
+        <div class="proj">69</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#b50500;color:#fff">JVST</span>
+        <div class="tname"><b><i class="rk">#242</i>Jacksonville State</b><small>4-5</small></div>
+        <div class="proj">70</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>LT 48%</span><span class="cap">WIN PROB</span><span>JVST 52%</span></div>
+        <div class="wpbar"><i style="width:47.5%;background:#002d65"></i><i style="width:52.5%;background:#b50500"></i></div></div>
+      <div class="alt">CBBD ratings: LT 69 - JVST 71</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Jacksonville State -2.5</span></div>
+          <div><small>MODEL</small><span>Jacksonville State -0.7</span></div>
+          <div class="edge "><small>EDGE</small><span>1.8</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>134.5</span></div>
+          <div><small>MODEL</small><span>139.6</span></div>
+          <div class="edge "><small>EDGE</small><span>5.1</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      <div class="ml">ML VALUE <b>Louisiana Tech +125</b><span>+5.0% vs no-vig</span></div>
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>LT</b><span>OFF <i>#291</i></span><span>DEF <i>#149</i></span><span>TEMPO <i>#254</i></span></div><div class="srow"><b>JVST</b><span>OFF <i>#227</i></span><span>DEF <i>#263</i></span><span>TEMPO <i>#299</i></span></div></div>
+      
+    </article>
+    <article class="card b-none" data-play="1" data-s="kansas missouri ku miz">
+      <header class="meta"><span>5:00 PM ET</span><span>T-Mobile Center</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#f1b82d;color:#0b0e13">MIZ</span>
+        <div class="tname"><b><i class="rk">#34</i>Missouri</b><small>7-2</small></div>
+        <div class="proj">74</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#0051ba;color:#fff">KU</span>
+        <div class="tname"><b><i class="rk">#6</i>Kansas</b><small>8-1</small></div>
+        <div class="proj">82</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>MIZ 24%</span><span class="cap">WIN PROB</span><span>KU 76%</span></div>
+        <div class="wpbar"><i style="width:24.1%;background:#f1b82d"></i><i style="width:75.9%;background:#0051ba"></i></div></div>
+      <div class="alt">CBBD ratings: MIZ 77 - KU 79</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Kansas -6.5</span></div>
+          <div><small>MODEL</small><span>Kansas -7.6</span></div>
+          <div class="edge "><small>EDGE</small><span>1.1</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>153.5</span></div>
+          <div><small>MODEL</small><span>156.0</span></div>
+          <div class="edge "><small>EDGE</small><span>2.5</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      <div class="ml">ML VALUE <b>Kansas -298</b><span>+4.1% vs no-vig</span></div>
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>MIZ</b><span>OFF <i>#24</i></span><span>DEF <i>#49</i></span><span>TEMPO <i>#228</i></span></div><div class="srow"><b>KU</b><span>OFF <i>#17</i></span><span>DEF <i>#9</i></span><span>TEMPO <i>#29</i></span></div></div>
+      <div class="chips"><span class="chip">NEUTRAL</span><span class="chip out">KU MISSED LAST GAME: Tyran Stokes (25 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="1" data-s="tennessee nc state tenn ncsu">
+      <header class="meta"><span>7:00 PM ET</span><span>Bridgestone Arena</span></header>
+      
+      <div class="team ">
+        <span class="badge" style="background:#cc0000;color:#fff">NCSU</span>
+        <div class="tname"><b><i class="rk">#45</i>NC State</b><small>7-2</small></div>
+        <div class="proj">72</div>
+      </div>
+      <div class="team fav">
+        <span class="badge" style="background:#ff8200;color:#fff">TENN</span>
+        <div class="tname"><b><i class="rk">#26</i>Tennessee</b><small>8-1</small></div>
+        <div class="proj">75</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>NCSU 41%</span><span class="cap">WIN PROB</span><span>TENN 59%</span></div>
+        <div class="wpbar"><i style="width:41.0%;background:#cc0000"></i><i style="width:59.0%;background:#ff8200"></i></div></div>
+      <div class="alt">CBBD ratings: NCSU 74 - TENN 74</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Tennessee -4.5</span></div>
+          <div><small>MODEL</small><span>Tennessee -2.4</span></div>
+          <div class="edge "><small>EDGE</small><span>2.1</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>146.5</span></div>
+          <div><small>MODEL</small><span>147.3</span></div>
+          <div class="edge "><small>EDGE</small><span>0.8</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      <div class="ml">ML VALUE <b>NC State +170</b><span>+5.5% vs no-vig</span></div>
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>NCSU</b><span>OFF <i>#13</i></span><span>DEF <i>#101</i></span><span>TEMPO <i>#196</i></span></div><div class="srow"><b>TENN</b><span>OFF <i>#83</i></span><span>DEF <i>#7</i></span><span>TEMPO <i>#221</i></span></div></div>
+      <div class="chips"><span class="chip">NEUTRAL</span></div>
+    </article>
+    <article class="card b-none" data-play="1" data-s="missouri state tulsa most tlsa">
+      <header class="meta"><span>7:00 PM ET</span><span>Great Southern Bank Arena</span></header>
+      
+      <div class="team fav">
+        <span class="badge" style="background:#003595;color:#fff">TLSA</span>
+        <div class="tname"><b><i class="rk">#101</i>Tulsa</b><small>4-3</small></div>
+        <div class="proj">72</div>
+      </div>
+      <div class="team ">
+        <span class="badge" style="background:#5F0000;color:#fff">MOST</span>
+        <div class="tname"><b><i class="rk">#240</i>Missouri State</b><small>2-2</small></div>
+        <div class="proj">66</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>TLSA 72%</span><span class="cap">WIN PROB</span><span>MOST 28%</span></div>
+        <div class="wpbar"><i style="width:71.7%;background:#003595"></i><i style="width:28.3%;background:#5F0000"></i></div></div>
+      <div class="alt">CBBD ratings: TLSA 70 - MOST 67</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Tulsa -10.5</span></div>
+          <div><small>MODEL</small><span>Tulsa -6.2</span></div>
+          <div class="edge "><small>EDGE</small><span>4.3</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>141.5</span></div>
+          <div><small>MODEL</small><span>137.4</span></div>
+          <div class="edge "><small>EDGE</small><span>4.1</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      <div class="ml">ML VALUE <b>Missouri State +430</b><span>+10.3% vs no-vig</span></div>
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>TLSA</b><span>OFF <i>#133</i></span><span>DEF <i>#72</i></span><span>TEMPO <i>#214</i></span></div><div class="srow"><b>MOST</b><span>OFF <i>#269</i></span><span>DEF <i>#205</i></span><span>TEMPO <i>#331</i></span></div></div>
+      <div class="chips"><span class="chip">EARLY SEASON</span><span class="chip out">MOST MISSED LAST GAME: Trey Williams Jr. (35 mpg)</span></div>
+    </article>
+    <article class="card b-none" data-play="0" data-s="california vanderbilt cal van">
+      <header class="meta"><span>8:00 PM ET</span><span>Haas Pavilion</span></header>
+      
+      <div class="team fav">
+        <span class="badge" style="background:#000000;color:#fff">VAN</span>
+        <div class="tname"><b><i class="rk">#3</i>Vanderbilt</b><small>8-0</small></div>
+        <div class="proj">78</div>
+      </div>
+      <div class="team ">
+        <span class="badge" style="background:#031522;color:#fff">CAL</span>
+        <div class="tname"><b><i class="rk">#58</i>California</b><small>6-2</small></div>
+        <div class="proj">70</div>
+      </div>
+      <div class="wp"><div class="wplab"><span>VAN 78%</span><span class="cap">WIN PROB</span><span>CAL 22%</span></div>
+        <div class="wpbar"><i style="width:77.6%;background:#000000"></i><i style="width:22.4%;background:#031522"></i></div></div>
+      <div class="alt">CBBD ratings: VAN 77 - CAL 70</div>
+      
+      <div class="mkt"><div class="mlabel">SPREAD</div>
+        <div class="cols"><div><small>BOOK</small><span>Vanderbilt -9.5</span></div>
+          <div><small>MODEL</small><span>Vanderbilt -8.2</span></div>
+          <div class="edge "><small>EDGE</small><span>1.3</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="mkt"><div class="mlabel">TOTAL</div>
+        <div class="cols"><div><small>BOOK</small><span>151.5</span></div>
+          <div><small>MODEL</small><span>147.7</span></div>
+          <div class="edge "><small>EDGE</small><span>3.8</span></div></div>
+        <div class="pick none">NO PLAY</div></div>
+      
+      <div class="strip"><div class="mlabel">ADJUSTED RANKS</div><div class="srow"><b>VAN</b><span>OFF <i>#18</i></span><span>DEF <i>#4</i></span><span>TEMPO <i>#137</i></span></div><div class="srow"><b>CAL</b><span>OFF <i>#78</i></span><span>DEF <i>#51</i></span><span>TEMPO <i>#187</i></span></div></div>
+      <div class="chips"><span class="chip out">VAN MISSED LAST GAME: T.O. Barrett (17 mpg)</span><span class="chip out">CAL MISSED LAST GAME: Nojus Indrusaitis (30 mpg)</span></div>
+    </article></div>
+  <p class="foot">Opponent-adjusted offense, defense and tempo, rebuilt every morning from every game played. Edges are points vs the book. LEAN / PLAY / HAMMER. Not betting advice.</p>
+</div>
+<script>
+let mode='plays', q='';
+const cards=[...document.querySelectorAll('.card')], cnt=document.querySelector('.count');
+function apply(){let n=0;cards.forEach(c=>{const show=(q?c.dataset.s.includes(q):(mode==='all'||c.dataset.play==='1'));
+  c.classList.toggle('hide',!show); if(show)n++;}); cnt.textContent=n+' of '+cards.length+' games';}
+document.querySelectorAll('.tools button').forEach(b=>b.onclick=()=>{mode=b.dataset.f;
+  document.querySelectorAll('.tools button').forEach(x=>x.classList.toggle('on',x===b));apply();});
+document.querySelector('.tools input').oninput=ev=>{q=ev.target.value.trim().toLowerCase();apply();};
+apply();
+</script></body></html>

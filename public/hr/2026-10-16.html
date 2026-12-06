@@ -229,28 +229,40 @@ document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector
   <div class="tk-view"><div class="tk-track" id="tk-track"></div></div></div></div>
 <header class="ah-hero">
   <a href="/" class="ah-mark" aria-label="The AlgoHub home"><span>The</span>AlgoHub</a>
-  <div class="ah-today"><b>Friday, December 4</b>
-    <span>6 plays on the board across 2 sports</span></div>
+  <div class="ah-today"><b>Saturday, December 5</b>
+    <span>30 plays on the board across 3 sports</span></div>
 </header><section class="ah-board" aria-label="Top plays today">
-  <div class="ah-slip s-low" data-sport="NBA" data-pick="Hawks +1.5" data-game="76ers at Hawks">
-    <div class="ah-slip-top"><span class="ah-sport">NBA</span><span class="ah-tier">Lean</span></div>
-    <div class="ah-pick">Hawks +1.5<span>-110</span></div>
-    <div class="ah-sub">76ers at Hawks, 7:00 PM</div>
-    <div class="ah-stat"><em>+1.8</em><small>pts edge</small></div>
+  <div class="ah-slip s-top" data-sport="CBB" data-pick="Austin Peay +15.5" data-game="Kennesaw State at Austin Peay">
+    <div class="ah-slip-top"><span class="ah-sport">CBB</span><span class="ah-tier">Hammer</span></div>
+    <div class="ah-pick">Austin Peay +15.5<span>-110</span></div>
+    <div class="ah-sub">Kennesaw State at Austin Peay, 5:30 PM</div>
+    <div class="ah-stat"><em>+20.0</em><small>pts edge</small></div>
   </div>
-  <div class="ah-slip s-mid" data-sport="NHL" data-pick="VAN +1.5" data-game="BUF at VAN">
-    <div class="ah-slip-top"><span class="ah-sport">NHL</span><span class="ah-tier">Play</span></div>
-    <div class="ah-pick">VAN +1.5<span>-130</span></div>
-    <div class="ah-sub">BUF at VAN, 9:00 PM</div>
-    <div class="ah-stat"><em>+8.0</em><small>% edge</small></div>
+  <div class="ah-slip s-top" data-sport="NHL" data-pick="OVER 4.5" data-game="TBL at OTT">
+    <div class="ah-slip-top"><span class="ah-sport">NHL</span><span class="ah-tier">Hammer</span></div>
+    <div class="ah-pick">OVER 4.5<span>-140</span></div>
+    <div class="ah-sub">TBL at OTT, 7:00 PM</div>
+    <div class="ah-stat"><em>+12.7</em><small>% edge</small></div>
   </div>
-  <div class="ah-slip s-mid" data-sport="NHL" data-pick="VAN ML" data-game="BUF at VAN">
-    <div class="ah-slip-top"><span class="ah-sport">NHL</span><span class="ah-tier">Play</span></div>
-    <div class="ah-pick">VAN ML<span>+190</span></div>
-    <div class="ah-sub">BUF at VAN, 9:00 PM</div>
-    <div class="ah-stat"><em>+7.8</em><small>% edge</small></div>
+  <div class="ah-slip s-low" data-sport="EPL" data-pick="Hull ML" data-game="Hull at Bournemouth">
+    <div class="ah-slip-top"><span class="ah-sport">EPL</span><span class="ah-tier">Lean</span></div>
+    <div class="ah-pick">Hull ML<span>+628</span></div>
+    <div class="ah-sub">Hull at Bournemouth, 10:00 AM</div>
+    <div class="ah-stat"><em>+3.9</em><small>% edge</small></div>
+  </div>
+  <div class="ah-slip s-top" data-sport="CBB" data-pick="Toledo +10.5" data-game="Kent State at Toledo">
+    <div class="ah-slip-top"><span class="ah-sport">CBB</span><span class="ah-tier">Hammer</span></div>
+    <div class="ah-pick">Toledo +10.5<span>-110</span></div>
+    <div class="ah-sub">Kent State at Toledo, 6:00 PM</div>
+    <div class="ah-stat"><em>+15.7</em><small>pts edge</small></div>
+  </div>
+  <div class="ah-slip s-top" data-sport="NHL" data-pick="OVER 5.5" data-game="COL at NYR">
+    <div class="ah-slip-top"><span class="ah-sport">NHL</span><span class="ah-tier">Hammer</span></div>
+    <div class="ah-pick">OVER 5.5<span>+120</span></div>
+    <div class="ah-sub">COL at NYR, 7:00 PM</div>
+    <div class="ah-stat"><em>+11.5</em><small>% edge</small></div>
   </div></section>
-<nav class="sports" aria-label="Sports"><a href="/nfl/" class="">NFL</a><a href="/cfb/" class="">CFB</a><a href="/cbb/" class="">CBB</a><a href="/nba/" class="live">NBA</a><a href="/nhl/" class="live">NHL</a><a href="/epl/" class="">Premier League</a><a href="/mlb/" class="">MLB</a><a href="/hr/" class="" aria-current=page>Home Runs</a><a href="/golf/" class="">Golf</a></nav>
+<nav class="sports" aria-label="Sports"><a href="/nfl/" class="">NFL</a><a href="/cfb/" class="">CFB</a><a href="/cbb/" class="live">CBB</a><a href="/nba/" class="">NBA</a><a href="/nhl/" class="live">NHL</a><a href="/epl/" class="live">Premier League</a><a href="/mlb/" class="">MLB</a><a href="/hr/" class="" aria-current=page>Home Runs</a><a href="/golf/" class="">Golf</a></nav>
 <main><div class="bar"><div class="panes" role="tablist"><button role="tab" data-p="p-topbats" aria-selected="true">Top bats</button></div><label class="slate">Slate <select onchange="location=this.value" aria-label="Pick a slate"><option value="/hr/2026-10-26.html">Mon Oct 26</option><option value="/hr/2026-10-23.html">Fri Oct 23</option><option value="/hr/2026-10-19.html">Mon Oct 19</option><option value="/hr/2026-10-17.html">Sat Oct 17</option><option value="/hr/2026-10-16.html" selected>Fri Oct 16</option><option value="/hr/2026-10-15.html">Thu Oct 15</option><option value="/hr/2026-10-14.html">Wed Oct 14</option><option value="/hr/2026-10-13.html">Tue Oct 13</option></select></label></div><section class="pane" id="p-topbats"><p class="note">No new slate yet. This is the last run (Fri Oct 16).</p><iframe class="cards" src="/cards/hr_2026-10-16.html" title="Home run board" loading="lazy" onload="fit(this)"></iframe></section></main>
 <footer class="ah-foot"><span>Model picks for entertainment. Not betting advice.</span><span>@TheAlgoHub</span></footer>
 </div><div class="st" id="st" hidden aria-label="Big bets on the Novig exchange">
@@ -266,7 +278,7 @@ document.querySelectorAll('.panes button').forEach(b=>b.onclick=()=>{
 const h=location.hash.slice(1); const hb=h&&document.querySelector('.panes button[data-p="'+h+'"]'); if(hb) hb.click();
 </script><script>
 (function(){
-const PICKS=[{"sport": "NBA", "pick": "Hawks +1.5", "game": "76ers at Hawks"}, {"sport": "NHL", "pick": "UNDER 6.5", "game": "SJS at NYI"}, {"sport": "NHL", "pick": "CHI ML", "game": "CHI at STL"}, {"sport": "NHL", "pick": "VAN ML", "game": "BUF at VAN"}, {"sport": "NHL", "pick": "VAN +1.5", "game": "BUF at VAN"}, {"sport": "NHL", "pick": "UNDER 6.5", "game": "BUF at VAN"}], SP={"NBA": ["basketball/nba", ""], "NHL": ["hockey/nhl", ""]};
+const PICKS=[{"sport": "CBB", "pick": "App State +17.5", "game": "App State at Kentucky"}, {"sport": "CBB", "pick": "Western Michigan +1.5", "game": "Western Michigan at Bowling Green"}, {"sport": "CBB", "pick": "Delaware +2.5", "game": "Yale at Delaware"}, {"sport": "CBB", "pick": "IU Indianapolis +2.5", "game": "Oakland at IU Indianapolis"}, {"sport": "CBB", "pick": "Lindenwood +1.25", "game": "Omaha at Lindenwood"}, {"sport": "CBB", "pick": "Central Michigan +3.5", "game": "Ohio at Central Michigan"}, {"sport": "CBB", "pick": "Pennsylvania +2.5", "game": "Temple at Pennsylvania"}, {"sport": "CBB", "pick": "Austin Peay +15.5", "game": "Kennesaw State at Austin Peay"}, {"sport": "CBB", "pick": "Troy +8.5", "game": "UAB at Troy"}, {"sport": "CBB", "pick": "Toledo +10.5", "game": "Kent State at Toledo"}, {"sport": "CBB", "pick": "Florida A&M +35.5", "game": "Florida A&M at Tennessee State"}, {"sport": "CBB", "pick": "Montana +36.5", "game": "Montana at Utah State"}, {"sport": "CBB", "pick": "Charleston Southern +2.5", "game": "Charleston Southern at South Carolina State"}, {"sport": "CBB", "pick": "UMass Lowell +21.5", "game": "UMass Lowell at Boston College"}, {"sport": "CBB", "pick": "Abilene Christian +6.5", "game": "South Dakota State at Abilene Christian"}, {"sport": "CBB", "pick": "Valparaiso +18.5", "game": "Valparaiso at UNC Wilmington"}, {"sport": "NHL", "pick": "TBL ML", "game": "TBL at OTT"}, {"sport": "NHL", "pick": "TBL +1.5", "game": "TBL at OTT"}, {"sport": "NHL", "pick": "OVER 4.5", "game": "TBL at OTT"}, {"sport": "NHL", "pick": "NYR ML", "game": "COL at NYR"}, {"sport": "NHL", "pick": "NYR +1.5", "game": "COL at NYR"}, {"sport": "NHL", "pick": "OVER 5.5", "game": "COL at NYR"}, {"sport": "NHL", "pick": "CAR ML", "game": "TOR at CAR"}, {"sport": "NHL", "pick": "CAR -1.5", "game": "TOR at CAR"}, {"sport": "NHL", "pick": "UNDER 7.5", "game": "TOR at CAR"}, {"sport": "NHL", "pick": "OVER 4.5", "game": "WPG at VGK"}, {"sport": "NHL", "pick": "VAN ML", "game": "DAL at VAN"}, {"sport": "NHL", "pick": "VAN +1.5", "game": "DAL at VAN"}, {"sport": "NHL", "pick": "UNDER 6.5", "game": "DAL at VAN"}, {"sport": "EPL", "pick": "Hull ML", "game": "Hull at Bournemouth"}], SP={"CBB": ["basketball/mens-college-basketball", "&groups=50&limit=400"], "EPL": ["soccer/eng.1", ""], "NHL": ["hockey/nhl", ""]};
 const ALIAS={NHL:{TBL:'TB',NJD:'NJ',SJS:'SJ',LAK:'LA',UTA:'UTAH'},MLB:{CWS:'CHW',TBR:'TB',KCR:'KC',SDP:'SD',SFG:'SF',WSN:'WSH'},NFL:{LA:'LAR',WAS:'WSH'},EPL:{'Man United':'Manchester United','Man City':'Manchester City',"Nott'm Forest":'Nottingham Forest',Wolves:'Wolverhampton Wanderers'}};
 const norm=s=>(s||'').toLowerCase().replace(/&/g,'and').replace(/\bstate\b/g,'st').replace(/\bsaint\b/g,'st').replace(/[^a-z0-9]/g,'');
 const keys=t=>[t.abbreviation,t.displayName,t.shortDisplayName,t.location,t.nickname,(t.location||'')+' '+(t.name||'')].filter(Boolean).map(norm);

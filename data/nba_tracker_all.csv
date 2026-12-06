@@ -274,3 +274,5 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401910086,2026-12-03,Wizards @ Heat,121-125,Heat,79.6,W,Heat,0.0,L
 401910087,2026-12-03,Cavaliers @ Bulls,116-104,Cavaliers,56.1,W,Bulls,1.0,L
 401910089,2026-12-03,Jazz @ Trail Blazers,109-118,Trail Blazers,78.3,W,Trail Blazers,0.4,L
+401909450,2026-12-04,76ers @ Hawks,98-107,Hawks,52.6,W,Hawks,1.8,W
+401909451,2026-12-04,Spurs @ Mavericks,129-122,Spurs,75.3,W,Mavericks,0.1,W

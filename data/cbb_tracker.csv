@@ -276,10 +276,10 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 375551,2026-12-02,Dartmouth @ Davidson,59-74,SPREAD,PLAY,Davidson -13.5,-110.0,5.9,W,0.9090909090909092
 375557,2026-12-02,Houston Christian @ Louisiana,68-63,SPREAD,LEAN,Houston Christian +1.5,-110.0,-1.5,W,0.9090909090909092
 378180,2026-12-02,UT Martin @ Eastern Kentucky,72-67,ML,VALUE,Eastern Kentucky ML,154.0,10.0,L,-1.0
-373019,2026-12-03,Weber State @ Utah Tech,77-82,ML,VALUE,Utah Tech ML,-245.0,4.6,W,0.40816326530612246
+373019,2026-12-03,Weber State @ Utah Tech,77-82,ML,VALUE,Utah Tech ML,-245.0,4.6,W,0.4081632653061224
 373020,2026-12-03,Montana @ Northern Arizona,80-62,ML,VALUE,Northern Arizona ML,-120.0,25.2,L,-1.0
 373022,2026-12-03,Idaho @ Northern Colorado,74-76,ML,VALUE,Idaho ML,-111.0,6.1,L,-1.0
-373023,2026-12-03,Eastern Washington @ Portland State,71-86,ML,VALUE,Portland State ML,-230.0,6.9,W,0.43478260869565216
+373023,2026-12-03,Eastern Washington @ Portland State,71-86,ML,VALUE,Portland State ML,-230.0,6.9,W,0.4347826086956521
 375562,2026-12-03,UT Rio Grande Valley @ Nicholls,77-72,ML,VALUE,Nicholls ML,120.0,5.7,L,-1.0
 375563,2026-12-03,South Dakota @ North Florida,78-67,ML,VALUE,North Florida ML,-130.0,9.8,L,-1.0
 375568,2026-12-03,Princeton @ Vermont,78-73,ML,VALUE,Princeton ML,-130.0,19.6,W,0.7692307692307693
@@ -287,4 +287,11 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 375570,2026-12-03,Northern Illinois @ Green Bay,74-71,ML,VALUE,Northern Illinois ML,105.0,6.5,W,1.05
 375571,2026-12-03,Washington State @ Southern Illinois,69-84,ML,VALUE,Washington State ML,-120.0,5.2,L,-1.0
 375575,2026-12-03,Utah Valley @ Long Beach State,68-80,ML,VALUE,Long Beach State ML,230.0,6.6,W,2.3
-375576,2026-12-03,Sacramento State @ Cal State Fullerton,84-94,ML,VALUE,Cal State Fullerton ML,-298.0,15.9,W,0.33557046979865773
+375576,2026-12-03,Sacramento State @ Cal State Fullerton,84-94,ML,VALUE,Cal State Fullerton ML,-298.0,15.9,W,0.3355704697986577
+373027,2026-12-04,Illinois @ UConn,90-68,ML,VALUE,Illinois ML,-198.0,9.0,W,0.5050505050505051
+373028,2026-12-04,Brown @ Bryant,67-64,ML,VALUE,Bryant ML,-135.0,6.6,L,-1.0
+375578,2026-12-04,Norfolk State @ Florida A&M,70-59,ML,VALUE,Florida A&M ML,275.0,6.7,L,-1.0
+375582,2026-12-04,Lafayette @ Fairleigh Dickinson,74-78,ML,VALUE,Lafayette ML,-120.0,6.0,L,-1.0
+375584,2026-12-04,Sacred Heart @ Marist,63-54,ML,VALUE,Marist ML,-142.0,14.7,L,-1.0
+375589,2026-12-04,Sam Houston @ Rice,71-79,ML,VALUE,Sam Houston ML,-115.0,8.5,L,-1.0
+375590,2026-12-04,Hawai'i @ Loyola Marymount,61-56,ML,VALUE,Loyola Marymount ML,-155.0,13.7,L,-1.0
