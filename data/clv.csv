@@ -26,6 +26,8 @@ nfl,2026-11-22,MIA @ BUF,ML,VALUE,MIA ML,8%,-0.0,%
 nfl,2026-11-22,NO @ CHI,ML,VALUE,NO ML,15%,0.3,%
 nfl,2026-11-22,TEN @ DAL,ML,VALUE,TEN ML,24%,-0.2,%
 nfl,2026-11-22,PIT @ PHI,TOTAL,LEAN,OVER 37.5,37.5,0.0,pts
+nfl,2026-12-06,HOU @ PIT,TOTAL,LEAN,OVER 36.5,36.5,0.0,pts
+nfl,2026-12-06,HOU @ PIT,ML,VALUE,PIT ML,46%,-0.3,%
 cfb,2026-11-20,Clemson @ Duke,SPREAD,STRONG,Duke -12,-12.5,0.5,pts
 cfb,2026-11-20,Oregon @ Michigan State,SPREAD,STRONG,Michigan State +18,+18.5,-0.5,pts
 cfb,2026-11-20,New Mexico @ Wyoming,SPREAD,STRONG,Wyoming +9,+9.5,-0.5,pts
@@ -48,7 +50,6 @@ cfb,2026-11-28,Texas State @ Utah State,SPREAD,LEAN,Texas State -7,-6.5,-0.5,pts
 cfb,2026-12-04,San Diego State @ Boise State,SPREAD,LEAN,Boise State -17.5,-17.5,0.0,pts
 cfb,2026-12-04,Texas Tech @ Utah,SPREAD,LEAN,Utah -1.5,-1.5,0.0,pts
 cfb,2026-12-05,North Texas @ UTSA,SPREAD,LEAN,North Texas +4.5,+4.5,0.0,pts
-nhl,2026-11-12,TBL @ CBJ,TOTAL,LEAN,UNDER 6.5,6.5,-0.7,%
 nhl,2026-11-22,CAR @ NYR,TOTAL,PLAY,UNDER 6.5,6.5,-0.6,%
 nhl,2026-11-27,UTA @ NSH,ML,LEAN,UTA ML,53%,0.8,%
 nhl,2026-11-28,ANA @ LAK,ML,LEAN,ANA ML,43%,-0.2,%
@@ -57,13 +58,9 @@ nhl,2026-11-28,ANA @ LAK,TOTAL,LEAN,UNDER 6.5,6.5,-0.7,%
 nhl,2026-11-30,MTL @ UTA,ML,PLAY,UTA ML,46%,-2.3,%
 nhl,2026-11-30,MTL @ UTA,PUCK LINE,LEAN,UTA +1.5,+1.5,-1.2,%
 nhl,2026-12-04,CHI @ STL,ML,LEAN,CHI ML,28%,-1.2,%
-cbb,2026-11-24,Ole Miss @ BYU,ML,VALUE,Ole Miss ML,55%,13.1,%
-cbb,2026-11-24,TCU @ Miami,ML,VALUE,Miami ML,66%,-3.0,%
-cbb,2026-11-24,Tennessee @ Maryland,ML,VALUE,Tennessee ML,56%,-0.9,%
-cbb,2026-11-24,North Dakota @ Detroit Mercy,ML,VALUE,Detroit Mercy ML,36%,-1.4,%
-cbb,2026-11-24,Long Beach State @ Arkansas State,ML,VALUE,Long Beach State ML,34%,-3.6,%
-cbb,2026-11-24,Lindenwood @ New Haven,ML,VALUE,Lindenwood ML,55%,-1.8,%
-cbb,2026-11-24,Stanford @ Colorado,ML,VALUE,Colorado ML,38%,-1.9,%
+nhl,2026-12-06,WPG @ ANA,TOTAL,LEAN,UNDER 6.5,6.5,-0.2,%
+nhl,2026-12-06,BUF @ SEA,ML,LEAN,SEA ML,40%,-2.3,%
+nhl,2026-12-06,BUF @ SEA,PUCK LINE,LEAN,SEA +1.5,+1.5,-3.3,%
 cbb,2026-11-26,Boston College @ UCF,ML,VALUE,Boston College ML,45%,-1.5,%
 cbb,2026-11-26,South Carolina @ Arizona State,ML,VALUE,South Carolina ML,35%,-3.2,%
 cbb,2026-11-27,Hampton @ UMass Lowell,ML,VALUE,UMass Lowell ML,52%,-5.2,%
@@ -88,3 +85,4 @@ nba,2026-11-15,Hornets @ Clippers,SPREAD,PLAY,Clippers +1.5,-1.5,3.0,pts
 nba,2026-11-15,Hornets @ Clippers,ML,VALUE,Clippers ML,51%,1.0,%
 nba,2026-11-20,Raptors @ Pistons,TOTAL,LEAN,OVER 216.5,215.5,-1.0,pts
 nba,2026-11-28,76ers @ Rockets,TOTAL,LEAN,OVER 220.5,228.5,8.0,pts
+nba,2026-12-06,Kings @ Nuggets,SPREAD,LEAN,Kings +14.5,+14.5,0.0,pts

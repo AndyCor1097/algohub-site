@@ -278,3 +278,10 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401909451,2026-12-04,Spurs @ Mavericks,129-122,Spurs,75.3,W,Mavericks,0.1,W
 401909452,2026-12-05,Celtics @ Pistons,117-103,Celtics,50.2,W,,,
 401909453,2026-12-05,Grizzlies @ Trail Blazers,102-88,Trail Blazers,58.8,L,Grizzlies,0.3,W
+401937096,2026-12-06,Suns @ Rockets,110-121,Rockets,79.6,W,Rockets,0.2,W
+401937097,2026-12-06,Bucks @ Jazz,109-136,Jazz,56.7,W,Bucks,0.2,L
+401937098,2026-12-06,Magic @ Cavaliers,118-105,Cavaliers,52.9,L,Magic,0.0,W
+401937099,2026-12-06,Wizards @ Knicks,115-112,Knicks,81.1,L,Knicks,0.2,L
+401937100,2026-12-06,Clippers @ Timberwolves,104-105,Timberwolves,77.4,W,Timberwolves,2.0,L
+401937101,2026-12-06,Lakers @ Thunder,117-113,Lakers,54.5,W,Thunder,0.9,L
+401937102,2026-12-06,Kings @ Nuggets,102-115,Nuggets,84.2,W,Kings,1.7,W
