@@ -81,8 +81,6 @@ cbb,2026-12-05,Florida Gulf Coast @ Pepperdine,ML,VALUE,Florida Gulf Coast ML,20
 cbb,2026-12-05,Weber State @ Southern Utah,ML,VALUE,Southern Utah ML,62%,-0.7,%
 cbb,2026-12-05,Idaho State @ Utah Tech,ML,VALUE,Idaho State ML,42%,-1.7,%
 cbb,2026-12-05,Gonzaga @ UCLA,ML,VALUE,UCLA ML,54%,-2.8,%
-nba,2026-11-15,Hornets @ Clippers,SPREAD,PLAY,Clippers +1.5,-1.5,3.0,pts
-nba,2026-11-15,Hornets @ Clippers,ML,VALUE,Clippers ML,51%,1.0,%
 nba,2026-11-20,Raptors @ Pistons,TOTAL,LEAN,OVER 216.5,215.5,-1.0,pts
 nba,2026-11-28,76ers @ Rockets,TOTAL,LEAN,OVER 220.5,228.5,8.0,pts
 nba,2026-12-06,Kings @ Nuggets,SPREAD,LEAN,Kings +14.5,+14.5,0.0,pts

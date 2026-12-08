@@ -69,3 +69,13 @@ game_id,date,matchup,score,proj,proj_result,actual,hit,top_score,exact,ou_lean,o
 2026-12-02_Hull_Nott'mForest,2026-12-02,Nott'm Forest @ Hull,1-1,1.0-1.2,A,D,0,1-1,1,Under,1
 2026-12-02_Chelsea_CrystalPalace,2026-12-02,Crystal Palace @ Chelsea,1-2,1.2-2.1,H,H,1,2-1,1,Over,1
 2026-12-03_Tottenham_Fulham,2026-12-03,Fulham @ Tottenham,1-1,1.1-1.4,H,D,0,1-1,1,Over,0
+2026-12-05_Brentford_ManCity,2026-12-05,Man City @ Brentford,1-1,1.6-1.4,A,D,0,1-1,1,Over,0
+2026-12-05_Nott'mForest_Brighton,2026-12-05,Brighton @ Nott'm Forest,0-0,1.3-1.2,A,D,0,1-1,0,Over,0
+2026-12-05_ManUnited_Coventry,2026-12-05,Coventry @ Man United,1-3,1.1-2.1,H,H,1,1-1,0,Over,1
+2026-12-05_Leeds_Ipswich,2026-12-05,Ipswich @ Leeds,1-2,0.8-2.1,H,H,1,2-0,0,Over,1
+2026-12-05_Bournemouth_Hull,2026-12-05,Hull @ Bournemouth,2-0,0.9-1.5,H,A,0,1-1,0,Over,0
+2026-12-05_AstonVilla_CrystalPalace,2026-12-05,Crystal Palace @ Aston Villa,3-3,1.1-2.0,H,D,0,1-1,0,Over,1
+2026-12-05_Chelsea_Liverpool,2026-12-05,Liverpool @ Chelsea,0-3,1.7-1.6,A,H,0,1-1,0,Over,1
+2026-12-06_Tottenham_Arsenal,2026-12-06,Arsenal @ Tottenham,1-1,1.5-0.9,A,D,0,1-1,1,Under,1
+2026-12-06_Newcastle_Sunderland,2026-12-06,Sunderland @ Newcastle,1-0,0.9-1.6,H,A,0,1-1,0,Over,0
+2026-12-06_Everton_Fulham,2026-12-06,Fulham @ Everton,2-2,1.0-1.2,H,D,0,1-1,0,Under,0

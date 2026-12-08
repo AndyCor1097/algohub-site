@@ -285,3 +285,7 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401937100,2026-12-06,Clippers @ Timberwolves,104-105,Timberwolves,77.4,W,Timberwolves,2.0,L
 401937101,2026-12-06,Lakers @ Thunder,117-113,Lakers,54.5,W,Thunder,0.9,L
 401937102,2026-12-06,Kings @ Nuggets,102-115,Nuggets,84.2,W,Kings,1.7,W
+401937103,2026-12-07,Heat @ Pacers,110-138,Heat,52.6,L,Heat,2.5,L
+401937104,2026-12-07,Hornets @ Raptors,111-117,Raptors,69.8,W,Raptors,0.2,L
+401937105,2026-12-07,Nets @ Bulls,118-91,Bulls,60.6,L,Bulls,0.5,L
+401937106,2026-12-07,Warriors @ Pelicans,120-119,Warriors,58.7,W,Warriors,0.4,L
