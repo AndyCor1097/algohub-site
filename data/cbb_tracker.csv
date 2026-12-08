@@ -368,13 +368,19 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 373073,2026-12-06,Missouri @ Kansas,64-97,ML,VALUE,Kansas ML,-258.0,6.8,W,0.3875968992248062
 373076,2026-12-06,NC State @ Tennessee,79-78,ML,VALUE,NC State ML,180.0,5.6,W,1.8
 373077,2026-12-06,Vermont @ Florida,47-87,SPREAD,LEAN,Vermont +32.5,-110.0,-5.2,L,-1.0
-373079,2026-12-06,Navy @ Air Force,74-88,ML,VALUE,Air Force ML,-265.0,6.8,W,0.37735849056603776
+373079,2026-12-06,Navy @ Air Force,74-88,ML,VALUE,Air Force ML,-265.0,6.8,W,0.3773584905660377
 375662,2026-12-06,Tulsa @ Missouri State,75-50,ML,VALUE,Missouri State ML,455.0,9.9,L,-1.0
-375663,2026-12-06,Mississippi Valley State @ North Texas,60-67,SPREAD,PLAY,Mississippi Valley State +26.5,-110.0,-10.3,W,0.9090909090909091
+375663,2026-12-06,Mississippi Valley State @ North Texas,60-67,SPREAD,PLAY,Mississippi Valley State +26.5,-110.0,-10.3,W,0.9090909090909092
 375670,2026-12-06,Princeton @ Northeastern,72-77,ML,VALUE,Princeton ML,-115.0,12.4,L,-1.0
-375671,2026-12-06,Murray State @ Georgia Tech,88-77,SPREAD,LEAN,Murray State -7.5,-110.0,-5.2,W,0.9090909090909091
-375672,2026-12-06,Le Moyne @ Clemson,40-64,SPREAD,PLAY,Le Moyne +26.5,-110.0,-8.7,W,0.9090909090909091
+375671,2026-12-06,Murray State @ Georgia Tech,88-77,SPREAD,LEAN,Murray State -7.5,-110.0,-5.2,W,0.9090909090909092
+375672,2026-12-06,Le Moyne @ Clemson,40-64,SPREAD,PLAY,Le Moyne +26.5,-110.0,-8.7,W,0.9090909090909092
 375675,2026-12-06,Fairfield @ Merrimack,60-67,ML,VALUE,Fairfield ML,235.0,4.2,L,-1.0
 375680,2026-12-06,Siena @ Quinnipiac,99-78,ML,VALUE,Siena ML,-166.0,9.3,W,0.6024096385542169
 375685,2026-12-06,Louisiana @ Tulane,78-73,ML,VALUE,Tulane ML,-205.0,8.9,L,-1.0
 375686,2026-12-06,Davidson @ Charleston,98-79,ML,VALUE,Davidson ML,-125.0,5.3,W,0.8
+375689,2026-12-07,Texas A&M-Corpus Christi @ New Orleans,86-77,ML,VALUE,Texas A&M-Corpus Christi ML,-163.5,6.7,W,0.6116207951070336
+375691,2026-12-07,Indiana @ Iowa,91-71,ML,VALUE,Iowa ML,-122.0,18.6,L,-1.0
+375695,2026-12-07,Mercyhurst @ Coppin State,89-87,SPREAD,LEAN,Coppin State +2.5,-110.0,3.7,W,0.9090909090909091
+375695,2026-12-07,Mercyhurst @ Coppin State,89-87,ML,VALUE,Coppin State ML,114.0,9.4,L,-1.0
+375699,2026-12-07,Houston Christian @ SE Louisiana,77-84,ML,VALUE,SE Louisiana ML,100.0,4.9,W,1.0
+375702,2026-12-07,Florida Gulf Coast @ Loyola Marymount,69-73,ML,VALUE,Florida Gulf Coast ML,260.0,5.4,L,-1.0
