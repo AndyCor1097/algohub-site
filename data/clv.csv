@@ -61,8 +61,8 @@ nhl,2026-12-04,CHI @ STL,ML,LEAN,CHI ML,28%,-1.2,%
 nhl,2026-12-06,WPG @ ANA,TOTAL,LEAN,UNDER 6.5,6.5,-0.2,%
 nhl,2026-12-06,BUF @ SEA,ML,LEAN,SEA ML,40%,-2.3,%
 nhl,2026-12-06,BUF @ SEA,PUCK LINE,LEAN,SEA +1.5,+1.5,-3.3,%
-cbb,2026-11-26,Boston College @ UCF,ML,VALUE,Boston College ML,45%,-1.5,%
-cbb,2026-11-26,South Carolina @ Arizona State,ML,VALUE,South Carolina ML,35%,-3.2,%
+nhl,2026-12-08,SEA @ SJS,ML,LEAN,SEA ML,41%,-3.3,%
+nhl,2026-12-08,SEA @ SJS,PUCK LINE,LEAN,SEA +1.5,+1.5,-1.7,%
 cbb,2026-11-27,Hampton @ UMass Lowell,ML,VALUE,UMass Lowell ML,52%,-5.2,%
 cbb,2026-11-27,Wake Forest @ Memphis,ML,VALUE,Memphis ML,53%,-0.1,%
 cbb,2026-11-27,Navy @ Fairfield,ML,VALUE,Fairfield ML,67%,-0.5,%
@@ -81,6 +81,12 @@ cbb,2026-12-05,Florida Gulf Coast @ Pepperdine,ML,VALUE,Florida Gulf Coast ML,20
 cbb,2026-12-05,Weber State @ Southern Utah,ML,VALUE,Southern Utah ML,62%,-0.7,%
 cbb,2026-12-05,Idaho State @ Utah Tech,ML,VALUE,Idaho State ML,42%,-1.7,%
 cbb,2026-12-05,Gonzaga @ UCLA,ML,VALUE,UCLA ML,54%,-2.8,%
+cbb,2026-12-08,IU Indianapolis @ Kansas State,ML,VALUE,IU Indianapolis ML,8%,-2.8,%
+cbb,2026-12-08,Mercer @ Arizona State,SPREAD,LEAN,Mercer +19.5,+19.5,0.0,pts
+cbb,2026-12-08,Mercer @ Arizona State,ML,VALUE,Mercer ML,4%,-2.1,%
 nba,2026-11-20,Raptors @ Pistons,TOTAL,LEAN,OVER 216.5,215.5,-1.0,pts
 nba,2026-11-28,76ers @ Rockets,TOTAL,LEAN,OVER 220.5,228.5,8.0,pts
 nba,2026-12-06,Kings @ Nuggets,SPREAD,LEAN,Kings +14.5,+14.5,0.0,pts
+nba,2026-12-08,Spurs @ Grizzlies,SPREAD,LEAN,Grizzlies +8.5,+9.5,-1.0,pts
+nba,2026-12-08,Spurs @ Grizzlies,TOTAL,LEAN,OVER 218.5,218.5,0.0,pts
+nba,2026-12-08,Spurs @ Grizzlies,ML,VALUE,Grizzlies ML,22%,-2.8,%

@@ -289,3 +289,5 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401937104,2026-12-07,Hornets @ Raptors,111-117,Raptors,69.8,W,Raptors,0.2,L
 401937105,2026-12-07,Nets @ Bulls,118-91,Bulls,60.6,L,Bulls,0.5,L
 401937106,2026-12-07,Warriors @ Pelicans,120-119,Warriors,58.7,W,Warriors,0.4,L
+401937079,2026-12-08,Celtics @ Hawks,111-97,Celtics,61.5,W,Hawks,1.2,L
+401937080,2026-12-08,Spurs @ Grizzlies,109-91,Spurs,70.1,W,Grizzlies,2.3,L

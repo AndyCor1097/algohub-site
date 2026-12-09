@@ -1,5 +1,4 @@
 sport,day,game,market,bet,dk,sharp,ev,model_agrees
-cbb,2026-12-08,La Salle @ Monmouth,Spread,La Salle +1.5,+1.5 (-110),Pinnacle -1,9.8,True
-nfl,2026-12-13,DEN @ NYJ,Spread,DEN -2.5,-110 (assumed),Novig 55%,5.0,False
-nfl,2026-12-13,IND @ PHI,Spread,PHI -2.5,-110 (assumed),Novig 55%,5.0,False
-nfl,2026-12-13,NYG @ SEA,Spread,SEA -6.5,-110 (assumed),Novig 55%,4.0,False
+cbb,2026-12-09,Kennesaw State @ Georgia State,Spread,Georgia State +1.5,+1.5 (-110),Pinnacle -1,9.8,True
+cbb,2026-12-09,NJIT @ New Haven,Spread,New Haven -1.5,-1.5 (-110),Pinnacle -3,4.0,True
+nfl,2026-12-13,LAC @ LV,Spread,LV -2.5,-110 (assumed),Novig 55%,5.5,True
