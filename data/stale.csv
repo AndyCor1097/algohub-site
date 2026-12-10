@@ -1,3 +1,4 @@
 sport,day,game,market,bet,dk,sharp,ev,model_agrees
-cbb,2026-12-09,Kennesaw State @ Georgia State,Spread,Georgia State +1.5,+1.5 (-110),Pinnacle -1,9.8,True
-nfl,2026-12-13,LAC @ LV,Spread,LV -2.5,-110 (assumed),Novig 55%,5.5,True
+nfl,2026-12-13,HOU @ WAS,Spread,WAS +3.5,-110 (assumed),Novig 55%,4.5,True
+nfl,2026-12-13,IND @ PHI,Spread,PHI -2.5,-110 (assumed),Novig 54%,2.6,False
+nfl,2026-12-13,ATL @ CLE,Spread,ATL +3.5,-110 (assumed),Novig 54%,2.1,False

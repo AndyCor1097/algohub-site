@@ -1,7 +1,6 @@
 game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 375009,2026-11-15,Quinnipiac @ Central Connecticut,67-72,ML,VALUE,Central Connecticut ML,150.0,4.7,W,1.5
 372830,2026-11-17,Arkansas @ Indiana,76-81,SPREAD,LEAN,Indiana +0.5,-110.0,5.5,W,0.9090909090909092
-372830,2026-11-17,Arkansas @ Indiana,76-81,ML,VALUE,Indiana ML,5.0,4.6,W,0.05
 372832,2026-11-17,Fordham @ Manhattan,80-61,ML,VALUE,Manhattan ML,500.0,7.3,L,-1.0
 372838,2026-11-17,Villanova @ Pittsburgh,61-81,SPREAD,PLAY,Pittsburgh +1.5,-110.0,11.0,W,0.9090909090909092
 372838,2026-11-17,Villanova @ Pittsburgh,61-81,ML,VALUE,Pittsburgh ML,102.5,33.9,W,1.025
@@ -20,7 +19,6 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 378058,2026-11-18,James Madison @ Towson,70-52,ML,VALUE,Towson ML,-163.0,9.1,L,-1.0
 372864,2026-11-19,UMBC @ Ohio State,62-101,SPREAD,LEAN,UMBC +30.5,-110.0,-5.3,L,-1.0
 375132,2026-11-19,Texas A&M @ TCU,97-92,ML,VALUE,Texas A&M ML,-107.5,7.4,W,0.9302325581395348
-375133,2026-11-19,Tulane @ Louisiana Tech,67-74,ML,VALUE,Tulane ML,0.0,51.9,L,-1.0
 375140,2026-11-19,Montana State @ High Point,74-85,ML,VALUE,Montana State ML,712.5,6.3,L,-1.0
 375142,2026-11-19,Wisconsin @ Seton Hall,69-74,ML,VALUE,Seton Hall ML,165.0,9.2,W,1.65
 378686,2026-11-19,Notre Dame @ Auburn,78-73,ML,VALUE,Auburn ML,-165.5,5.9,L,-1.0
@@ -37,7 +35,6 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 375169,2026-11-20,Dayton @ Utah,63-46,ML,VALUE,Utah ML,-115.0,5.5,L,-1.0
 375173,2026-11-20,Kansas City @ Iona,61-62,ML,VALUE,Iona ML,-192.0,4.2,W,0.5208333333333334
 375176,2026-11-20,UT Arlington @ Northwestern State,69-62,ML,VALUE,Northwestern State ML,142.5,6.5,L,-1.0
-378076,2026-11-20,Georgia State @ Jacksonville State,77-82,ML,VALUE,Georgia State ML,-1.5,39.8,L,-1.0
 378691,2026-11-20,Wisconsin @ Murray State,53-70,ML,VALUE,Murray State ML,145.0,6.8,W,1.45
 378692,2026-11-20,Seton Hall @ NC State,87-81,ML,VALUE,NC State ML,-148.0,6.3,L,-1.0
 372888,2026-11-21,Brown @ Vermont,71-84,ML,VALUE,Vermont ML,-186.0,11.3,W,0.5376344086021505
@@ -49,7 +46,6 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 372896,2026-11-21,Army @ Binghamton,46-67,ML,VALUE,Binghamton ML,100.0,5.0,W,1.0
 375182,2026-11-21,Southern Miss @ Nicholls,80-69,ML,VALUE,Nicholls ML,134.5,5.2,L,-1.0
 375184,2026-11-21,Siena @ Bucknell,93-87,ML,VALUE,Bucknell ML,222.5,6.6,L,-1.0
-375185,2026-11-21,Columbia @ Boston University,80-71,ML,VALUE,Boston University ML,0.0,45.7,L,-1.0
 375186,2026-11-21,UAlbany @ Canisius,81-91,ML,VALUE,Canisius ML,110.0,12.7,W,1.1
 375187,2026-11-21,New Hampshire @ New Haven,47-50,ML,VALUE,New Haven ML,112.0,4.8,W,1.12
 375189,2026-11-21,Little Rock @ North Florida,87-99,ML,VALUE,North Florida ML,170.0,12.4,W,1.7
@@ -110,7 +106,6 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 378103,2026-11-24,Wright State @ St. Bonaventure,70-72,ML,VALUE,Wright State ML,-106.5,16.9,L,-1.0
 378104,2026-11-24,Ohio @ New Mexico State,69-68,ML,VALUE,New Mexico State ML,177.5,6.5,L,-1.0
 378106,2026-11-24,Lindenwood @ New Haven,60-63,ML,VALUE,Lindenwood ML,-130.0,6.6,L,-1.0
-378108,2026-11-24,App State @ Yale,50-57,ML,VALUE,Yale ML,-1.5,50.5,W,66.66666666666667
 378112,2026-11-24,Florida A&M @ South Alabama,49-74,SPREAD,LEAN,Florida A&M +18.5,-110.0,-3.1,L,-1.0
 378114,2026-11-24,Oral Roberts @ UT Arlington,84-80,ML,VALUE,UT Arlington ML,-205.0,10.1,L,-1.0
 378703,2026-11-24,Ole Miss @ BYU,73-63,ML,VALUE,Ole Miss ML,140.0,13.6,W,1.4
@@ -309,7 +304,6 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 373050,2026-12-05,Ohio @ Central Michigan,91-77,ML,VALUE,Central Michigan ML,118.0,11.1,L,-1.0
 373051,2026-12-05,Miami (OH) @ Buffalo,72-75,ML,VALUE,Buffalo ML,220.0,4.9,W,2.2
 373053,2026-12-05,Western Michigan @ Bowling Green,64-84,SPREAD,LEAN,Western Michigan +1.5,-110.0,-3.8,L,-1.0
-373053,2026-12-05,Western Michigan @ Bowling Green,64-84,ML,VALUE,Western Michigan ML,-10.0,8.3,L,-1.0
 373054,2026-12-05,Kent State @ Toledo,72-56,SPREAD,HAMMER,Toledo +10.5,-110.0,15.7,L,-1.0
 373054,2026-12-05,Kent State @ Toledo,72-56,ML,VALUE,Toledo ML,2707.0,65.2,L,-1.0
 373055,2026-12-05,Colorado State @ Colorado,60-75,ML,VALUE,Colorado ML,-166.0,14.8,W,0.6024096385542169
@@ -322,7 +316,6 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 373065,2026-12-05,Nebraska @ Creighton,78-73,ML,VALUE,Creighton ML,-142.0,5.3,L,-1.0
 373068,2026-12-05,Florida A&M @ Tennessee State,56-93,SPREAD,PLAY,Florida A&M +35.5,-110.0,-14.3,L,-1.0
 375591,2026-12-05,Gonzaga @ UCLA,81-89,ML,VALUE,UCLA ML,-130.0,7.8,W,0.7692307692307693
-375594,2026-12-05,Texas A&M-Corpus Christi @ Nicholls,86-66,ML,VALUE,Nicholls ML,-2.5,40.8,L,-1.0
 375595,2026-12-05,UT Rio Grande Valley @ New Orleans,78-73,ML,VALUE,New Orleans ML,900.0,36.1,L,-1.0
 375599,2026-12-05,South Carolina Upstate @ North Carolina Central,56-53,ML,VALUE,North Carolina Central ML,-132.5,14.7,L,-1.0
 375602,2026-12-05,Montana @ Utah State,47-97,SPREAD,PLAY,Montana +36.5,-110.0,-10.8,L,-1.0
@@ -333,7 +326,6 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 375613,2026-12-05,Presbyterian @ Morehead State,60-69,ML,VALUE,Presbyterian ML,-204.0,8.7,L,-1.0
 375615,2026-12-05,Bethune-Cookman @ Marshall,74-86,ML,VALUE,Bethune-Cookman ML,280.0,5.4,L,-1.0
 375617,2026-12-05,Cornell @ Colgate,74-82,ML,VALUE,Colgate ML,-209.0,8.6,W,0.4784688995215311
-375624,2026-12-05,Youngstown State @ Robert Morris,69-59,ML,VALUE,Youngstown State ML,-1.5,55.7,W,66.66666666666667
 375626,2026-12-05,Milwaukee @ Northern Illinois,66-84,ML,VALUE,Northern Illinois ML,-191.5,7.0,W,0.5221932114882507
 375628,2026-12-05,Boise State @ Wichita State,75-93,ML,VALUE,Boise State ML,498.0,12.3,L,-1.0
 375629,2026-12-05,Michigan @ Louisville,91-74,ML,VALUE,Louisville ML,-180.0,13.1,L,-1.0
@@ -347,7 +339,6 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 375641,2026-12-05,Yale @ Delaware,58-76,ML,VALUE,Delaware ML,112.5,8.8,W,1.125
 375643,2026-12-05,Cleveland State @ Purdue Fort Wayne,68-67,ML,VALUE,Purdue Fort Wayne ML,-205.0,5.6,L,-1.0
 375644,2026-12-05,Oakland @ IU Indianapolis,101-104,SPREAD,LEAN,IU Indianapolis +2.5,-110.0,5.4,W,0.9090909090909092
-375644,2026-12-05,Oakland @ IU Indianapolis,101-104,ML,VALUE,IU Indianapolis ML,-2.5,47.2,W,40.0
 375645,2026-12-05,Wright State @ Green Bay,75-83,ML,VALUE,Wright State ML,-239.0,12.8,L,-1.0
 375650,2026-12-05,Denver @ SIU Edwardsville,56-58,ML,VALUE,Denver ML,100.0,13.1,L,-1.0
 375651,2026-12-05,Radford @ East Carolina,79-85,ML,VALUE,Radford ML,119.5,12.6,L,-1.0
@@ -360,7 +351,6 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 378194,2026-12-05,UTSA @ South Alabama,65-75,ML,VALUE,UTSA ML,182.5,6.2,L,-1.0
 378195,2026-12-05,Valparaiso @ UNC Wilmington,77-87,SPREAD,HAMMER,Valparaiso +18.5,-110.0,-13.5,W,0.9090909090909092
 378195,2026-12-05,Valparaiso @ UNC Wilmington,77-87,ML,VALUE,Valparaiso ML,3000.0,29.2,L,-1.0
-378738,2026-12-05,La Salle @ Drexel,74-64,ML,VALUE,Drexel ML,-1.0,49.9,L,-1.0
 378739,2026-12-05,Temple @ Pennsylvania,88-94,SPREAD,LEAN,Pennsylvania +2.5,-110.0,2.6,W,0.9090909090909092
 378739,2026-12-05,Temple @ Pennsylvania,88-94,ML,VALUE,Temple ML,-128.5,11.9,L,-1.0
 378740,2026-12-05,Villanova @ Saint Joseph's,74-68,ML,VALUE,Saint Joseph's ML,244.0,5.5,L,-1.0
@@ -392,15 +382,34 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 375712,2026-12-08,Nebraska @ Penn State,98-69,ML,VALUE,Penn State ML,295.0,6.7,L,-1.0
 375715,2026-12-08,Mercer @ Arizona State,63-88,SPREAD,LEAN,Mercer +19.5,-110.0,-6.0,L,-1.0
 375715,2026-12-08,Mercer @ Arizona State,63-88,ML,VALUE,Mercer ML,1500.0,4.5,L,-1.0
-375717,2026-12-08,Loyola Maryland @ Manhattan,63-74,ML,VALUE,Manhattan ML,-237.5,7.0,W,0.42105263157894735
+375717,2026-12-08,Loyola Maryland @ Manhattan,63-74,ML,VALUE,Manhattan ML,-237.5,7.0,W,0.4210526315789473
 375719,2026-12-08,Denver @ Kansas City,77-74,ML,VALUE,Denver ML,130.0,7.6,W,1.3
-375721,2026-12-08,Mississippi Valley State @ UConn,50-86,SPREAD,PLAY,Mississippi Valley State +43.5,-110.0,-11.6,W,0.9090909090909091
-375723,2026-12-08,Bethune-Cookman @ Virginia,42-70,SPREAD,PLAY,Bethune-Cookman +32.5,-110.0,-6.5,W,0.9090909090909091
+375721,2026-12-08,Mississippi Valley State @ UConn,50-86,SPREAD,PLAY,Mississippi Valley State +43.5,-110.0,-11.6,W,0.9090909090909092
+375723,2026-12-08,Bethune-Cookman @ Virginia,42-70,SPREAD,PLAY,Bethune-Cookman +32.5,-110.0,-6.5,W,0.9090909090909092
 375724,2026-12-08,Boston University @ Saint Joseph's,63-74,ML,VALUE,Boston University ML,337.5,4.4,L,-1.0
 375728,2026-12-08,Belmont @ UAB,68-62,ML,VALUE,Belmont ML,250.0,7.1,W,2.5
 375731,2026-12-08,Bucknell @ UMBC,51-49,ML,VALUE,Bucknell ML,150.0,6.1,W,1.5
 375734,2026-12-08,Hofstra @ Columbia,69-59,ML,VALUE,Columbia ML,-205.0,18.9,L,-1.0
-378206,2026-12-08,Evansville @ Ball State,76-67,SPREAD,LEAN,Evansville +3.5,-110.0,-4.1,W,0.9090909090909091
+378206,2026-12-08,Evansville @ Ball State,76-67,SPREAD,LEAN,Evansville +3.5,-110.0,-4.1,W,0.9090909090909092
 378206,2026-12-08,Evansville @ Ball State,76-67,ML,VALUE,Evansville ML,130.0,10.6,W,1.3
 378209,2026-12-08,Green Bay @ Bradley,70-60,ML,VALUE,Green Bay ML,105.0,14.5,W,1.05
 378210,2026-12-08,Milwaukee @ South Dakota State,76-84,ML,VALUE,South Dakota State ML,-225.0,12.7,W,0.4444444444444444
+373097,2026-12-09,St. Bonaventure @ Siena,90-92,ML,VALUE,St. Bonaventure ML,-135.0,4.1,L,-1.0
+373099,2026-12-09,Kent State @ Central Michigan,86-71,ML,VALUE,Central Michigan ML,154.0,10.1,L,-1.0
+373101,2026-12-09,Eastern Michigan @ Toledo,67-80,ML,VALUE,Eastern Michigan ML,130.0,5.0,L,-1.0
+373103,2026-12-09,Queens University @ Baylor,60-85,SPREAD,LEAN,Queens University +25.5,-110.0,-5.0,W,0.9090909090909091
+375738,2026-12-09,Prairie View A&M @ Pepperdine,68-75,SPREAD,LEAN,Prairie View A&M +18.75,-110.0,-5.5,W,0.9090909090909091
+375742,2026-12-09,Michigan @ Rutgers,73-83,ML,VALUE,Rutgers ML,190.0,13.6,W,1.9
+375743,2026-12-09,Michigan State @ Maryland,76-66,ML,VALUE,Maryland ML,160.0,4.5,L,-1.0
+375744,2026-12-09,Utah State @ BYU,95-82,ML,VALUE,Utah State ML,185.0,13.2,W,1.85
+375746,2026-12-09,Georgia Southern @ Wofford,76-71,ML,VALUE,Georgia Southern ML,200.0,10.5,W,2.0
+375748,2026-12-09,NJIT @ New Haven,63-60,ML,VALUE,New Haven ML,-135.0,6.1,L,-1.0
+375750,2026-12-09,The Citadel @ Georgia Tech,62-71,ML,VALUE,The Citadel ML,900.0,5.7,L,-1.0
+375754,2026-12-09,UMass Lowell @ Sacred Heart,63-62,SPREAD,PLAY,UMass Lowell -3.5,-110.0,-6.4,L,-1.0
+375754,2026-12-09,UMass Lowell @ Sacred Heart,63-62,ML,VALUE,UMass Lowell ML,-175.0,21.1,W,0.5714285714285714
+375756,2026-12-09,Sam Houston @ Denver,77-64,ML,VALUE,Denver ML,260.0,16.5,L,-1.0
+375758,2026-12-09,North Dakota @ SIU Edwardsville,62-72,ML,VALUE,North Dakota ML,136.0,10.1,L,-1.0
+375760,2026-12-09,James Madison @ North Carolina A&T,78-65,ML,VALUE,North Carolina A&T ML,190.0,14.0,L,-1.0
+375768,2026-12-09,Cal State Northridge @ Fresno State,75-89,ML,VALUE,Cal State Northridge ML,119.5,4.5,L,-1.0
+378215,2026-12-09,Kennesaw State @ Georgia State,75-73,SPREAD,PLAY,Georgia State +1.5,-110.0,1.8,L,-1.0
+378217,2026-12-09,UT Martin @ North Alabama,83-67,ML,VALUE,North Alabama ML,165.0,6.5,L,-1.0
