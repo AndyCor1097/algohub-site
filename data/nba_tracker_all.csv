@@ -291,3 +291,16 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401937106,2026-12-07,Warriors @ Pelicans,120-119,Warriors,58.7,W,Warriors,0.4,L
 401937079,2026-12-08,Celtics @ Hawks,111-97,Celtics,61.5,W,Hawks,1.2,L
 401937080,2026-12-08,Spurs @ Grizzlies,109-91,Spurs,70.1,W,Grizzlies,2.3,L
+401937107,2026-12-10,Knicks @ Hornets,114-103,Knicks,65.3,W,Knicks,0.8,W
+401937108,2026-12-10,Bulls @ Magic,106-101,Magic,71.8,L,Bulls,1.0,W
+401937109,2026-12-10,Pacers @ Wizards,105-106,Pacers,60.8,L,Wizards,1.1,W
+401937110,2026-12-10,Pelicans @ Nets,116-121,Nets,50.5,W,Pelicans,0.3,L
+401937111,2026-12-10,Cavaliers @ Heat,89-139,Heat,54.0,W,Heat,0.4,W
+401937112,2026-12-10,Raptors @ Bucks,130-119,Raptors,70.1,W,Bucks,0.2,L
+401937113,2026-12-10,Thunder @ Suns,123-104,Thunder,57.9,W,Suns,0.7,L
+401937114,2026-12-10,Nuggets @ Warriors,117-142,Nuggets,52.9,L,Warriors,0.5,W
+401937115,2026-12-10,Jazz @ Lakers,120-119,Lakers,70.8,L,Lakers,0.8,L
+401937116,2026-12-10,Timberwolves @ Kings,106-109,Timberwolves,83.8,L,Timberwolves,2.7,L
+401937117,2026-12-10,Rockets @ Clippers,127-113,Rockets,78.4,W,Rockets,0.1,W
+401938680,2026-12-10,Pistons @ 76ers,110-93,Pistons,54.8,W,Pistons,3.2,W
+401938765,2026-12-10,Trail Blazers @ Mavericks,95-129,Trail Blazers,54.2,L,Trail Blazers,2.5,L

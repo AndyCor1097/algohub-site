@@ -397,8 +397,8 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 373097,2026-12-09,St. Bonaventure @ Siena,90-92,ML,VALUE,St. Bonaventure ML,-135.0,4.1,L,-1.0
 373099,2026-12-09,Kent State @ Central Michigan,86-71,ML,VALUE,Central Michigan ML,154.0,10.1,L,-1.0
 373101,2026-12-09,Eastern Michigan @ Toledo,67-80,ML,VALUE,Eastern Michigan ML,130.0,5.0,L,-1.0
-373103,2026-12-09,Queens University @ Baylor,60-85,SPREAD,LEAN,Queens University +25.5,-110.0,-5.0,W,0.9090909090909091
-375738,2026-12-09,Prairie View A&M @ Pepperdine,68-75,SPREAD,LEAN,Prairie View A&M +18.75,-110.0,-5.5,W,0.9090909090909091
+373103,2026-12-09,Queens University @ Baylor,60-85,SPREAD,LEAN,Queens University +25.5,-110.0,-5.0,W,0.9090909090909092
+375738,2026-12-09,Prairie View A&M @ Pepperdine,68-75,SPREAD,LEAN,Prairie View A&M +18.75,-110.0,-5.5,W,0.9090909090909092
 375742,2026-12-09,Michigan @ Rutgers,73-83,ML,VALUE,Rutgers ML,190.0,13.6,W,1.9
 375743,2026-12-09,Michigan State @ Maryland,76-66,ML,VALUE,Maryland ML,160.0,4.5,L,-1.0
 375744,2026-12-09,Utah State @ BYU,95-82,ML,VALUE,Utah State ML,185.0,13.2,W,1.85
@@ -413,3 +413,7 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 375768,2026-12-09,Cal State Northridge @ Fresno State,75-89,ML,VALUE,Cal State Northridge ML,119.5,4.5,L,-1.0
 378215,2026-12-09,Kennesaw State @ Georgia State,75-73,SPREAD,PLAY,Georgia State +1.5,-110.0,1.8,L,-1.0
 378217,2026-12-09,UT Martin @ North Alabama,83-67,ML,VALUE,North Alabama ML,165.0,6.5,L,-1.0
+373112,2026-12-10,Iowa State @ Iowa,73-61,ML,VALUE,Iowa ML,102.0,4.5,L,-1.0
+375778,2026-12-10,Mount St. Mary's @ Coppin State,60-63,SPREAD,LEAN,Coppin State +1.25,-110.0,3.1,W,0.9090909090909091
+375779,2026-12-10,William & Mary @ Delaware,69-84,ML,VALUE,Delaware ML,115.0,13.8,W,1.15
+375783,2026-12-10,Cal State Fullerton @ Idaho State,81-51,ML,VALUE,Idaho State ML,105.0,7.7,L,-1.0
