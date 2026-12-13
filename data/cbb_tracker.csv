@@ -420,3 +420,23 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 373115,2026-12-11,Wichita State @ Kansas State,69-75,SPREAD,PLAY,Wichita State -5.5,-110.0,-7.3,L,-1.0
 373116,2026-12-11,Tennessee @ Purdue,63-90,ML,VALUE,Purdue ML,122.0,4.8,W,1.22
 375790,2026-12-11,Denver @ UTSA,81-73,ML,VALUE,Denver ML,106.0,18.0,W,1.06
+373123,2026-12-12,Elon @ Richmond,68-87,SPREAD,PLAY,Elon +19.5,-110.0,-13.6,W,0.9090909090909091
+373124,2026-12-12,South Florida @ Dayton,81-77,ML,VALUE,South Florida ML,151.0,11.9,W,1.51
+373126,2026-12-12,Massachusetts @ Kent State,71-75,SPREAD,HAMMER,Massachusetts +11.5,-110.0,-8.3,W,0.9090909090909091
+373130,2026-12-12,Kansas @ UConn,77-84,ML,VALUE,Kansas ML,180.0,11.1,L,-1.0
+373134,2026-12-12,Texas A&M @ Florida State,95-90,ML,VALUE,Florida State ML,180.5,4.4,L,-1.0
+373137,2026-12-12,North Carolina @ Georgetown,79-71,SPREAD,LEAN,North Carolina +1.75,-110.0,-3.5,W,0.9090909090909091
+373137,2026-12-12,North Carolina @ Georgetown,79-71,ML,VALUE,North Carolina ML,109.0,10.5,W,1.09
+373142,2026-12-12,Mississippi State @ Marquette,59-73,SPREAD,HAMMER,Mississippi State +19.5,-110.0,-9.6,W,0.9090909090909091
+375800,2026-12-12,Stephen F. Austin @ Louisiana Tech,61-64,SPREAD,LEAN,Stephen F. Austin +1.25,-110.0,-1.9,L,-1.0
+375802,2026-12-12,Merrimack @ Michigan State,55-83,SPREAD,PLAY,Merrimack +28.5,-110.0,-6.3,W,0.9090909090909091
+375809,2026-12-12,Nebraska @ Missouri,83-75,SPREAD,PLAY,Nebraska +4.5,-110.0,-7.1,W,0.9090909090909091
+375809,2026-12-12,Nebraska @ Missouri,83-75,ML,VALUE,Nebraska ML,196.0,27.7,W,1.96
+375813,2026-12-12,San Francisco @ Fresno State,64-52,ML,VALUE,San Francisco ML,123.5,4.4,W,1.235
+375815,2026-12-12,Kansas City @ Southeast Missouri State,66-67,ML,VALUE,Kansas City ML,105.0,13.1,L,-1.0
+375828,2026-12-12,Chicago State @ Valparaiso,57-87,SPREAD,PLAY,Chicago State +16.75,-110.0,-6.4,L,-1.0
+375837,2026-12-12,Villanova @ Wisconsin,60-52,ML,VALUE,Wisconsin ML,136.5,13.0,L,-1.0
+375840,2026-12-12,Dartmouth @ New Hampshire,87-75,SPREAD,LEAN,New Hampshire +1.75,-110.0,4.6,L,-1.0
+375840,2026-12-12,Dartmouth @ New Hampshire,87-75,ML,VALUE,New Hampshire ML,105.5,13.7,L,-1.0
+375841,2026-12-12,Hofstra @ Quinnipiac,63-66,ML,VALUE,Quinnipiac ML,120.0,4.9,W,1.2
+375855,2026-12-12,Colgate @ Iona,48-69,SPREAD,LEAN,Colgate +9.5,-110.0,-15.9,L,-1.0
