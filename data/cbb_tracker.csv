@@ -414,6 +414,9 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 378215,2026-12-09,Kennesaw State @ Georgia State,75-73,SPREAD,PLAY,Georgia State +1.5,-110.0,1.8,L,-1.0
 378217,2026-12-09,UT Martin @ North Alabama,83-67,ML,VALUE,North Alabama ML,165.0,6.5,L,-1.0
 373112,2026-12-10,Iowa State @ Iowa,73-61,ML,VALUE,Iowa ML,102.0,4.5,L,-1.0
-375778,2026-12-10,Mount St. Mary's @ Coppin State,60-63,SPREAD,LEAN,Coppin State +1.25,-110.0,3.1,W,0.9090909090909091
+375778,2026-12-10,Mount St. Mary's @ Coppin State,60-63,SPREAD,LEAN,Coppin State +1.25,-110.0,3.1,W,0.9090909090909092
 375779,2026-12-10,William & Mary @ Delaware,69-84,ML,VALUE,Delaware ML,115.0,13.8,W,1.15
 375783,2026-12-10,Cal State Fullerton @ Idaho State,81-51,ML,VALUE,Idaho State ML,105.0,7.7,L,-1.0
+373115,2026-12-11,Wichita State @ Kansas State,69-75,SPREAD,PLAY,Wichita State -5.5,-110.0,-7.3,L,-1.0
+373116,2026-12-11,Tennessee @ Purdue,63-90,ML,VALUE,Purdue ML,122.0,4.8,W,1.22
+375790,2026-12-11,Denver @ UTSA,81-73,ML,VALUE,Denver ML,106.0,18.0,W,1.06

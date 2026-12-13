@@ -78,7 +78,7 @@ def cfb_week():
                 wk = int(w["week"])
                 break
         else:
-            wk = None
+            return 16      # regular season's over -> bowls / CFP (make_postseason.py builds the week-16 game file)
         if wk is not None:
             # if you've already dropped in next week's data, go to next week
             if date.today().weekday() in (6, 0, 1, 2) and \
@@ -103,6 +103,10 @@ def cfb():
         #  and those steps only printed "No games" / "features_all.csv not found")
     else:                                # other days: fresh lines, fresh picks
         run(folder, "fetch_lines.py", timeout=600)
+    if wk == 16:                         # bowl season: rebuild the bowl/CFP game list every run (new CFP matchups)
+        run(folder, "make_postseason.py")
+    elif not (folder / "data" / f"training_data_{date.today().year}_week{wk:02d}.csv").exists():
+        run(folder, "make_postseason.py", str(wk), "regular")   # no weekly file dropped in -> build it ourselves
     run(folder, "predict.py", str(wk), "--push")
     if new_week:
         subprocess.run(["git", "add", "tracker_summary.json"], cwd=folder, capture_output=True)
