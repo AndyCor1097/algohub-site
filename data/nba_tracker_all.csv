@@ -313,3 +313,9 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401910095,2026-12-12,Timberwolves @ Suns,131-119,Timberwolves,59.4,W,Timberwolves,2.2,W
 401910096,2026-12-12,Nuggets @ Jazz,137-123,Nuggets,60.7,W,Jazz,2.4,L
 401910097,2026-12-12,Hawks @ Trail Blazers,121-114,Trail Blazers,52.5,L,Hawks,0.1,W
+401910098,2026-12-13,Celtics @ Nets,115-105,Celtics,77.2,W,Celtics,1.6,W
+401910099,2026-12-13,Raptors @ Thunder,110-116,Thunder,60.1,W,Raptors,1.2,L
+401910100,2026-12-13,Pistons @ Pacers,108-122,Pistons,56.0,L,Pistons,3.5,L
+401910101,2026-12-13,Rockets @ Bulls,107-115,Rockets,79.6,L,Rockets,0.7,L
+401910102,2026-12-13,Clippers @ Spurs,106-111,Spurs,77.3,W,Spurs,2.7,L
+401910103,2026-12-13,Pelicans @ Kings,122-110,Pelicans,58.9,W,Kings,1.1,L
