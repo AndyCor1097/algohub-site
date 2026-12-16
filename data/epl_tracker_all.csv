@@ -79,3 +79,13 @@ game_id,date,matchup,score,proj,proj_result,actual,hit,top_score,exact,ou_lean,o
 2026-12-06_Tottenham_Arsenal,2026-12-06,Arsenal @ Tottenham,1-1,1.5-0.9,A,D,0,1-1,1,Under,1
 2026-12-06_Newcastle_Sunderland,2026-12-06,Sunderland @ Newcastle,1-0,0.9-1.6,H,A,0,1-1,0,Over,0
 2026-12-06_Everton_Fulham,2026-12-06,Fulham @ Everton,2-2,1.0-1.2,H,D,0,1-1,0,Under,0
+2026-12-12_ManCity_Chelsea,2026-12-12,Chelsea @ Man City,3-3,1.1-2.2,H,D,0,2-1,0,Over,1
+2026-12-12_Liverpool_Leeds,2026-12-12,Leeds @ Liverpool,0-0,1.0-1.6,H,D,0,1-1,0,Over,0
+2026-12-12_Ipswich_Newcastle,2026-12-12,Newcastle @ Ipswich,3-0,1.9-1.2,A,A,1,1-1,0,Over,1
+2026-12-12_Fulham_Brentford,2026-12-12,Brentford @ Fulham,2-0,1.4-1.2,A,A,1,1-1,0,Over,0
+2026-12-13_CrystalPalace_ManUnited,2026-12-13,Man United @ Crystal Palace,1-2,1.6-1.6,A,H,0,1-1,0,Over,1
+2026-12-13_Coventry_AstonVilla,2026-12-13,Aston Villa @ Coventry,6-0,1.8-1.2,A,A,1,1-1,0,Over,1
+2026-12-13_Sunderland_Nott'mForest,2026-12-13,Nott'm Forest @ Sunderland,2-2,1.0-1.1,A,D,0,1-1,0,Under,0
+2026-12-13_Brighton_Everton,2026-12-13,Everton @ Brighton,1-2,0.9-1.6,H,H,1,1-1,0,Over,1
+2026-12-13_Arsenal_Bournemouth,2026-12-13,Bournemouth @ Arsenal,1-4,0.8-1.8,H,H,1,1-0,0,Over,1
+2026-12-14_Hull_Tottenham,2026-12-14,Tottenham @ Hull,0-2,1.0-1.3,A,H,0,1-1,0,Under,1

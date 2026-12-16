@@ -177,3 +177,5 @@ date,game_id,player,team,market,tier,pick,odds,edge,actual,result,units
 2026-12-12,401910094,Myron Gardner,MIA,PROP REBOUNDS,LEAN,Myron Gardner Rebounds U 3.5,117.0,4.7,7,L,-1.0
 2026-12-13,401910100,Ausar Thompson,DET,PROP REBOUNDS,LEAN,Ausar Thompson Rebounds O 8.5,111.0,3.9,8,L,-1.0
 2026-12-13,401910100,Duncan Robinson,DET,PROP POINTS,LEAN,Duncan Robinson Points O 14.5,104.0,3.1,18,W,1.04
+2026-12-14,401910105,Duncan Robinson,DET,PROP POINTS,LEAN,Duncan Robinson Points O 14.5,-102.0,3.3,10,L,-1.0
+2026-12-14,401910106,Kentavious Caldwell-Pope,PHI,PROP ASSISTS,LEAN,Kentavious Caldwell-Pope Assists O 1.5,122.0,3.1,1,L,-1.0

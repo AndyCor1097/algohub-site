@@ -17,3 +17,5 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 2026-12-02_Hull_Nott'mForest,2026-12-02,Nott'm Forest @ Hull,1-1,RESULT,PLAY,Hull ML,280.0,5.7,L,-1.0
 2026-12-03_Tottenham_Fulham,2026-12-03,Fulham @ Tottenham,1-1,RESULT,LEAN,Fulham ML,350.0,3.5,L,-1.0
 2026-12-05_Bournemouth_Hull,2026-12-05,Hull @ Bournemouth,2-0,RESULT,LEAN,Hull ML,628.0,3.9,W,6.28
+2026-12-13_Sunderland_Nott'mForest,2026-12-13,Nott'm Forest @ Sunderland,2-2,RESULT,LEAN,Sunderland ML,268.0,3.9,L,-1.0
+2026-12-14_Hull_Tottenham,2026-12-14,Tottenham @ Hull,0-2,RESULT,HAMMER,Hull ML,351.0,8.4,W,3.51
