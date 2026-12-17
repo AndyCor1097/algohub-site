@@ -1,4 +1,8 @@
 sport,day,game,market,bet,dk,sharp,ev,model_agrees
-cfb,2026-12-18,Cincinnati @ Alabama,Spread,Alabama -13.5,-110 (assumed),Novig 55%,5.0,True
-cfb,2026-12-22,Toledo @ Georgia Southern,Spread,Georgia Southern -9.5,-110 (assumed),Novig 55%,4.5,False
-cfb,2027-01-02,Memphis @ Louisiana Tech,Spread,Memphis -7.5,-110 (assumed),Novig 54%,2.1,False
+cfb,2026-12-22,Delaware @ Miami Ohio,Spread,Miami Ohio +3.5,-110 (assumed),Novig 56%,6.0,True
+cfb,2026-12-23,Louisiana @ Jacksonville State,Spread,Jacksonville State +3.5,-110 (assumed),Novig 54%,3.1,True
+cfb,2026-12-18,Connecticut @ Florida Atlantic,Moneyline,Florida Atlantic ML,+116,Novig 47%,2.3,True
+nfl,2026-12-20,CLE @ NYG,Spread,NYG -2.5,-110 (assumed),Novig 55%,4.5,False
+nfl,2026-12-19,CHI @ BUF,Spread,CHI +3.5,-110 (assumed),Novig 55%,4.0,False
+nfl,2026-12-20,DEN @ LV,Spread,DEN -6.5,-110 (assumed),Novig 54%,2.6,False
+nfl,2026-12-20,JAX @ HOU,Spread,HOU -2.5,-110 (assumed),Novig 54%,2.1,False

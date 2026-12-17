@@ -330,3 +330,16 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401910112,2026-12-14,Hawks @ Suns,106-124,Hawks,54.1,L,Hawks,2.2,L
 401910113,2026-12-14,Timberwolves @ Jazz,119-115,Timberwolves,67.1,W,Timberwolves,2.1,P
 401910114,2026-12-14,Pelicans @ Lakers,103-111,Lakers,77.3,W,Lakers,2.8,W
+401910117,2026-12-16,Wizards @ Celtics,114-119,Celtics,87.2,W,Celtics,2.2,L
+401910118,2026-12-16,Clippers @ Hornets,86-109,Clippers,53.8,L,Clippers,1.8,L
+401910119,2026-12-16,Suns @ Pistons,120-108,Pistons,65.3,L,Pistons,0.4,L
+401910120,2026-12-16,Warriors @ Pacers,106-129,Warriors,55.5,L,Warriors,1.7,L
+401910121,2026-12-16,Cavaliers @ Magic,130-112,Magic,64.6,L,Magic,1.7,L
+401910122,2026-12-16,Mavericks @ Nets,124-118,Mavericks,60.6,W,Mavericks,0.4,W
+401910123,2026-12-16,Spurs @ Raptors,106-93,Spurs,54.7,W,Spurs,2.5,W
+401910124,2026-12-16,Jazz @ Bulls,96-131,Bulls,51.1,W,Jazz,0.3,L
+401910125,2026-12-16,Heat @ Grizzlies,106-113,Grizzlies,52.3,W,Grizzlies,2.1,W
+401910126,2026-12-16,Knicks @ Pelicans,114-113,Knicks,68.4,W,Pelicans,0.1,W
+401910127,2026-12-16,Kings @ Thunder,102-113,Thunder,84.7,W,Thunder,0.1,L
+401910128,2026-12-16,Bucks @ Rockets,111-122,Rockets,89.2,W,Rockets,0.7,L
+401910129,2026-12-16,Lakers @ Timberwolves,121-118,Timberwolves,58.5,L,Timberwolves,0.3,L
