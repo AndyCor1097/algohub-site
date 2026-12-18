@@ -164,7 +164,7 @@ def _card(g):
 
     return f"""
     <article class="card b-{best_tier.lower() or 'none'}" data-day="{dkey}" data-play="{1 if best_tier else 0}" data-rank="{TIER_RANK.get(best_tier,0)}" data-conf="{e('|'.join(_confs(g)))}">
-      <header class="meta"><span>{dkey} · Wk{g.get('week','?')}{(' · ' + kickoff) if kickoff else ''}</span><span>{e(home)} vs {e(away)}{venue_note}</span></header>
+      <header class="meta"><span>{dkey} · {'Bowl' if str(g.get('week','')).isdigit() and int(g.get('week')) >= 16 else 'Wk' + str(g.get('week','?'))}{(' · ' + kickoff) if kickoff else ''}</span><span>{e(home)} vs {e(away)}{venue_note}</span></header>
       <div class="teams">
         <div class="team {'fav' if win_side=='away' else ''}">
           <div class="tname"><b>{e(away)}</b><small>ELO {away_elo}</small></div>
@@ -180,7 +180,21 @@ def _card(g):
       {_market("SPREAD", sp_str, ms_str, spread_edge, sp_tier, sp_pick, g.get("pinnacle") or "")}
       {_market("TOTAL", ou_str, pt_str, total_edge, tot_tier, tot_pick)}
       {_wx(g)}
+      {_opt(g)}
     </article>"""
+
+
+def _opt(g):
+    """Bowl season: who's sitting out (opt-outs / portal / coaching changes) and the line move since we first saw it."""
+    bits = []
+    if g.get("optouts"):
+        bits.append(str(g["optouts"]).replace("OPT-OUTS ", "Out: "))
+    lm = g.get("line_move")
+    if lm:
+        bits.append(f"line moved {lm:+g} since open")
+    if not bits:
+        return ""
+    return f'<div class="wx windy">{e(" · ".join(bits))}</div>'
 
 
 def _wx(g):

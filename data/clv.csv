@@ -34,6 +34,7 @@ nfl,2026-12-13,TB @ BAL,TOTAL,LEAN,UNDER 43.5,43.5,0.0,pts
 nfl,2026-12-13,TB @ BAL,ML,VALUE,TB ML,45%,-0.3,%
 nfl,2026-12-13,NYG @ SEA,TOTAL,LEAN,OVER 39.5,39.5,0.0,pts
 nfl,2026-12-13,NYG @ SEA,ML,VALUE,NYG ML,21%,-0.3,%
+nfl,2026-12-17,SF @ LAC,ML,VALUE,LAC ML,19%,2.7,%
 cfb,2026-11-20,Clemson @ Duke,SPREAD,STRONG,Duke -12,-12.5,0.5,pts
 cfb,2026-11-20,Oregon @ Michigan State,SPREAD,STRONG,Michigan State +18,+18.5,-0.5,pts
 cfb,2026-11-20,New Mexico @ Wyoming,SPREAD,STRONG,Wyoming +9,+9.5,-0.5,pts
@@ -70,16 +71,12 @@ nhl,2026-12-08,SEA @ SJS,ML,LEAN,SEA ML,41%,-3.3,%
 nhl,2026-12-08,SEA @ SJS,PUCK LINE,LEAN,SEA +1.5,+1.5,-1.7,%
 nhl,2026-12-13,BOS @ CAR,ML,LEAN,BOS ML,19%,-0.2,%
 nhl,2026-12-13,BOS @ CAR,PUCK LINE,LEAN,BOS +1.5,+1.5,-0.3,%
-cbb,2026-12-05,Xavier @ Cincinnati,ML,VALUE,Cincinnati ML,62%,-1.4,%
-cbb,2026-12-05,Florida Gulf Coast @ Pepperdine,ML,VALUE,Florida Gulf Coast ML,20%,-1.5,%
-cbb,2026-12-05,Weber State @ Southern Utah,ML,VALUE,Southern Utah ML,62%,-0.7,%
-cbb,2026-12-05,Idaho State @ Utah Tech,ML,VALUE,Idaho State ML,42%,-1.7,%
-cbb,2026-12-05,Gonzaga @ UCLA,ML,VALUE,UCLA ML,54%,-2.8,%
 cbb,2026-12-08,IU Indianapolis @ Kansas State,ML,VALUE,IU Indianapolis ML,8%,-2.8,%
 cbb,2026-12-08,Mercer @ Arizona State,SPREAD,LEAN,Mercer +19.5,+19.5,0.0,pts
 cbb,2026-12-08,Mercer @ Arizona State,ML,VALUE,Mercer ML,4%,-2.1,%
 cbb,2026-12-11,Denver @ UTSA,ML,VALUE,Denver ML,47%,-1.3,%
 cbb,2026-12-13,Pepperdine @ Sacramento State,ML,VALUE,Sacramento State ML,39%,-3.4,%
+cbb,2026-12-17,Middle Tennessee @ UAB,ML,VALUE,Middle Tennessee ML,34%,-1.8,%
 nba,2026-11-28,76ers @ Rockets,TOTAL,LEAN,OVER 220.5,228.5,8.0,pts
 nba,2026-12-06,Kings @ Nuggets,SPREAD,LEAN,Kings +14.5,+14.5,0.0,pts
 nba,2026-12-08,Spurs @ Grizzlies,SPREAD,LEAN,Grizzlies +8.5,+9.5,-1.0,pts
@@ -94,3 +91,5 @@ nba,2026-12-12,Timberwolves @ Suns,TOTAL,PLAY,OVER 215.5,214.5,-1.0,pts
 nba,2026-12-12,Timberwolves @ Suns,ML,VALUE,Timberwolves ML,51%,-2.7,%
 nba,2026-12-13,Pistons @ Pacers,SPREAD,PLAY,Pistons +1.5,-1.5,3.0,pts
 nba,2026-12-13,Pistons @ Pacers,ML,VALUE,Pistons ML,52%,5.7,%
+nba,2026-12-17,Mavericks @ 76ers,SPREAD,PLAY,Mavericks +8.5,+7.5,1.0,pts
+nba,2026-12-17,Mavericks @ 76ers,ML,VALUE,Mavericks ML,27%,0.2,%

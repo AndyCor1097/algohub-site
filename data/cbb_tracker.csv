@@ -457,3 +457,5 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 375914,2026-12-15,Delaware State @ UConn,54-97,SPREAD,PLAY,Delaware State +42.5,-110.0,-6.6,L,-1.0
 373171,2026-12-16,Akron @ Buffalo,85-73,ML,VALUE,Buffalo ML,150.0,4.6,L,-1.0
 373176,2026-12-16,Morehead State @ Tennessee,41-82,SPREAD,HAMMER,Morehead State +32.5,-110.0,-9.6,L,-1.0
+373180,2026-12-17,Idaho State @ UC Davis,58-83,ML,VALUE,Idaho State ML,185.0,4.0,L,-1.0
+375961,2026-12-17,Middle Tennessee @ UAB,83-70,ML,VALUE,Middle Tennessee ML,181.0,10.1,W,1.81

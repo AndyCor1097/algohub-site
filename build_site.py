@@ -63,6 +63,8 @@ def label_from(path):
         return f"{name} R{m.group(1)}" if m else name
     m = re.search(r"wk(\d+)", s) or re.search(r"week(\d+)", s)
     if m:
+        if s.startswith("predictions_week") and int(m.group(1)) >= 16:
+            return "Bowl season"            # CFB postseason file
         return f"Week {int(m.group(1))}"
     m = re.search(r"\d{4}-\d{2}-\d{2}", s)
     return pd.to_datetime(m.group(0)).strftime("%a %b %-d" if sys.platform != "win32" else "%a %b %#d") if m else s
@@ -495,7 +497,7 @@ def cfb(f):
                                        for x in sorted(bw, key=lambda x: x.get("week", 0))]))
     else:
         rec = note("Nothing graded yet.")
-    return [("Cards", cards_frame(card_rel, f"CFB week {week}")), ("Best bets", best),
+    return [("Cards", cards_frame(card_rel, "CFB bowl season" if int(week or 0) >= 16 else f"CFB week {week}")), ("Best bets", best),
             ("Sharp bets", novig_html(DATA / "cfb_novig" / f"cfb_week{week}.csv")), ("Record", rec)]
 
 
