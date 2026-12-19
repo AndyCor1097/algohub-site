@@ -14,7 +14,7 @@ import re
 import shutil
 import sys
 import traceback
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -1020,6 +1020,7 @@ def shell(current, body, plays, counts, live, title, members=True):
         f'<a href="/{"" if s == "home" else s + "/"}" class="{"live" if s in live else ""}"'
         f'{" aria-current=page" if s == current else ""}>{e(lab)}</a>'
         for s, lab, _ in SPORTS)
+    nav += f'<a href="/slate/"{" aria-current=page" if current == "slate" else ""}>Slate</a>'
     hero = board_html(plays, counts)
     if not members:
         hero = _lock_board(hero)
@@ -1197,6 +1198,29 @@ def build():
             write(f"{slug}/{slug_from(f)}.html", page)
             if i == idx:
                 write(f"{slug}/index.html", page)
+    try:                                                  # every CFB/CBB game with our projected score
+        import slate
+        sbody = slate.body(DATA)
+        try:                                              # post graphics: on the page to save from a phone
+            import slate_post
+            today = datetime.now(slate.ET).date()
+            made = slate_post.make(DATA, [OUT / "slate", ROOT / "posts" / "slate" / today.isoformat()], today)
+            pics = [p.name for p in made if p.parent == OUT / "slate"]
+            if pics:
+                v = int(datetime.now().timestamp())
+                imgs = "".join(f'<a href="/slate/{n}?v={v}" download><img src="/slate/{n}?v={v}" alt="{n}" '
+                               f'style="width:31%;min-width:160px;border-radius:10px;border:1px solid #222a35"></a>'
+                               for n in pics)
+                sbody = sbody.replace('<div class="sl"><h1>Today\'s slate</h1>',
+                                      '<div class="sl"><h1>Today\'s slate</h1><div class="sub">Post graphics: tap to save</div>'
+                                      f'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">{imgs}</div>', 1)
+        except Exception:
+            traceback.print_exc()
+        write("slate/index.html", shell("slate", sbody, plays, counts, live, f"Today's slate | {SITE_NAME}"))
+    except Exception:
+        traceback.print_exc()
+        with open(ROOT / "build_error.txt", "a", encoding="utf-8") as lf:
+            lf.write(f"--- slate\n{traceback.format_exc()}\n")
     # home = the first sport with games today (else NFL), with the board on top
     first = next((s for s in ("nfl", "cfb", "cbb", "nba", "nhl", "epl", "mlb", "hr") if s in live), "nfl")
     home = (OUT / first / "index.html").read_text(encoding="utf-8")

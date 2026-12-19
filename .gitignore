@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 build_error.txt
 logs/
+
+posts/
+slate_preview.html

@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today&#x27;s slate | The AlgoHub</title>
+<meta name="description" content="Algorithmic picks for NFL, college football, NHL, MLB and home run props. Updated every morning.">
+<meta property="og:title" content="Today&#x27;s slate | The AlgoHub"><meta property="og:description" content="Today's model picks across every sport.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0e13'/><text x='32' y='45' font-family='Arial Black,sans-serif' font-size='34' font-weight='900' text-anchor='middle' fill='%23f2b134'>A</text></svg>">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Archivo:wght@400;500;600;700&display=swap');
+:root{--ink:#0b0e13;--panel:#121821;--rule:#232c39;--chalk:#eef2f6;--dim:#8792a2;
+      --amber:#f2b134;--turf:#3fb950;--ice:#58a6ff;--red:#f85149}
+html,body,.stApp{background:var(--ink)!important}
+.stApp{background:
+  radial-gradient(1200px 380px at 50% -140px, rgba(242,177,52,.10), transparent 70%),
+  var(--ink)!important}
+[data-testid="stHeader"],[data-testid="stToolbar"],#MainMenu,footer,.stDeployButton,[data-testid="stDecoration"]{display:none!important}
+.block-container{padding-top:1.4rem!important;max-width:1240px}
+html,body,[class*="st-"],.stMarkdown,p,div,span,label{font-family:Archivo,system-ui,sans-serif}
+
+/* hero */
+.ah-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+  padding:6px 0 18px;border-bottom:1px solid var(--rule)}
+.ah-mark{font:900 clamp(56px,9vw,104px)/.82 "Big Shoulders Display",sans-serif;color:var(--chalk);letter-spacing:-.01em}
+.ah-mark span{display:block;font-size:.3em;font-weight:600;color:var(--amber);letter-spacing:.02em;line-height:1.1}
+.ah-today{text-align:right;color:var(--dim);font-size:14px;line-height:1.5}
+.ah-today b{display:block;color:var(--chalk);font:800 28px/1 "Big Shoulders Display",sans-serif;margin-bottom:4px}
+.ah-empty{color:var(--dim);padding:18px 0}
+
+/* the board: bet slips */
+.ah-board{display:flex;gap:12px;overflow-x:auto;padding:18px 2px 22px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.ah-slip{flex:0 0 212px;scroll-snap-align:start;position:relative;background:var(--panel);border:1px solid var(--rule);
+  border-radius:12px;padding:12px 14px 12px;display:flex;flex-direction:column;gap:4px;
+  -webkit-mask:radial-gradient(circle 7px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,
+                radial-gradient(circle 7px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 7px at 0 62%,transparent 98%,#000) left/51% 100% no-repeat,
+                radial-gradient(circle 7px at 100% 62%,transparent 98%,#000) right/51% 100% no-repeat}
+.ah-slip-top{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
+.ah-sport{font-weight:700;color:var(--chalk)}
+.ah-tier{font-weight:600}
+.ah-pick{font:800 26px/1.05 "Big Shoulders Display",sans-serif;color:var(--chalk);margin-top:2px}
+.ah-pick span{font:600 15px Archivo,sans-serif;color:var(--dim);margin-left:8px;vertical-align:3px}
+.ah-sub{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding-bottom:8px;border-bottom:1px dashed var(--rule)}
+.ah-stat{display:flex;align-items:baseline;gap:6px;padding-top:4px}
+.ah-stat em{font:800 24px "Big Shoulders Display",sans-serif;font-style:normal}
+.ah-stat small{font-size:12px;color:var(--dim)}
+.s-top{background:linear-gradient(180deg,rgba(242,177,52,.16),var(--panel) 60%);border-color:rgba(242,177,52,.45)}
+.s-top .ah-tier,.s-top .ah-stat em{color:var(--amber)}
+.s-mid .ah-tier,.s-mid .ah-stat em{color:var(--turf)}
+.s-low .ah-tier,.s-low .ah-stat em{color:var(--ice)}
+.s-hr .ah-tier,.s-hr .ah-stat em{color:#ff8a5c}
+
+/* sport tabs = scoreboard */
+.stTabs [data-baseweb="tab-list"]{gap:4px;border-bottom:1px solid var(--rule);background:transparent}
+.stTabs [data-baseweb="tab"]{font:800 22px "Big Shoulders Display",sans-serif!important;color:var(--dim);
+  padding:10px 16px 8px!important;background:transparent;border-radius:8px 8px 0 0;height:auto}
+.stTabs [data-baseweb="tab"] p{font:inherit!important;letter-spacing:.02em;white-space:nowrap}
+.stTabs [data-baseweb="tab-list"]{overflow-x:auto;scrollbar-width:none}
+.stTabs [data-baseweb="tab"]:hover{color:var(--chalk);background:rgba(255,255,255,.03)}
+.stTabs [aria-selected="true"]{color:var(--chalk)!important}
+.stTabs [data-baseweb="tab-highlight"]{background:var(--amber)!important;height:3px}
+.stTabs [data-baseweb="tab-border"]{display:none}
+/* inner tabs (Cards / Best Bets / Record) stay small */
+.stTabs .stTabs [data-baseweb="tab"]{font:600 14px Archivo,sans-serif!important;padding:6px 12px!important}
+.stTabs .stTabs [data-baseweb="tab-highlight"]{background:var(--chalk)!important;height:2px}
+
+/* metrics, tables, notes */
+[data-testid="stMetric"]{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 16px}
+[data-testid="stMetricLabel"] p{color:var(--dim)!important;font-size:13px!important}
+[data-testid="stMetricValue"]{font:800 34px "Big Shoulders Display",sans-serif!important;color:var(--chalk)}
+[data-testid="stDataFrame"]{border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+[data-testid="stAlert"]{background:var(--panel)!important;border:1px solid var(--rule)!important;border-radius:12px;color:var(--dim)}
+[data-testid="stSelectbox"] [data-baseweb="select"]>div{background:var(--panel);border-color:var(--rule);border-radius:10px}
+iframe{border-radius:14px}
+.ah-foot{color:var(--dim);font-size:12px;border-top:1px solid var(--rule);margin-top:28px;padding-top:14px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ah-foot a{color:var(--chalk);text-decoration:none;font-weight:600}
+@media (max-width:640px){.ah-today{text-align:left}.stTabs [data-baseweb="tab"]{font-size:19px!important;padding:8px 10px 6px!important}}
+@media (prefers-reduced-motion:reduce){.ah-board{scroll-behavior:auto}}
+</style>
+
+<style>
+.mf-btns{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.mf-btns button{background:transparent;border:1px solid var(--rule);color:var(--dim);padding:6px 12px;border-radius:999px;font:600 12px Archivo,sans-serif;cursor:pointer}
+.mf-btns button small{opacity:.7;margin-left:3px}
+.mf-btns button.on{background:var(--chalk);color:var(--ink);border-color:var(--chalk)}
+body{margin:0;background:var(--ink);color:var(--chalk);font:15px/1.5 Archivo,system-ui,sans-serif}
+.page{max-width:1240px;margin:0 auto;padding:22px 16px 40px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
+.sports{display:flex;gap:4px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;margin-top:6px}
+.sports a{position:relative;font:800 22px "Big Shoulders Display",sans-serif;color:var(--dim);text-decoration:none;
+  padding:10px 16px 9px;white-space:nowrap;border-radius:8px 8px 0 0}
+.sports a:hover{color:var(--chalk);background:rgba(255,255,255,.03)}
+.sports a[aria-current="page"]{color:var(--chalk)}
+.sports a[aria-current="page"]::before{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;background:var(--amber);border-radius:3px}
+.sports a.live::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);
+  margin-left:7px;vertical-align:5px;animation:ahlive 2.4s ease-out infinite}
+@keyframes ahlive{0%{box-shadow:0 0 0 0 rgba(242,177,52,.55)}70%,100%{box-shadow:0 0 0 7px rgba(242,177,52,0)}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.panes{display:flex;gap:4px;border-bottom:1px solid var(--rule)}
+.panes button{background:none;border:0;color:var(--dim);font:600 14px Archivo,sans-serif;padding:8px 12px;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px}
+.panes button[aria-selected="true"]{color:var(--chalk);border-color:var(--chalk)}
+.slate select{background:var(--panel);color:var(--chalk);border:1px solid var(--rule);border-radius:10px;
+  padding:8px 34px 8px 12px;font:600 14px Archivo,sans-serif;appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
+  background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.pane{padding-top:14px} .pane[hidden]{display:none}
+iframe.cards{width:100%;border:0;border-radius:14px;min-height:600px;display:block;background:var(--ink)}
+.hint{color:var(--dim);font-size:13px;margin:0 0 8px}
+.note{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 16px;color:var(--dim);margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 16px}
+.tile small{display:block;color:var(--dim);font-size:13px}
+.tile b{font:800 34px/1.1 "Big Shoulders Display",sans-serif}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--dim);font-weight:600;font-size:12px;padding:10px 12px;background:var(--panel);
+  position:sticky;top:0;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--rule);white-space:nowrap}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+.tg{font-weight:700;font-size:12px;padding:3px 8px;border-radius:6px;color:#0b0e13}
+.tg-3{background:var(--amber)} .tg-2{background:var(--turf)} .tg-1{background:var(--ice)} .tg-0{background:var(--dim)}
+h3.sub{font:800 24px "Big Shoulders Display",sans-serif;margin:22px 0 10px}
+.chart{margin:0 0 16px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.chart figcaption{color:var(--dim);font-size:13px;margin-bottom:6px} .chart svg{width:100%;height:auto;display:block}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.post{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.post img{width:100%;display:block}
+.btn{display:block;text-align:center;padding:10px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--amber)}
+.ah-hero a{text-decoration:none}
+details.mu{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;padding:0 14px}
+details.mu summary{cursor:pointer;padding:12px 0;display:flex;justify-content:space-between;gap:10px;font-size:16px}
+details.mu summary span{color:var(--dim);font-size:13px} details.mu[open] summary{border-bottom:1px solid var(--rule);margin-bottom:6px}
+details.mu .tbl{background:var(--ink)} h4.mu-h{font:800 20px "Big Shoulders Display",sans-serif;margin:14px 0 2px}
+.mu-role{font-weight:700;color:var(--dim)} .mu-tag{font-size:11px;font-weight:700;color:var(--ink);background:var(--dim);border-radius:4px;padding:1px 5px}
+td small.rk{color:var(--dim);font-size:11px;margin-left:3px}
+.mu-key{font-size:12px;font-weight:600;padding:1px 6px;border-radius:4px} .mu-key.g{background:rgba(63,185,80,.45)} .mu-key.r{background:rgba(248,81,73,.45)}
+.tdp{min-width:96px} .tdp b{margin-left:8px}
+@media (max-width:600px){.tdbar{width:36px}.tdp{min-width:0}}
+.tdbar{display:inline-block;width:48px;height:7px;border-radius:4px;background:var(--rule);vertical-align:middle;overflow:hidden}
+.tdbar i{display:block;height:100%;background:var(--turf);border-radius:4px}
+.tdm{font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;color:var(--dim);border:1px solid var(--rule)} .tdm.g{color:var(--chalk);background:rgba(63,185,80,.45);border-color:transparent} .tdm.r{color:var(--chalk);background:rgba(248,81,73,.45);border-color:transparent}
+.tdi{font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px;background:rgba(88,166,255,.25);color:var(--chalk);margin-left:4px;white-space:nowrap}
+.tdv{font-size:11px;font-weight:700;color:var(--ink);background:var(--amber);border-radius:4px;padding:1px 5px;margin-left:4px}
+.tdsearch{width:100%;max-width:320px;background:var(--panel);color:var(--chalk);border:1px solid var(--rule);border-radius:10px;padding:9px 12px;font:14px Archivo,sans-serif;margin:4px 0 8px;box-sizing:border-box}
+.td-sides{display:grid;grid-template-columns:1fr;gap:0 16px}
+@media (prefers-reduced-motion:reduce){.sports a.live::after{animation:none}}
+</style>
+<style>
+.tk{position:sticky;top:0;z-index:20;margin:-22px -16px 14px;background:rgba(11,14,19,.92);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);overflow:hidden}
+.tk[hidden]{display:none}
+.tk-row{display:flex;align-items:stretch}
+.tk-live{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;font:800 15px "Big Shoulders Display",sans-serif;
+  color:var(--ink);background:var(--amber);letter-spacing:.04em}
+.tk-live i{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:tkb 1.4s ease-in-out infinite}
+@keyframes tkb{50%{opacity:.25}}
+.tk-view{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.tk-track{display:flex;width:max-content;animation:tks var(--dur,80s) linear infinite}
+.tk:hover .tk-track,.tk:focus-within .tk-track{animation-play-state:paused}
+@keyframes tks{to{transform:translateX(-50%)}}
+.tk-g{display:flex;align-items:center;gap:10px;padding:8px 18px;border-right:1px solid var(--rule);white-space:nowrap;font-size:13px}
+.tk-sp{font:700 11px Archivo,sans-serif;color:var(--dim)}
+.tk-t{display:flex;gap:6px;align-items:baseline}
+.tk-t b{font:800 17px "Big Shoulders Display",sans-serif;color:var(--chalk)}
+.tk-t span{font:800 17px "Big Shoulders Display",sans-serif;color:var(--chalk);min-width:14px;text-align:right}
+.tk-t.lose b,.tk-t.lose span{color:var(--dim)}
+.tk-st{font-size:12px;color:var(--dim)}
+.tk-st.in{color:var(--amber);font-weight:600}
+.tk-p{font:700 11px Archivo,sans-serif;padding:3px 7px;border-radius:6px;border:1px solid var(--rule);color:var(--chalk)}
+.tk-p.up{background:rgba(63,185,80,.15);border-color:rgba(63,185,80,.5);color:#7ee787}
+.tk-p.down{background:rgba(248,81,73,.12);border-color:rgba(248,81,73,.45);color:#ffa198}
+.tk-p.push{color:var(--dim)}
+.ah-live{display:inline-block;margin-top:6px;font:700 11px Archivo,sans-serif;padding:3px 8px;border-radius:6px;
+  border:1px solid var(--rule);color:var(--dim)}
+.ah-live.up{background:rgba(63,185,80,.15);border-color:rgba(63,185,80,.5);color:#7ee787}
+.ah-live.down{background:rgba(248,81,73,.12);border-color:rgba(248,81,73,.45);color:#ffa198}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-view{overflow-x:auto;mask-image:none}.tk-live i{animation:none}}
+@media (max-width:640px){.tk-g{padding:7px 14px}.tk-live{padding:0 10px}}
+</style>
+<style>
+.st{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(11,14,19,.94);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);border-top:1px solid var(--rule);overflow:hidden}
+.st[hidden]{display:none}
+.st-row{display:flex;align-items:stretch}
+.st-tag{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;font:800 15px "Big Shoulders Display",sans-serif;
+  color:var(--ink);background:var(--turf);letter-spacing:.04em}
+.st-view{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.st-track{display:flex;width:max-content;animation:sts var(--dur,70s) linear infinite}
+.st:hover .st-track,.st:focus-within .st-track{animation-play-state:paused}
+@keyframes sts{to{transform:translateX(-50%)}}
+.st-g{display:flex;align-items:center;gap:9px;padding:8px 18px;border-right:1px solid var(--rule);white-space:nowrap;font-size:13px}
+.st-sp{font:700 11px Archivo,sans-serif;color:var(--dim)}
+.st-amt{font:800 18px "Big Shoulders Display",sans-serif;color:#7ee787}
+.st-amt.hot{color:var(--amber)}
+.st-side{font-weight:700;color:var(--chalk)}
+.st-mu,.st-ago{color:var(--dim);font-size:12px}
+body{padding-bottom:46px}
+@media (prefers-reduced-motion:reduce){.st-track{animation:none}.st-view{overflow-x:auto;mask-image:none}}
+@media (max-width:640px){.st-g{padding:7px 14px}.st-tag{padding:0 10px}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+window.AH = (function(){
+  const sb = supabase.createClient("https://egqzxbvmbbrusbxinffj.supabase.co", "sb_publishable_DS9iJ4ddhoo57C4hROp2lA_UAU8TFln",
+    {auth: {flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}});
+  function setCookie(s){
+    if (s && s.access_token) {
+      const age = Math.max(60, (s.expires_at || 0) - Math.floor(Date.now()/1000));
+      document.cookie = 'ah_at=' + s.access_token + '; Path=/; Max-Age=' + age + '; SameSite=Lax; Secure';
+    } else {
+      document.cookie = 'ah_at=; Path=/; Max-Age=0; SameSite=Lax; Secure';
+    }
+  }
+  sb.auth.onAuthStateChange((_e, s) => setCookie(s));
+  sb.auth.getSession().then(r => setCookie(r.data.session));
+  return {sb, setCookie,
+    async signOut(){ await sb.auth.signOut(); setCookie(null); location.href = '/login'; }};
+})();
+</script><script>
+document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector('.ah-foot');
+ if(f){const a=document.createElement('a');a.href='#';a.textContent='Sign out';a.style.cssText='color:var(--dim)';
+  a.onclick=e=>{e.preventDefault();AH.signOut();};f.appendChild(a);}});
+</script></head>
+<body><div class="page"><div class="tk" id="tk" hidden aria-label="Live scores">
+  <div class="tk-row"><div class="tk-live"><i></i>LIVE</div>
+  <div class="tk-view"><div class="tk-track" id="tk-track"></div></div></div></div>
+<header class="ah-hero">
+  <a href="/" class="ah-mark" aria-label="The AlgoHub home"><span>The</span>AlgoHub</a>
+  <div class="ah-today"><b>Saturday, December 19</b>
+    <span>12 plays on the board across 5 sports</span></div>
+</header><section class="ah-board" aria-label="Top plays today">
+  <div class="ah-slip s-mid" data-sport="NFL" data-pick="UNDER 55.5" data-game="CHI at BUF">
+    <div class="ah-slip-top"><span class="ah-sport">NFL</span><span class="ah-tier">Play</span></div>
+    <div class="ah-pick">UNDER 55.5<span>-110</span></div>
+    <div class="ah-sub">CHI at BUF, Sat</div>
+    <div class="ah-stat"><em>+5.7</em><small>pts edge</small></div>
+  </div>
+  <div class="ah-slip s-low" data-sport="CFB" data-pick="Boise State +17.5" data-game="Boise State at Texas">
+    <div class="ah-slip-top"><span class="ah-sport">CFB</span><span class="ah-tier">Lean</span></div>
+    <div class="ah-pick">Boise State +17.5<span>-110</span></div>
+    <div class="ah-sub">Boise State at Texas</div>
+    <div class="ah-stat"><em>+3.1</em><small>pts edge</small></div>
+  </div>
+  <div class="ah-slip s-low" data-sport="CBB" data-pick="Eastern Michigan +23.5" data-game="Eastern Michigan at Louisville">
+    <div class="ah-slip-top"><span class="ah-sport">CBB</span><span class="ah-tier">Lean</span></div>
+    <div class="ah-pick">Eastern Michigan +23.5<span>-110</span></div>
+    <div class="ah-sub">Eastern Michigan at Louisville, 1:30 PM</div>
+    <div class="ah-stat"><em>+5.1</em><small>pts edge</small></div>
+  </div>
+  <div class="ah-slip s-mid" data-sport="NBA" data-pick="Lakers +5.5" data-game="Lakers at Nuggets">
+    <div class="ah-slip-top"><span class="ah-sport">NBA</span><span class="ah-tier">Play</span></div>
+    <div class="ah-pick">Lakers +5.5<span>-110</span></div>
+    <div class="ah-sub">Lakers at Nuggets, 9:00 PM</div>
+    <div class="ah-stat"><em>+2.6</em><small>pts edge</small></div>
+  </div>
+  <div class="ah-slip s-mid" data-sport="EPL" data-pick="Under 2.5" data-game="Hull at Man City">
+    <div class="ah-slip-top"><span class="ah-sport">EPL</span><span class="ah-tier">Play</span></div>
+    <div class="ah-pick">Under 2.5<span>+188</span></div>
+    <div class="ah-sub">Hull at Man City, 10:00 AM</div>
+    <div class="ah-stat"><em>+5.0</em><small>% edge</small></div>
+  </div>
+  <div class="ah-slip s-low" data-sport="CBB" data-pick="Wright State +1.5" data-game="Wright State at Temple">
+    <div class="ah-slip-top"><span class="ah-sport">CBB</span><span class="ah-tier">Lean</span></div>
+    <div class="ah-pick">Wright State +1.5<span>-110</span></div>
+    <div class="ah-sub">Wright State at Temple, 2:00 PM</div>
+    <div class="ah-stat"><em>+3.7</em><small>pts edge</small></div>
+  </div>
+  <div class="ah-slip s-low" data-sport="NBA" data-pick="OVER 215.5" data-game="Magic at Hawks">
+    <div class="ah-slip-top"><span class="ah-sport">NBA</span><span class="ah-tier">Lean</span></div>
+    <div class="ah-pick">OVER 215.5<span>-110</span></div>
+    <div class="ah-sub">Magic at Hawks, 7:00 PM</div>
+    <div class="ah-stat"><em>+2.5</em><small>pts edge</small></div>
+  </div>
+  <div class="ah-slip s-low" data-sport="EPL" data-pick="Draw" data-game="Hull at Man City">
+    <div class="ah-slip-top"><span class="ah-sport">EPL</span><span class="ah-tier">Lean</span></div>
+    <div class="ah-pick">Draw<span>+547</span></div>
+    <div class="ah-sub">Hull at Man City, 10:00 AM</div>
+    <div class="ah-stat"><em>+3.6</em><small>% edge</small></div>
+  </div></section>
+<nav class="sports" aria-label="Sports"><a href="/nfl/" class="live">NFL</a><a href="/cfb/" class="live">CFB</a><a href="/cbb/" class="live">CBB</a><a href="/nba/" class="live">NBA</a><a href="/nhl/" class="">NHL</a><a href="/epl/" class="live">Premier League</a><a href="/mlb/" class="">MLB</a><a href="/hr/" class="">Home Runs</a><a href="/golf/" class="">Golf</a><a href="/slate/" aria-current=page>Slate</a></nav>
+<main><style>
+.sl{max-width:860px;margin:0 auto;padding:8px 12px 40px;color:#e8ecf2;font-family:Inter,system-ui,sans-serif}
+.sl h1{font-size:26px;margin:14px 0 2px}.sl .sub{color:#8a94a6;font-size:13px;margin-bottom:14px}
+.sl h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.sl h2 small{font-size:12px;color:#8a94a6;font-weight:500}
+.sl .plays{background:#141a23;border:1px solid #f2b13455;border-radius:12px;padding:12px 14px;margin:10px 0}
+.sl .plays b{color:#f2b134}.sl .plays li{margin:4px 0;list-style:none}.sl .plays ul{padding:0;margin:6px 0 0}
+.sl .g{display:grid;grid-template-columns:64px 1fr 92px 1fr;gap:8px;align-items:center;padding:10px 12px;
+ border-bottom:1px solid #1e2632;font-size:14px}
+.sl .g.hit{background:#141a23;border-left:3px solid #f2b134}
+.sl .tm{color:#8a94a6;font-size:12px}.sl .mu div{line-height:1.35}.sl .sc{font-weight:700;text-align:right}
+.sl .proj{text-align:center;font-variant-numeric:tabular-nums}.sl .proj b{font-size:16px}
+.sl .proj small,.sl .why small{display:block;color:#8a94a6;font-size:11px}
+.sl .why{text-align:right}.sl .why .dim{color:#8a94a6}
+.sl .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px}
+.sl .t1{background:#2a3242;color:#cfd6e2}.sl .t2{background:#1f4d36;color:#7ee2a8}.sl .t3{background:#5a3d0c;color:#f2b134}
+.sl .note{color:#e0a060;font-size:11px}
+.sl textarea{width:100%;min-height:150px;background:#0f141b;color:#e8ecf2;border:1px solid #2a3242;border-radius:8px;
+ padding:10px;font:13px ui-monospace,monospace}
+.sl button{background:#f2b134;color:#0b0e13;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer;margin-top:6px}
+@media(max-width:600px){.sl .g{grid-template-columns:1fr 84px;}.sl .tm{grid-column:1/3}.sl .why{grid-column:1/3;text-align:left}}
+</style><div class="sl"><h1>Today's slate</h1><div class="sub">Post graphics: tap to save</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><a href="/slate/plays.png?v=1797697470" download><img src="/slate/plays.png?v=1797697470" alt="plays.png" style="width:31%;min-width:160px;border-radius:10px;border:1px solid #222a35"></a><a href="/slate/scores_1.png?v=1797697470" download><img src="/slate/scores_1.png?v=1797697470" alt="scores_1.png" style="width:31%;min-width:160px;border-radius:10px;border:1px solid #222a35"></a><a href="/slate/scores_2.png?v=1797697470" download><img src="/slate/scores_2.png?v=1797697470" alt="scores_2.png" style="width:31%;min-width:160px;border-radius:10px;border:1px solid #222a35"></a><a href="/slate/scores_3.png?v=1797697470" download><img src="/slate/scores_3.png?v=1797697470" alt="scores_3.png" style="width:31%;min-width:160px;border-radius:10px;border:1px solid #222a35"></a></div>
+<div class="sub">Saturday, December 19 · projected score for every game · the gold rows are the plays</div>
+<div class="sub">Why isn't every game a play? The model misses the final margin by ~11 pts on average, so a 1-3 pt
+gap between our number and the line is mostly noise (backtested: ~50% ATS). The edge only beats the vig once it's big.</div>
+<h2>College Football
+<small>3 games · 1 plays</small></h2>
+<div class="plays"><b>CFB plays</b> <span class="tm">(LEAN 2+ pts · EDGE 4+ · STRONG 7+)</span><ul><li><b>Boise State +17.5</b> <span class='tag t1'>LEAN</span> <span class='tm'>proj Boise State 19, Texas 33</span></li></ul></div>
+<div class="g"><div class="tm">12:00 PM</div>
+<div class="mu"><div>Iowa</div><div>@ Tennessee</div></div>
+<div class="proj"><b>17-20</b><small>Tennessee -3.5 · O/U 37.5</small></div>
+<div class="why"><span class='dim'>Iowa +3.5</span><small>0.0 pts: under the bar, no play</small></div></div><div class="g hit"><div class="tm">3:30 PM</div>
+<div class="mu"><div>Boise State</div><div>@ Texas</div></div>
+<div class="proj"><b>19-33</b><small>Texas -17.5 · O/U 51.5</small></div>
+<div class="why"><b>Boise State +17.5</b><span class='tag t1'>LEAN</span><small>3.1 pts of edge</small></div></div><div class="g"><div class="tm">7:30 PM</div>
+<div class="mu"><div>Texas Tech</div><div>@ Miami</div></div>
+<div class="proj"><b>27-36</b><small>Miami -7.5 · O/U 62.5</small></div>
+<div class="why"><span class='dim'>Miami -7.5</span><small>1.9 pts: under the bar, no play</small></div></div><h2>College Basketball
+<small>83 games · 6 plays</small></h2>
+<div class="plays"><b>CBB plays</b> <span class="tm">(LEAN 5+ pts · PLAY 6+ · HAMMER 8+ (dogs get their own rule))</span><ul><li><b>Eastern Michigan +23.5</b> <span class='tag t1'>LEAN</span> <span class='tm'>proj Eastern Michigan 62, Louisville 81</span></li><li><b>Wright State +1.5</b> <span class='tag t1'>LEAN</span> <span class='tm'>proj Wright State 77, Temple 74</span></li><li><b>North Carolina +1.5</b> <span class='tag t1'>LEAN</span> <span class='tm'>proj Kentucky 73, North Carolina 76</span></li><li><b>Denver +1.5</b> <span class='tag t1'>LEAN</span> <span class='tm'>proj Rice 74, Denver 75</span></li><li><b>Mississippi State +1.5</b> <span class='tag t1'>LEAN</span> <span class='tm'>proj VCU 73, Mississippi State 74</span></li><li><b>Seton Hall +2.5</b> <span class='tag t1'>LEAN</span> <span class='tm'>proj Seton Hall 74, Georgetown 73</span></li></ul></div>
+<div class="g"><div class="tm">12:00 PM</div>
+<div class="mu"><div>Chicago State</div><div>@ South Dakota</div><div class='note'>CHST MISSED LAST GAME: Najee Graham (15 mpg)</div></div>
+<div class="proj"><b>69-75</b><small>South Dakota -8.5 · O/U 141.5</small></div>
+<div class="why"><span class='dim'>Chicago State +8.5</span><small>2.2 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">12:00 PM</div>
+<div class="mu"><div>Mercyhurst</div><div>@ St. Bonaventure</div><div class='note'>MERC MISSED LAST GAME: Markus Maxwell-Grimes (14 mpg), Or Faran (12 mpg)|SBU MISSED LAST GAME: Benjamin Bill (28 mpg)</div></div>
+<div class="proj"><b>62-78</b><small>St. Bonaventure -13.5 · O/U 133.5</small></div>
+<div class="why"><span class='dim'>St. Bonaventure -13.5</span><small>2.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">12:00 PM</div>
+<div class="mu"><div>Ohio State</div><div>@ Kansas</div><div class='note'>OSU MISSED LAST GAME: Justin Pippen (29 mpg)|KU MISSED LAST GAME: Dennis Parker Jr. (13 mpg)</div></div>
+<div class="proj"><b>76-85</b><small>Kansas -5.5 · O/U 160.5</small></div>
+<div class="why"><span class='dim'>Kansas -5.5</span><small>3.7 pts: under the bar, no play</small></div></div><div class="g hit"><div class="tm">12:00 PM</div>
+<div class="mu"><div>Seton Hall</div><div>@ Georgetown</div><div class='note'>HALL MISSED LAST GAME: Simeon Wilcher (22 mpg), Mihailo Petrovic (20 mpg)</div></div>
+<div class="proj"><b>74-73</b><small>Georgetown -2.5 · O/U 142.5</small></div>
+<div class="why"><b>Seton Hall +2.5</b><span class='tag t1'>LEAN</span><small>2.7 pts of edge</small></div></div><div class="g"><div class="tm">12:00 PM</div>
+<div class="mu"><div>Syracuse</div><div>@ Providence</div><div class='note'>SYR MISSED LAST GAME: Gavin Doty (27 mpg)|PROV MISSED LAST GAME: Clyde Walters (15 mpg)</div></div>
+<div class="proj"><b>73-74</b><small>Providence -4.5 · O/U 142.5</small></div>
+<div class="why"><span class='dim'>Syracuse +4.5</span><small>4.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">1:00 PM</div>
+<div class="mu"><div>Ball State</div><div>@ Miami (OH)</div></div>
+<div class="proj"><b>69-82</b><small>Miami (OH) -12.5 · O/U 153.5</small></div>
+<div class="why"><span class='dim'>Ball State +12.5</span><small>0.4 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">1:00 PM</div>
+<div class="mu"><div>Monmouth</div><div>@ Pennsylvania</div><div class='note'>MONM MISSED LAST GAME: Jakai Sanders (20 mpg), Stefan Marjanovic (12 mpg)|PENN MISSED LAST GAME: Sir Mohammed (26 mpg)</div></div>
+<div class="proj"><b>72-80</b><small>Pennsylvania -7.5 · O/U 150.5</small></div>
+<div class="why"><span class='dim'>Pennsylvania -7.5</span><small>1.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">1:00 PM</div>
+<div class="mu"><div>Murray State</div><div>@ Indiana State</div><div class='note'>INST MISSED LAST GAME: Karmani Gregory (35 mpg)</div></div>
+<div class="proj"><b>85-69</b><small>Indiana State +16.5 · O/U 154.5</small></div>
+<div class="why"><span class='dim'>Murray State -16.5</span><small>0.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">1:00 PM</div>
+<div class="mu"><div>Rhode Island</div><div>@ Northeastern</div></div>
+<div class="proj"><b>78-74</b><small>Northeastern +3.5 · O/U 147.5</small></div>
+<div class="why"><span class='dim'>Northeastern +3.5</span><small>0.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">1:00 PM</div>
+<div class="mu"><div>South Carolina</div><div>@ Maryland</div><div class='note'>SC MISSED LAST GAME: Shane Blakeney (16 mpg)|MD MISSED LAST GAME: Bishop Boswell (21 mpg)</div></div>
+<div class="proj"><b>68-74</b><small>Maryland -4.5 · O/U 139.5</small></div>
+<div class="why"><span class='dim'>Maryland -4.5</span><small>1.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">1:00 PM</div>
+<div class="mu"><div>Stonehill</div><div>@ Massachusetts</div><div class='note'>STO MISSED LAST GAME: Pearse McGuinn (18 mpg), Amare Allen (12 mpg)</div></div>
+<div class="proj"><b>67-77</b><small>Massachusetts -13.5 · O/U 142.5</small></div>
+<div class="why"><span class='dim'>Stonehill +13.5</span><small>2.7 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">1:00 PM</div>
+<div class="mu"><div>Tennessee Tech</div><div>@ The Citadel</div><div class='note'>TNTC MISSED LAST GAME: Cbo Newton (22 mpg), Caleb Hollenbeck (19 mpg)|CIT MISSED LAST GAME: Eddrin Bronson (29 mpg)</div></div>
+<div class="proj"><b>89-77</b><small>The Citadel +14.5 · O/U 162.5</small></div>
+<div class="why"><span class='dim'>The Citadel +14.5</span><small>2.0 pts: under the bar, no play</small></div></div><div class="g hit"><div class="tm">1:30 PM</div>
+<div class="mu"><div>Eastern Michigan</div><div>@ Louisville</div><div class='note'>LOU MISSED LAST GAME: Seth Trimble (27 mpg), Isaac Ellis (13 mpg)</div></div>
+<div class="proj"><b>62-81</b><small>Louisville -23.5 · O/U 139.5</small></div>
+<div class="why"><b>Eastern Michigan +23.5</b><span class='tag t1'>LEAN</span><small>5.1 pts of edge</small></div></div><div class="g"><div class="tm">2:00 PM</div>
+<div class="mu"><div>Abilene Christian</div><div>@ Stetson</div><div class='note'>STET MISSED LAST GAME: Collin Kuhl (29 mpg)</div></div>
+<div class="proj"><b>78-77</b><small>Stetson +1.5 · O/U 150.5</small></div>
+<div class="why"><span class='dim'>Stetson +1.5</span><small>1.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">2:00 PM</div>
+<div class="mu"><div>Bowling Green</div><div>@ Akron</div></div>
+<div class="proj"><b>68-77</b><small>Akron -8.5 · O/U 150.5</small></div>
+<div class="why"><span class='dim'>Akron -8.5</span><small>1.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">2:00 PM</div>
+<div class="mu"><div>Buffalo</div><div>@ Ohio</div></div>
+<div class="proj"><b>75-79</b><small>Ohio -5.5 · O/U 154.5</small></div>
+<div class="why"><span class='dim'>Buffalo +5.5</span><small>1.4 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">2:00 PM</div>
+<div class="mu"><div>Coppin State</div><div>@ Saint Joseph&#x27;s</div><div class='note'>COPP MISSED LAST GAME: Baasil Saunders (23 mpg), Malik Shackleford (13 mpg)</div></div>
+<div class="proj"><b>60-83</b><small>Saint Joseph&#x27;s -23.5 · O/U 136.5</small></div>
+<div class="why"><span class='dim'>Coppin State +23.5</span><small>1.2 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">2:00 PM</div>
+<div class="mu"><div>Kennesaw State</div><div>@ South Florida</div><div class='note'>KENN MISSED LAST GAME: Zyree Brown (13 mpg)</div></div>
+<div class="proj"><b>74-86</b><small>South Florida -9.5 · O/U 163.5</small></div>
+<div class="why"><span class='dim'>South Florida -9.5</span><small>1.7 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">2:00 PM</div>
+<div class="mu"><div>Maryland Eastern Shore</div><div>@ Hampton</div><div class='note'>UMES MISSED LAST GAME: Isaiah Griffin (29 mpg)|HAMP MISSED LAST GAME: Jayme Mitchell Jr. (20 mpg), Nehemiah Lawrence (13 mpg)</div></div>
+<div class="proj"><b>60-69</b><small>Hampton -13.5 · O/U 126.5</small></div>
+<div class="why"><span class='dim'>Maryland Eastern Shore +13.5</span><small>4.5 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">2:00 PM</div>
+<div class="mu"><div>Mercer</div><div>@ Chattanooga</div></div>
+<div class="proj"><b>78-79</b><small>Chattanooga -3.5 · O/U 159.5</small></div>
+<div class="why"><span class='dim'>Mercer +3.5</span><small>2.7 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">2:00 PM</div>
+<div class="mu"><div>Presbyterian</div><div>@ Navy</div><div class='note'>NAVY MISSED LAST GAME: Justin Nordin (13 mpg)</div></div>
+<div class="proj"><b>72-66</b><small>Navy +4.5 · O/U 133.5</small></div>
+<div class="why"><span class='dim'>Presbyterian -4.5</span><small>1.3 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">2:00 PM</div>
+<div class="mu"><div>Radford</div><div>@ UNC Wilmington</div><div class='note'>RAD MISSED LAST GAME: Frederik Erichsen (28 mpg), Zion Walker (15 mpg)|UNCW MISSED LAST GAME: Xavier Brown (16 mpg)</div></div>
+<div class="proj"><b>72-82</b><small>UNC Wilmington -10.5 · O/U 144.5</small></div>
+<div class="why"><span class='dim'>Radford +10.5</span><small>0.2 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">2:00 PM</div>
+<div class="mu"><div>Tarleton State</div><div>@ Florida Gulf Coast</div><div class='note'>TAR MISSED LAST GAME: Brett Freeman (19 mpg)|FGCU MISSED LAST GAME: CJ Outlaw (14 mpg)</div></div>
+<div class="proj"><b>75-76</b><small>Florida Gulf Coast -3.5 · O/U 147.5</small></div>
+<div class="why"><span class='dim'>Tarleton State +3.5</span><small>1.7 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">2:00 PM</div>
+<div class="mu"><div>West Florida</div><div>@ West Georgia</div><div class='note'>WEST  MISSED LAST GAME: Rodrigo Farias (16 mpg), Tim Hall Jr. (14 mpg)</div></div>
+<div class="proj"><b>73-78</b><small>West Georgia -4.5 · O/U 148.5</small></div>
+<div class="why"><span class='dim'>West Georgia -4.5</span><small>0.4 pts: under the bar, no play</small></div></div><div class="g hit"><div class="tm">2:00 PM</div>
+<div class="mu"><div>Wright State</div><div>@ Temple</div><div class='note'>TEM MISSED LAST GAME: Baboucarr Njie (17 mpg), Deuce Drake (14 mpg)</div></div>
+<div class="proj"><b>77-74</b><small>Temple -1.5 · O/U 151.5</small></div>
+<div class="why"><b>Wright State +1.5</b><span class='tag t1'>LEAN</span><small>3.7 pts of edge</small></div></div><div class="g hit"><div class="tm">2:30 PM</div>
+<div class="mu"><div>Kentucky</div><div>@ North Carolina</div><div class='note'>UNC MISSED LAST GAME: Neo Avdalas (24 mpg), Isaiah Denis (15 mpg)</div></div>
+<div class="proj"><b>73-76</b><small>North Carolina +1.5 · O/U 150.5</small></div>
+<div class="why"><b>North Carolina +1.5</b><span class='tag t1'>LEAN</span><small>3.7 pts of edge</small></div></div><div class="g"><div class="tm">2:30 PM</div>
+<div class="mu"><div>Lafayette</div><div>@ Penn State</div></div>
+<div class="proj"><b>71-80</b><small>Penn State -13.5 · O/U 151.5</small></div>
+<div class="why"><span class='dim'>Lafayette +13.5</span><small>3.9 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">2:30 PM</div>
+<div class="mu"><div>Texas Southern</div><div>@ Texas State</div><div class='note'>TXSO MISSED LAST GAME: Ahmed Nedal (19 mpg), Sayed Sayed (16 mpg)|TXST MISSED LAST GAME: Kaden Gumbs (20 mpg)</div></div>
+<div class="proj"><b>64-84</b><small>Texas State -20.5 · O/U 146.5</small></div>
+<div class="why"><span class='dim'>Texas Southern +20.5</span><small>0.7 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">3:00 PM</div>
+<div class="mu"><div>Bellarmine</div><div>@ Austin Peay</div></div>
+<div class="proj"><b>70-73</b><small>Austin Peay -5.5 · O/U 141.5</small></div>
+<div class="why"><span class='dim'>Bellarmine +5.5</span><small>1.8 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">3:00 PM</div>
+<div class="mu"><div>Butler</div><div>@ Georgia Tech</div><div class='note'>BUT MISSED LAST GAME: Jalen Jackson (29 mpg)|GT MISSED LAST GAME: Jackson Fields (25 mpg)</div></div>
+<div class="proj"><b>86-76</b><small>Georgia Tech +7.5 · O/U 163.5</small></div>
+<div class="why"><span class='dim'>Butler -7.5</span><small>2.6 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">3:00 PM</div>
+<div class="mu"><div>Eastern Illinois</div><div>@ Northern Illinois</div><div class='note'>EIU MISSED LAST GAME: JT Elder (14 mpg), Markus Blackwell (13 mpg)|NIU MISSED LAST GAME: Trevor Polite (22 mpg), Jack Daugherty (13 mpg)</div></div>
+<div class="proj"><b>64-80</b><small>Northern Illinois -13.5 · O/U 135.5</small></div>
+<div class="why"><span class='dim'>Northern Illinois -13.5</span><small>2.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">3:00 PM</div>
+<div class="mu"><div>Georgia Southern</div><div>@ Arkansas State</div><div class='note'>GASO MISSED LAST GAME: Eltramon Smith (30 mpg)</div></div>
+<div class="proj"><b>80-94</b><small>Arkansas State -13.5 · O/U 178.5</small></div>
+<div class="why"><span class='dim'>Arkansas State -13.5</span><small>0.3 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">3:00 PM</div>
+<div class="mu"><div>James Madison</div><div>@ Southern Miss</div><div class='note'>JMU MISSED LAST GAME: K.J. Windham (29 mpg)|USM MISSED LAST GAME: Elliot Tulip (14 mpg)</div></div>
+<div class="proj"><b>82-76</b><small>Southern Miss +2.5 · O/U 150.5</small></div>
+<div class="why"><span class='dim'>James Madison -2.5</span><small>3.4 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">3:00 PM</div>
+<div class="mu"><div>Lindenwood</div><div>@ Kansas City</div><div class='note'>LIN MISSED LAST GAME: Makhan Diouf (22 mpg), Noah Taitz (18 mpg)</div></div>
+<div class="proj"><b>70-78</b><small>Kansas City -5.5 · O/U 148.5</small></div>
+<div class="why"><span class='dim'>Kansas City -5.5</span><small>2.4 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">3:00 PM</div>
+<div class="mu"><div>Morgan State</div><div>@ Longwood</div><div class='note'>MORG MISSED LAST GAME: John Awoke (22 mpg)|LONG MISSED LAST GAME: Kany Musungay (20 mpg)</div></div>
+<div class="proj"><b>73-87</b><small>Longwood -13.5 · O/U 162.5</small></div>
+<div class="why"><span class='dim'>Longwood -13.5</span><small>0.8 pts: under the bar, no play</small></div></div><div class="g hit"><div class="tm">3:00 PM</div>
+<div class="mu"><div>Rice</div><div>@ Denver</div><div class='note'>RICE MISSED LAST GAME: Jacob Dar (31 mpg), Dallas Hobbs (22 mpg)</div></div>
+<div class="proj"><b>74-75</b><small>Denver +1.5 · O/U 148.5</small></div>
+<div class="why"><b>Denver +1.5</b><span class='tag t1'>LEAN</span><small>2.9 pts of edge</small></div></div><div class="g hit"><div class="tm">3:00 PM</div>
+<div class="mu"><div>VCU</div><div>@ Mississippi State</div></div>
+<div class="proj"><b>73-74</b><small>Mississippi State +1.5 · O/U 146.5</small></div>
+<div class="why"><b>Mississippi State +1.5</b><span class='tag t1'>LEAN</span><small>2.8 pts of edge</small></div></div><div class="g"><div class="tm">3:30 PM</div>
+<div class="mu"><div>Alabama A&amp;M</div><div>@ Tennessee State</div><div class='note'>AAMU MISSED LAST GAME: Bilal Abdur-Rahman (23 mpg), Devontes Cobbs (16 mpg)</div></div>
+<div class="proj"><b>67-82</b><small>Tennessee State -13.5 · O/U 146.5</small></div>
+<div class="why"><span class='dim'>Tennessee State -13.5</span><small>1.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">3:30 PM</div>
+<div class="mu"><div>Towson</div><div>@ George Mason</div><div class='note'>GMU MISSED LAST GAME: Emmanuel Kanga (22 mpg)</div></div>
+<div class="proj"><b>65-68</b><small>George Mason -5.5 · O/U 130.5</small></div>
+<div class="why"><span class='dim'>Towson +5.5</span><small>2.4 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">3:30 PM</div>
+<div class="mu"><div>UNLV</div><div>@ SMU</div><div class='note'>UNLV MISSED LAST GAME: Jeremy Foumena (13 mpg)|SMU MISSED LAST GAME: Jermaine O&#x27;Neal Jr. (23 mpg), Jaylin Stewart (16 mpg)</div></div>
+<div class="proj"><b>77-85</b><small>SMU -6.5 · O/U 156.5</small></div>
+<div class="why"><span class='dim'>SMU -6.5</span><small>1.7 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">3:45 PM</div>
+<div class="mu"><div>West Virginia</div><div>@ Wake Forest</div><div class='note'>WVU MISSED LAST GAME: Finley Bizjack (27 mpg)</div></div>
+<div class="proj"><b>76-70</b><small>Wake Forest +6.5 · O/U 141.5</small></div>
+<div class="why"><span class='dim'>Wake Forest +6.5</span><small>0.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:00 PM</div>
+<div class="mu"><div>App State</div><div>@ Louisiana Tech</div><div class='note'>APP MISSED LAST GAME: Eren Banks (29 mpg)|LT MISSED LAST GAME: Deven Bates (19 mpg)</div></div>
+<div class="proj"><b>67-68</b><small>Louisiana Tech -3.25 · O/U 130.75</small></div>
+<div class="why"><span class='dim'>App State +3.25</span><small>2.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:00 PM</div>
+<div class="mu"><div>Marshall</div><div>@ Louisiana</div><div class='note'>UL MISSED LAST GAME: Isaiah Wilks (27 mpg)</div></div>
+<div class="proj"><b>73-67</b><small>Louisiana +2.5 · O/U 133.5</small></div>
+<div class="why"><span class='dim'>Marshall -2.5</span><small>2.9 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:00 PM</div>
+<div class="mu"><div>Queens University</div><div>@ North Alabama</div><div class='note'>QUC MISSED LAST GAME: Nicholas McLean (13 mpg)|UNA MISSED LAST GAME: Jarron Talley (19 mpg), Maf Ndiaye (19 mpg)</div></div>
+<div class="proj"><b>86-79</b><small>North Alabama +6.5 · O/U 165.5</small></div>
+<div class="why"><span class='dim'>Queens University -6.5</span><small>0.3 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:00 PM</div>
+<div class="mu"><div>UAlbany</div><div>@ Drexel</div><div class='note'>ALB MISSED LAST GAME: Abdoulaye Fall (23 mpg), Erwann Bussing (15 mpg)|DREX MISSED LAST GAME: Panagiotis Pagonis (29 mpg), David Simonovic (23 mpg)</div></div>
+<div class="proj"><b>67-77</b><small>Drexel -8.5 · O/U 138.5</small></div>
+<div class="why"><span class='dim'>Drexel -8.5</span><small>0.9 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:00 PM</div>
+<div class="mu"><div>UNC Greensboro</div><div>@ East Tennessee State</div><div class='note'>UNCG MISSED LAST GAME: RJ Greer (29 mpg), Ante Beljan (21 mpg)</div></div>
+<div class="proj"><b>67-76</b><small>East Tennessee State -9.5 · O/U 143.5</small></div>
+<div class="why"><span class='dim'>UNC Greensboro +9.5</span><small>1.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:00 PM</div>
+<div class="mu"><div>Western Carolina</div><div>@ Furman</div><div class='note'>FUR MISSED LAST GAME: Luka Toews (22 mpg), Collin O&#x27;Neal (16 mpg)</div></div>
+<div class="proj"><b>72-77</b><small>Furman -4.5 · O/U 151.5</small></div>
+<div class="why"><span class='dim'>Furman -4.5</span><small>0.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:00 PM</div>
+<div class="mu"><div>Wisconsin</div><div>@ Auburn</div><div class='note'>WIS MISSED LAST GAME: Jack Janicki (18 mpg)</div></div>
+<div class="proj"><b>68-76</b><small>Auburn -6.5 · O/U 144.5</small></div>
+<div class="why"><span class='dim'>Auburn -6.5</span><small>1.6 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:30 PM</div>
+<div class="mu"><div>Coastal Carolina</div><div>@ Troy</div><div class='note'>TROY MISSED LAST GAME: Donovan Oday (32 mpg)</div></div>
+<div class="proj"><b>71-72</b><small>Troy -1.5 · O/U 137.5</small></div>
+<div class="why"><span class='dim'>Coastal Carolina +1.5</span><small>1.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:30 PM</div>
+<div class="mu"><div>Jacksonville</div><div>@ USC</div><div class='note'>JAX MISSED LAST GAME: Rex Stirling (14 mpg)</div></div>
+<div class="proj"><b>61-88</b><small>USC -27.5 · O/U 150.5</small></div>
+<div class="why"><span class='dim'>Jacksonville +27.5</span><small>0.3 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:30 PM</div>
+<div class="mu"><div>Lamar</div><div>@ Texas A&amp;M-Corpus Christi</div></div>
+<div class="proj"><b>78-79</b><small>Texas A&amp;M-Corpus Christi -1.25 · O/U 158</small></div>
+<div class="why"><span class='dim'>Lamar +1.25</span><small>1.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:30 PM</div>
+<div class="mu"><div>McNeese</div><div>@ Northwestern State</div><div class='note'>NWST MISSED LAST GAME: Nathan Ojukwu (16 mpg)</div></div>
+<div class="proj"><b>72-66</b><small>Northwestern State +8.5 · O/U 135.5</small></div>
+<div class="why"><span class='dim'>Northwestern State +8.5</span><small>2.7 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:30 PM</div>
+<div class="mu"><div>Morehead State</div><div>@ UNC Asheville</div><div class='note'>MORE MISSED LAST GAME: Davion Cunningham (18 mpg)|UNCA MISSED LAST GAME: Jermaurhiyun Anderson (19 mpg), Ian Bailey (12 mpg)</div></div>
+<div class="proj"><b>68-74</b><small>UNC Asheville -5.5 · O/U 143.5</small></div>
+<div class="why"><span class='dim'>UNC Asheville -5.5</span><small>0.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:30 PM</div>
+<div class="mu"><div>New Orleans</div><div>@ Houston Christian</div><div class='note'>UNO MISSED LAST GAME: Yohandry Ortiz (17 mpg)</div></div>
+<div class="proj"><b>74-83</b><small>Houston Christian -6.5 · O/U 151.5</small></div>
+<div class="why"><span class='dim'>Houston Christian -6.5</span><small>1.9 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:30 PM</div>
+<div class="mu"><div>Old Dominion</div><div>@ South Alabama</div><div class='note'>ODU MISSED LAST GAME: Zamoku Weluche-Ume (20 mpg)|USA MISSED LAST GAME: Aaron Goldstein (35 mpg), Davaughn Hueitt (23 mpg)</div></div>
+<div class="proj"><b>69-65</b><small>South Alabama +1.5 · O/U 131.5</small></div>
+<div class="why"><span class='dim'>Old Dominion -1.5</span><small>3.3 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:30 PM</div>
+<div class="mu"><div>Quinnipiac</div><div>@ UCLA</div></div>
+<div class="proj"><b>59-90</b><small>UCLA -33.5 · O/U 146.5</small></div>
+<div class="why"><span class='dim'>Quinnipiac +33.5</span><small>3.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:30 PM</div>
+<div class="mu"><div>Sacramento State</div><div>@ Fresno State</div></div>
+<div class="proj"><b>74-80</b><small>Fresno State -6.5 · O/U 154.5</small></div>
+<div class="why"><span class='dim'>Sacramento State +6.5</span><small>0.6 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">4:30 PM</div>
+<div class="mu"><div>Virginia Tech</div><div>@ UCF</div><div class='note'>UCF MISSED LAST GAME: Isaiah Malone (20 mpg)</div></div>
+<div class="proj"><b>80-77</b><small>UCF +2.5 · O/U 152.5</small></div>
+<div class="why"><span class='dim'>Virginia Tech -2.5</span><small>0.3 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">5:00 PM</div>
+<div class="mu"><div>Gonzaga</div><div>@ Michigan State</div><div class='note'>GONZ MISSED LAST GAME: Javon Bennett (16 mpg)|MSU MISSED LAST GAME: Jesse McCulloch (13 mpg)</div></div>
+<div class="proj"><b>78-76</b><small>Michigan State +1.5 · O/U 150.5</small></div>
+<div class="why"><span class='dim'>Michigan State +1.5</span><small>0.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">5:00 PM</div>
+<div class="mu"><div>Holy Cross</div><div>@ TCU</div></div>
+<div class="proj"><b>59-93</b><small>TCU -35.5 · O/U 148.5</small></div>
+<div class="why"><span class='dim'>Holy Cross +35.5</span><small>1.8 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">5:00 PM</div>
+<div class="mu"><div>Nicholls</div><div>@ Incarnate Word</div><div class='note'>NICH MISSED LAST GAME: Sheridan Sharp (27 mpg), Christian Winborne (24 mpg)|UIW MISSED LAST GAME: Mekhi Conner (23 mpg)</div></div>
+<div class="proj"><b>68-74</b><small>Incarnate Word -4.5 · O/U 139.5</small></div>
+<div class="why"><span class='dim'>Incarnate Word -4.5</span><small>0.9 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">5:00 PM</div>
+<div class="mu"><div>Southeast Missouri State</div><div>@ Lipscomb</div><div class='note'>SEMO MISSED LAST GAME: Alonzo Clawson-Smith (23 mpg), Clayton Jewell (19 mpg)|LIP MISSED LAST GAME: Devyn Martin (22 mpg), Kennedy Okpara (17 mpg)</div></div>
+<div class="proj"><b>78-84</b><small>Lipscomb -4.5 · O/U 157.5</small></div>
+<div class="why"><span class='dim'>Lipscomb -4.5</span><small>1.7 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">5:00 PM</div>
+<div class="mu"><div>Wofford</div><div>@ Samford</div><div class='note'>WOF MISSED LAST GAME: Chace Watley (33 mpg), Cutter Sisk (21 mpg)</div></div>
+<div class="proj"><b>76-82</b><small>Samford -4.5 · O/U 157.5</small></div>
+<div class="why"><span class='dim'>Samford -4.5</span><small>2.2 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">5:30 PM</div>
+<div class="mu"><div>Colorado</div><div>@ Purdue</div></div>
+<div class="proj"><b>68-72</b><small>Purdue -6.5 · O/U 139.5</small></div>
+<div class="why"><span class='dim'>Colorado +6.5</span><small>2.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">5:30 PM</div>
+<div class="mu"><div>Stephen F. Austin</div><div>@ UT Rio Grande Valley</div><div class='note'>RGV MISSED LAST GAME: Always Wright (19 mpg)</div></div>
+<div class="proj"><b>73-72</b><small>UT Rio Grande Valley +1.5 · O/U 144.5</small></div>
+<div class="why"><span class='dim'>Stephen F. Austin -1.5</span><small>0.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">6:00 PM</div>
+<div class="mu"><div>Dayton</div><div>@ Liberty</div></div>
+<div class="proj"><b>72-73</b><small>Liberty -1.5 · O/U 140.5</small></div>
+<div class="why"><span class='dim'>Dayton +1.5</span><small>1.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">6:00 PM</div>
+<div class="mu"><div>North Florida</div><div>@ UT Arlington</div></div>
+<div class="proj"><b>80-85</b><small>UT Arlington -8.5 · O/U 166.5</small></div>
+<div class="why"><span class='dim'>North Florida +8.5</span><small>3.6 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">6:00 PM</div>
+<div class="mu"><div>SE Louisiana</div><div>@ East Texas A&amp;M</div><div class='note'>SELA MISSED LAST GAME: Tybo Bailey (18 mpg), Logan Suber (18 mpg)|ETAM MISSED LAST GAME: Alonzo Dodd (31 mpg), Gasper Skorjanc (28 mpg)</div></div>
+<div class="proj"><b>73-75</b><small>East Texas A&amp;M -1.5 · O/U 140.5</small></div>
+<div class="why"><span class='dim'>East Texas A&amp;M -1.5</span><small>1.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">6:00 PM</div>
+<div class="mu"><div>San Francisco</div><div>@ George Washington</div><div class='note'>SF MISSED LAST GAME: Gustav Knudsen (35 mpg), Ben Oosterbaan (33 mpg)</div></div>
+<div class="proj"><b>66-75</b><small>George Washington -6.5 · O/U 140.25</small></div>
+<div class="why"><span class='dim'>George Washington -6.5</span><small>2.0 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">6:30 PM</div>
+<div class="mu"><div>Arkansas</div><div>@ Arizona</div></div>
+<div class="proj"><b>76-82</b><small>Arizona -6.5 · O/U 158.5</small></div>
+<div class="why"><span class='dim'>Arizona -6.5</span><small>0.2 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">6:30 PM</div>
+<div class="mu"><div>Xavier</div><div>@ Marquette</div></div>
+<div class="proj"><b>69-79</b><small>Marquette -6.5 · O/U 148.5</small></div>
+<div class="why"><span class='dim'>Marquette -6.5</span><small>3.7 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">7:00 PM</div>
+<div class="mu"><div>NC State</div><div>@ Ole Miss</div><div class='note'>NCSU MISSED LAST GAME: Kyle Evans (16 mpg)</div></div>
+<div class="proj"><b>71-79</b><small>Ole Miss -5.5 · O/U 144.5</small></div>
+<div class="why"><span class='dim'>Ole Miss -5.5</span><small>2.7 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">7:00 PM</div>
+<div class="mu"><div>Sam Houston</div><div>@ Utah</div><div class='note'>UTAH MISSED LAST GAME: Malek Gomma (18 mpg), Babacar Faye (12 mpg)</div></div>
+<div class="proj"><b>75-74</b><small>Utah -4.5 · O/U 149.5</small></div>
+<div class="why"><span class='dim'>Sam Houston +4.5</span><small>5.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">7:30 PM</div>
+<div class="mu"><div>Seattle U</div><div>@ Washington State</div><div class='note'>SEA MISSED LAST GAME: Junseok Yeo (25 mpg)|WSU MISSED LAST GAME: Dominik Robinson (14 mpg)</div></div>
+<div class="proj"><b>73-71</b><small>Washington State +4.5 · O/U 142.5</small></div>
+<div class="why"><span class='dim'>Washington State +4.5</span><small>2.8 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">8:00 PM</div>
+<div class="mu"><div>Central Arkansas</div><div>@ Oral Roberts</div><div class='note'>CARK MISSED LAST GAME: Harry Beauchamp (25 mpg)</div></div>
+<div class="proj"><b>74-73</b><small>Oral Roberts +1.5 · O/U 151.5</small></div>
+<div class="why"><span class='dim'>Oral Roberts +1.5</span><small>0.1 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">8:00 PM</div>
+<div class="mu"><div>Villanova</div><div>@ Creighton</div><div class='note'>VILL MISSED LAST GAME: Adam Oumiddoch (13 mpg)|CREI MISSED LAST GAME: Fredrick King (15 mpg)</div></div>
+<div class="proj"><b>69-79</b><small>Creighton -5.5 · O/U 149.5</small></div>
+<div class="why"><span class='dim'>Creighton -5.5</span><small>3.7 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">8:00 PM</div>
+<div class="mu"><div>Wyoming</div><div>@ Portland</div></div>
+<div class="proj"><b>82-70</b><small>Portland +10.5 · O/U 149.5</small></div>
+<div class="why"><span class='dim'>Wyoming -10.5</span><small>1.6 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">8:30 PM</div>
+<div class="mu"><div>DePaul</div><div>@ St. John&#x27;s</div><div class='note'>DEP MISSED LAST GAME: Kruz McClure (24 mpg)|SJU MISSED LAST GAME: Zsombor Maronka (12 mpg)</div></div>
+<div class="proj"><b>68-78</b><small>St. John&#x27;s -11.5 · O/U 145.5</small></div>
+<div class="why"><span class='dim'>DePaul +11.5</span><small>1.6 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">8:30 PM</div>
+<div class="mu"><div>Utah State</div><div>@ Tulsa</div><div class='note'>USU MISSED LAST GAME: Solomon Callaghan (29 mpg)</div></div>
+<div class="proj"><b>84-70</b><small>Tulsa +12.5 · O/U 153.5</small></div>
+<div class="why"><span class='dim'>Utah State -12.5</span><small>1.4 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">9:00 PM</div>
+<div class="mu"><div>Cal State Bakersfield</div><div>@ Loyola Marymount</div><div class='note'>CSUB MISSED LAST GAME: Tom Koppens (30 mpg)</div></div>
+<div class="proj"><b>72-78</b><small>Loyola Marymount -7.5 · O/U 148.5</small></div>
+<div class="why"><span class='dim'>Cal State Bakersfield +7.5</span><small>0.9 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">9:00 PM</div>
+<div class="mu"><div>Clemson</div><div>@ Cincinnati</div><div class='note'>CLEM MISSED LAST GAME: Harris Reynolds (14 mpg)|CIN MISSED LAST GAME: Jayden Hastings (14 mpg), Akai Fleming (14 mpg)</div></div>
+<div class="proj"><b>65-76</b><small>Cincinnati -7.5 · O/U 139.5</small></div>
+<div class="why"><span class='dim'>Cincinnati -7.5</span><small>3.3 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">10:00 PM</div>
+<div class="mu"><div>BYU</div><div>@ San Diego State</div><div class='note'>BYU MISSED LAST GAME: Collin Chandler (28 mpg), Brooks Bahr (15 mpg)</div></div>
+<div class="proj"><b>81-77</b><small>San Diego State +5.5 · O/U 157.5</small></div>
+<div class="why"><span class='dim'>San Diego State +5.5</span><small>1.4 pts: under the bar, no play</small></div></div><div class="g"><div class="tm">10:00 PM</div>
+<div class="mu"><div>Baylor</div><div>@ Washington</div><div class='note'>WASH MISSED LAST GAME: Wesley Yates III (23 mpg)</div></div>
+<div class="proj"><b>79-69</b><small>Washington +7.5 · O/U 148.5</small></div>
+<div class="why"><span class='dim'>Baylor -7.5</span><small>1.8 pts: under the bar, no play</small></div></div>
+<h2>Post it <small>copy and paste</small></h2>
+<textarea id="slpost" readonly>🎯 The AlgoHub | Sat Dec 19
+
+CFB plays:
+Boise State +17.5 (LEAN): proj Boise State 19-33 Texas
+
+CBB plays:
+Eastern Michigan +23.5 (LEAN): proj Eastern Michigan 62-81 Louisville
+Wright State +1.5 (LEAN): proj Wright State 77-74 Temple
+North Carolina +1.5 (LEAN): proj Kentucky 73-76 North Carolina
+Denver +1.5 (LEAN): proj Rice 74-75 Denver
+Mississippi State +1.5 (LEAN): proj VCU 73-74 Mississippi State
+Seton Hall +2.5 (LEAN): proj Seton Hall 74-73 Georgetown
+
+Every game + projected score: thealgohub.com/slate/</textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('slpost').value);this.textContent='Copied'">Copy</button>
+</div></main>
+<footer class="ah-foot"><span>Model picks for entertainment. Not betting advice.</span><span>@TheAlgoHub</span></footer>
+</div><div class="st" id="st" hidden aria-label="Big bets on the Novig exchange">
+  <div class="st-row"><div class="st-tag" title="Big trades on the Novig betting exchange">SHARP $</div>
+  <div class="st-view"><div class="st-track" id="st-track"></div></div></div></div><script>
+function fit(f){try{const d=f.contentDocument,set=()=>{f.style.height=(d.documentElement.scrollHeight+4)+'px'};
+ set();new ResizeObserver(set).observe(d.body);}catch(e){f.style.height='2400px'}}
+document.querySelectorAll('.panes button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.panes button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!==b.dataset.p);
+ const fr=document.querySelector('#'+b.dataset.p+' iframe.cards'); if(fr) fit(fr);
+ history.replaceState(null,'','#'+b.dataset.p);});
+const h=location.hash.slice(1); const hb=h&&document.querySelector('.panes button[data-p="'+h+'"]'); if(hb) hb.click();
+</script><script>
+(function(){
+const PICKS=[{"sport": "NFL", "pick": "UNDER 55.5", "game": "CHI at BUF"}, {"sport": "CFB", "pick": "Boise State +17.5", "game": "Boise State at Texas"}, {"sport": "CBB", "pick": "Seton Hall +2.5", "game": "Seton Hall at Georgetown"}, {"sport": "CBB", "pick": "Eastern Michigan +23.5", "game": "Eastern Michigan at Louisville"}, {"sport": "CBB", "pick": "Wright State +1.5", "game": "Wright State at Temple"}, {"sport": "CBB", "pick": "North Carolina +1.5", "game": "Kentucky at North Carolina"}, {"sport": "CBB", "pick": "Mississippi State +1.5", "game": "VCU at Mississippi State"}, {"sport": "CBB", "pick": "Denver +1.5", "game": "Rice at Denver"}, {"sport": "NBA", "pick": "OVER 215.5", "game": "Magic at Hawks"}, {"sport": "NBA", "pick": "Lakers +5.5", "game": "Lakers at Nuggets"}, {"sport": "EPL", "pick": "Draw", "game": "Hull at Man City"}, {"sport": "EPL", "pick": "Under 2.5", "game": "Hull at Man City"}], SP={"CBB": ["basketball/mens-college-basketball", "&groups=50&limit=400"], "CFB": ["football/college-football", "&groups=80"], "EPL": ["soccer/eng.1", ""], "NBA": ["basketball/nba", ""], "NFL": ["football/nfl", ""]};
+const ALIAS={NHL:{TBL:'TB',NJD:'NJ',SJS:'SJ',LAK:'LA',UTA:'UTAH'},MLB:{CWS:'CHW',TBR:'TB',KCR:'KC',SDP:'SD',SFG:'SF',WSN:'WSH'},NFL:{LA:'LAR',WAS:'WSH'},EPL:{'Man United':'Manchester United','Man City':'Manchester City',"Nott'm Forest":'Nottingham Forest',Wolves:'Wolverhampton Wanderers'}};
+const norm=s=>(s||'').toLowerCase().replace(/&/g,'and').replace(/\bstate\b/g,'st').replace(/\bsaint\b/g,'st').replace(/[^a-z0-9]/g,'');
+const keys=t=>[t.abbreviation,t.displayName,t.shortDisplayName,t.location,t.nickname,(t.location||'')+' '+(t.name||'')].filter(Boolean).map(norm);
+function hit(name,sport,comp){const k=norm((ALIAS[sport]||{})[name]||name); if(!k)return false;
+  const ks=keys(comp.team); return ks.includes(k)||ks.some(x=>x.length>3&&k.length>3&&(x.startsWith(k)||k.startsWith(x)));}
+function parse(p){const t=(p||'').trim();let m;
+  if(m=t.match(/^(over|under)\s+([\d.]+)/i))return{k:'tot',side:m[1].toLowerCase(),line:+m[2]};
+  if(m=t.match(/^(.*)\s+ML$/i))return{k:'ml',team:m[1]};
+  if(m=t.match(/^(.*)\s+PK$/i))return{k:'sp',team:m[1],line:0};
+  if(m=t.match(/^(.*)\s+([+-][\d.]+)$/))return{k:'sp',team:m[1],line:+m[2]};
+  return null;}
+function findEvent(pk,events){const [a,h]=(pk.game||'').split(' at ');
+  return events.find(ev=>{const c=ev.competitions[0].competitors;return c.some(x=>hit(h,pk.sport,x))&&c.some(x=>hit(a,pk.sport,x));});}
+function status(pk,ev){const pp=parse(pk.pick); if(!pp||!ev)return null;
+  const st=ev.status.type.state; if(st==='pre')return{cls:'',txt:ev.status.type.shortDetail};
+  const c=ev.competitions[0].competitors, sc=x=>+x.score||0; let v;
+  if(pp.k==='tot'){const t=sc(c[0])+sc(c[1]); v=pp.side==='over'?t-pp.line:pp.line-t;}
+  else{const me=c.find(x=>hit(pp.team,pk.sport,x)); if(!me)return null; const op=c.find(x=>x!==me);
+    v=sc(me)-sc(op)+(pp.k==='sp'?pp.line:0);}
+  const done=st==='post';
+  if(v===0)return{cls:'push',txt:done?'Push':'Even'};
+  return v>0?{cls:'up',txt:done?'Win':(pp.k==='ml'?'Winning':pp.k==='tot'?'On pace':'Covering')}
+            :{cls:'down',txt:done?'Loss':(pp.k==='ml'?'Losing':pp.k==='tot'?'Off pace':'Not covering')};}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let timer;
+async function load(){
+  const day=new Date(); const ymd=day.getFullYear()+String(day.getMonth()+1).padStart(2,'0')+String(day.getDate()).padStart(2,'0');
+  const all={}; let anyLive=false;
+  await Promise.all(Object.entries(SP).map(async([s,[path,extra]])=>{
+    try{const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard?dates=${ymd}${extra}`);
+      if(!r.ok)return; const j=await r.json(); all[s]=j.events||[];}catch(e){}
+  }));
+  const items=[], used=new Set();
+  // picks first, with live status; then the rest of the board
+  const byEv={};
+  PICKS.forEach(pk=>{const ev=findEvent(pk,all[pk.sport]||[]); if(!ev)return;
+    if(!byEv[ev.id]){byEv[ev.id]=[pk.sport,ev,[]]; items.push(byEv[ev.id]);} byEv[ev.id][2].push([pk,status(pk,ev)]); used.add(ev.id);});
+  Object.entries(all).forEach(([s,evs])=>evs.filter(e=>!used.has(e.id)).sort((a,b)=>
+    (a.status.type.state==='in'?0:a.status.type.state==='pre'?1:2)-(b.status.type.state==='in'?0:b.status.type.state==='pre'?1:2))
+    .slice(0,s==='CBB'||s==='CFB'?25:40).forEach(ev=>items.push([s,ev,[]])));
+  // board slips
+  document.querySelectorAll('.ah-slip[data-pick]').forEach(el=>{
+    const pk={sport:el.dataset.sport,pick:el.dataset.pick,game:el.dataset.game};
+    const ev=findEvent(pk,all[pk.sport]||[]); const s=status(pk,ev); let b=el.querySelector('.ah-live');
+    if(!s||!ev||ev.status.type.state==='pre'){if(b)b.remove();return;}
+    if(!b){b=document.createElement('span');b.className='ah-live';el.appendChild(b);}
+    const c=ev.competitions[0].competitors; const sc=c.map(x=>x.team.abbreviation+' '+(x.score||0)).join(' – ');
+    b.className='ah-live '+s.cls; b.textContent=s.txt+' · '+sc+' · '+ev.status.type.shortDetail;});
+  const html=items.map(([s,ev,pks])=>{const c=ev.competitions[0].competitors.slice().sort((x,y)=>x.homeAway==='away'?-1:1);
+    const state=ev.status.type.state; if(state==='in')anyLive=true;
+    const lead=state==='pre'?null:(+c[0].score>+c[1].score?0:+c[1].score>+c[0].score?1:null);
+    const team=(x,i)=>`<span class="tk-t ${lead!==null&&lead!==i?'lose':''}"><b>${esc(x.team.abbreviation||x.team.shortDisplayName)}</b>${state==='pre'?'':`<span>${esc(x.score||0)}</span>`}</span>`;
+    const p=pks.filter(([pk,st])=>st).map(([pk,st])=>`<span class="tk-p ${st.cls}">${esc(pk.pick)}${state==='pre'?'':' · '+esc(st.txt)}</span>`).join('');
+    return `<div class="tk-g"><span class="tk-sp">${esc(s)}</span>${team(c[0],0)}${team(c[1],1)}<span class="tk-st ${state==='in'?'in':''}">${esc(ev.status.type.shortDetail)}</span>${p}</div>`;}).join('');
+  const tk=document.getElementById('tk'), tr=document.getElementById('tk-track');
+  if(!items.length){tk.hidden=true;}else{tk.hidden=false; tr.innerHTML=html+html;
+    tr.style.setProperty('--dur',Math.max(30,items.length*6)+'s');
+    document.querySelector('.tk-live').lastChild.textContent=anyLive?'LIVE':'TODAY';}
+  clearTimeout(timer); timer=setTimeout(load,anyLive?30000:300000);
+}
+load();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+})();
+</script><script>
+(function(){
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m<60?m+'m ago':Math.round(m/60)+'h ago';};
+const money=n=>'$'+n.toLocaleString('en-US');
+let timer;
+const PER_SPORT=10, MAX_ITEMS=40;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function part(i){const r=await fetch('/api/sharp?part='+i,{cache:'no-store'}); if(!r.ok)throw 0; return r.json();}
+function show(all){
+  const el=document.getElementById('st'), tr=document.getElementById('st-track');
+  all.sort((a,b)=>b.ts-a.ts);
+  // each sport gets up to PER_SPORT spots so a busy NFL Sunday can't crowd everything else off
+  const n={}, pick=[], rest=[]; all.forEach(t=>{n[t.sport]=(n[t.sport]||0)+1;(n[t.sport]<=PER_SPORT?pick:rest).push(t);});
+  const t=pick.concat(rest).slice(0,MAX_ITEMS).sort((a,b)=>b.ts-a.ts);
+  if(!t.length){el.hidden=true;return;}
+  const html=t.map(x=>`<div class="st-g"><span class="st-sp">${esc(x.sport)}</span>`+
+    `<span class="st-amt ${x.staked>=5000?'hot':''}">${x.staked>=5000?'&#128293; ':''}${money(x.staked)}</span>`+
+    `<span class="st-side">${esc(x.side||x.market)}</span><span class="st-mu">@ ${Math.round(x.price*100)}&cent; &middot; ${esc(x.matchup)}</span>`+
+    `<span class="st-ago">${ago(x.ts)}</span></div>`).join('');
+  tr.innerHTML=html+html; tr.style.setProperty('--dur',Math.max(25,t.length*7)+'s'); el.hidden=false;}
+async function load(){
+  try{
+    const first=await part(0); let all=first.trades||[]; show(all.slice());
+    for(let i=1;i<(first.parts||1);i++){            // the rest, a second apart (Novig rate limits)
+      await sleep(1000);
+      try{const j=await part(i); all=all.concat(j.trades||[]); show(all.slice());}catch(e){}
+    }
+  }catch(e){document.getElementById('st').hidden=true;}
+  clearTimeout(timer); timer=setTimeout(load,90000);
+}
+load();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+})();
+</script></body></html>
