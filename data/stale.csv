@@ -1,8 +1,6 @@
 sport,day,game,market,bet,dk,sharp,ev,model_agrees
-cfb,2026-12-27,Minnesota @ Central Florida,Spread,Central Florida -2.5,-110 (assumed),Novig 55%,4.0,True
-cfb,2026-12-22,Delaware @ Miami Ohio,Spread,Miami Ohio +3.5,-110 (assumed),Novig 54%,3.6,True
-cfb,2026-12-23,Louisiana @ Jacksonville State,Spread,Jacksonville State +3.5,-110 (assumed),Novig 54%,2.1,True
-cfb,2026-12-18,Connecticut @ Florida Atlantic,Moneyline,Florida Atlantic ML,+113,Novig 49%,3.8,False
-cfb,2026-12-24,Liberty @ New Mexico,Spread,New Mexico +3.5,-110 (assumed),Novig 54%,3.1,False
-nfl,2026-12-20,CLE @ NYG,Spread,NYG -2.5,-110 (assumed),Novig 55%,4.5,False
-nfl,2026-12-19,CHI @ BUF,Spread,CHI +3.5,-110 (assumed),Novig 54%,3.6,False
+cfb,2026-12-27,Minnesota @ Central Florida,Spread,Central Florida -2.5,-110 (assumed),Novig 56%,6.9,True
+cfb,2026-12-22,Delaware @ Miami Ohio,Spread,Miami Ohio +3.5,-110 (assumed),Novig 55%,5.5,True
+cfb,2026-12-23,Louisiana @ Jacksonville State,Spread,Jacksonville State +3.5,-110 (assumed),Novig 54%,3.1,True
+cfb,2026-12-24,Wyoming @ Tulane,Spread,Wyoming -1.5,-110 (assumed),Novig 54%,2.1,False
+nfl,2026-12-20,CLE @ NYG,Spread,NYG -2.5,-110 (assumed),Novig 54%,3.6,False

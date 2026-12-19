@@ -346,3 +346,15 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401910130,2026-12-17,Trail Blazers @ Pacers,108-100,Trail Blazers,56.1,W,Trail Blazers,0.3,W
 401910131,2026-12-17,Mavericks @ 76ers,108-111,76ers,65.3,W,Mavericks,3.2,W
 401910132,2026-12-17,Hawks @ Nuggets,122-115,Hawks,55.7,W,Hawks,2.2,W
+401910133,2026-12-18,Thunder @ Hornets,109-121,Thunder,61.2,L,Thunder,0.0,L
+401910134,2026-12-18,Clippers @ Heat,106-117,Heat,78.1,W,Clippers,1.7,W
+401910135,2026-12-18,Knicks @ Wizards,105-108,Knicks,70.5,L,Knicks,0.3,L
+401910136,2026-12-18,Jazz @ Celtics,129-144,Celtics,85.3,W,Celtics,0.6,W
+401910137,2026-12-18,Magic @ Nets,101-97,Magic,61.7,W,Nets,0.4,W
+401910138,2026-12-18,Cavaliers @ Pistons,109-118,Pistons,59.4,W,Pistons,3.6,W
+401910139,2026-12-18,Warriors @ Raptors,112-115,Raptors,50.1,W,Raptors,0.1,W
+401910140,2026-12-18,Rockets @ Grizzlies,131-104,Rockets,60.6,W,Grizzlies,1.5,L
+401910141,2026-12-18,Suns @ Bucks,119-113,Suns,68.3,W,Bucks,0.4,W
+401910142,2026-12-18,Lakers @ Timberwolves,131-116,Timberwolves,57.1,L,Timberwolves,0.5,L
+401910143,2026-12-18,Kings @ Pelicans,123-112,Pelicans,70.4,L,Kings,1.3,W
+401910144,2026-12-18,Bulls @ Spurs,111-107,Spurs,84.0,L,Spurs,0.2,L

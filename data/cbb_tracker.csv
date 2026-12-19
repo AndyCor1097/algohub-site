@@ -459,3 +459,7 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 373176,2026-12-16,Morehead State @ Tennessee,41-82,SPREAD,HAMMER,Morehead State +32.5,-110.0,-9.6,L,-1.0
 373180,2026-12-17,Idaho State @ UC Davis,58-83,ML,VALUE,Idaho State ML,185.0,4.0,L,-1.0
 375961,2026-12-17,Middle Tennessee @ UAB,83-70,ML,VALUE,Middle Tennessee ML,181.0,10.1,W,1.81
+373189,2026-12-18,Binghamton @ Niagara,91-82,ML,VALUE,Binghamton ML,118.0,7.9,W,1.18
+375968,2026-12-18,Utah Tech @ UC Riverside,97-93,ML,VALUE,Utah Tech ML,161.0,4.4,W,1.61
+375981,2026-12-18,Le Moyne @ Saint Peter's,77-67,ML,VALUE,Le Moyne ML,186.0,4.5,W,1.86
+375988,2026-12-18,Pepperdine @ Montana,71-64,ML,VALUE,Montana ML,145.0,9.8,L,-1.0
