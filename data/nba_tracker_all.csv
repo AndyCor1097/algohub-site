@@ -358,3 +358,7 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401910142,2026-12-18,Lakers @ Timberwolves,131-116,Timberwolves,57.1,L,Timberwolves,0.5,L
 401910143,2026-12-18,Kings @ Pelicans,123-112,Pelicans,70.4,L,Kings,1.3,W
 401910144,2026-12-18,Bulls @ Spurs,111-107,Spurs,84.0,L,Spurs,0.2,L
+401910145,2026-12-19,Trail Blazers @ Hornets,119-108,Trail Blazers,63.3,W,Trail Blazers,0.4,W
+401910146,2026-12-19,Magic @ Hawks,91-99,Hawks,63.8,W,Hawks,0.6,W
+401910147,2026-12-19,Bulls @ Mavericks,107-128,Mavericks,67.9,W,Mavericks,0.4,W
+401910148,2026-12-19,Lakers @ Nuggets,114-106,Lakers,57.6,W,Lakers,2.6,W

@@ -463,3 +463,17 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 375968,2026-12-18,Utah Tech @ UC Riverside,97-93,ML,VALUE,Utah Tech ML,161.0,4.4,W,1.61
 375981,2026-12-18,Le Moyne @ Saint Peter's,77-67,ML,VALUE,Le Moyne ML,186.0,4.5,W,1.86
 375988,2026-12-18,Pepperdine @ Montana,71-64,ML,VALUE,Montana ML,145.0,9.8,L,-1.0
+373202,2026-12-19,App State @ Louisiana Tech,51-47,ML,VALUE,App State ML,139.0,5.2,W,1.39
+373204,2026-12-19,Mercer @ Chattanooga,79-73,ML,VALUE,Mercer ML,155.0,9.3,W,1.55
+373218,2026-12-19,Syracuse @ Providence,80-60,ML,VALUE,Syracuse ML,169.0,13.0,W,1.69
+373221,2026-12-19,Kentucky @ North Carolina,105-74,SPREAD,LEAN,North Carolina +1.5,-110.0,3.7,L,-1.0
+373221,2026-12-19,Kentucky @ North Carolina,105-74,ML,VALUE,North Carolina ML,100.0,10.2,L,-1.0
+375991,2026-12-19,Wright State @ Temple,78-85,SPREAD,LEAN,Wright State +1.5,-110.0,-3.7,L,-1.0
+376002,2026-12-19,Tarleton State @ Florida Gulf Coast,68-99,ML,VALUE,Tarleton State ML,142.0,4.0,L,-1.0
+376003,2026-12-19,Sam Houston @ Utah,79-68,ML,VALUE,Sam Houston ML,179.0,17.7,W,1.79
+376013,2026-12-19,Seton Hall @ Georgetown,69-66,SPREAD,LEAN,Seton Hall +2.5,-110.0,-2.7,W,0.9090909090909091
+376013,2026-12-19,Seton Hall @ Georgetown,69-66,ML,VALUE,Seton Hall ML,128.0,8.9,W,1.28
+376017,2026-12-19,VCU @ Mississippi State,86-90,SPREAD,LEAN,Mississippi State +1.5,-110.0,2.8,W,0.9090909090909091
+376026,2026-12-19,Eastern Michigan @ Louisville,55-61,SPREAD,LEAN,Eastern Michigan +23.5,-110.0,-5.1,W,0.9090909090909091
+376031,2026-12-19,Seattle U @ Washington State,78-48,ML,VALUE,Washington State ML,169.0,8.1,L,-1.0
+376038,2026-12-19,Rice @ Denver,81-83,SPREAD,LEAN,Denver +1.5,-110.0,2.9,W,0.9090909090909091

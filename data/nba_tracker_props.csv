@@ -182,3 +182,7 @@ date,game_id,player,team,market,tier,pick,odds,edge,actual,result,units
 2026-12-16,401910121,Kevin Porter Jr.,ORL,PROP REBOUNDS,LEAN,Kevin Porter Jr. Rebounds O 3.5,106.0,3.5,4,W,1.06
 2026-12-17,401910131,Daniel Gafford,DAL,PROP THREES,LEAN,Daniel Gafford Threes U 0.5,-170.0,3.5,0,W,0.5882352941176471
 2026-12-17,401910131,Zaccharie Risacher,DAL,PROP POINTS,LEAN,Zaccharie Risacher Points U 10.5,125.0,3.7,12,L,-1.0
+2026-12-19,401910146,Anthony Black,ORL,PROP THREES,LEAN,Anthony Black Threes O 1.5,153.0,3.2,0,L,-1.0
+2026-12-19,401910145,Coby White,CHA,PROP POINTS,LEAN,Coby White Points U 22.5,-102.0,4.2,30,L,-1.0
+2026-12-19,401910146,Onyeka Okongwu,ATL,PROP REBOUNDS,LEAN,Onyeka Okongwu Rebounds O 7.5,111.0,4.6,8,W,1.11
+2026-12-19,401910146,Wendell Carter Jr.,ORL,PROP REBOUNDS,LEAN,Wendell Carter Jr. Rebounds O 7.5,117.0,3.3,10,W,1.17
