@@ -471,9 +471,13 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 375991,2026-12-19,Wright State @ Temple,78-85,SPREAD,LEAN,Wright State +1.5,-110.0,-3.7,L,-1.0
 376002,2026-12-19,Tarleton State @ Florida Gulf Coast,68-99,ML,VALUE,Tarleton State ML,142.0,4.0,L,-1.0
 376003,2026-12-19,Sam Houston @ Utah,79-68,ML,VALUE,Sam Houston ML,179.0,17.7,W,1.79
-376013,2026-12-19,Seton Hall @ Georgetown,69-66,SPREAD,LEAN,Seton Hall +2.5,-110.0,-2.7,W,0.9090909090909091
+376013,2026-12-19,Seton Hall @ Georgetown,69-66,SPREAD,LEAN,Seton Hall +2.5,-110.0,-2.7,W,0.9090909090909092
 376013,2026-12-19,Seton Hall @ Georgetown,69-66,ML,VALUE,Seton Hall ML,128.0,8.9,W,1.28
-376017,2026-12-19,VCU @ Mississippi State,86-90,SPREAD,LEAN,Mississippi State +1.5,-110.0,2.8,W,0.9090909090909091
-376026,2026-12-19,Eastern Michigan @ Louisville,55-61,SPREAD,LEAN,Eastern Michigan +23.5,-110.0,-5.1,W,0.9090909090909091
+376017,2026-12-19,VCU @ Mississippi State,86-90,SPREAD,LEAN,Mississippi State +1.5,-110.0,2.8,W,0.9090909090909092
+376026,2026-12-19,Eastern Michigan @ Louisville,55-61,SPREAD,LEAN,Eastern Michigan +23.5,-110.0,-5.1,W,0.9090909090909092
 376031,2026-12-19,Seattle U @ Washington State,78-48,ML,VALUE,Washington State ML,169.0,8.1,L,-1.0
-376038,2026-12-19,Rice @ Denver,81-83,SPREAD,LEAN,Denver +1.5,-110.0,2.9,W,0.9090909090909091
+376038,2026-12-19,Rice @ Denver,81-83,SPREAD,LEAN,Denver +1.5,-110.0,2.9,W,0.9090909090909092
+373231,2026-12-20,Marist @ Tennessee,33-62,SPREAD,PLAY,Marist +29.5,-110.0,-6.4,W,0.9090909090909091
+376053,2026-12-20,Siena @ Colgate,82-102,ML,VALUE,Colgate ML,150.0,12.4,W,1.5
+376068,2026-12-20,Colorado State @ Florida Atlantic,96-74,ML,VALUE,Florida Atlantic ML,187.0,4.9,L,-1.0
+378269,2026-12-20,UC Irvine @ Hawai'i,72-70,SPREAD,LEAN,UC Irvine +1.5,-110.0,-2.6,W,0.9090909090909091

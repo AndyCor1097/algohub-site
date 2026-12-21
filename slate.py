@@ -147,12 +147,14 @@ def _row_html(r):
     if r["tot"] is not None:
         line += f" · O/U {r['tot']:g}"
     if hit:
-        why = f"<b>{e(r['pick'] or r['side'])}</b><span class='tag {TIER_CLASS.get(r['tier'], 't1')}'>{e(r['tier'])}</span>"
+        why = f"<b>★ {e(r['pick'] or r['side'])}</b><span class='tag {TIER_CLASS.get(r['tier'], 't1')}'>{e(r['tier'])}</span>"
         why += f"<small>{r['edge']:.1f} pts of edge</small>" if r["edge"] is not None else ""
     elif r["side"]:
-        why = f"<span class='dim'>{e(r['side'])}</span><small>{r['edge']:.1f} pts: under the bar, no play</small>"
+        why = f"<b>{e(r['side'])}</b><small>{r['edge']:.1f} pts off the line (not an official play)</small>"
     else:
         why = "<span class='dim'>no line yet</span>"
+    if r.get("lean_tot"):
+        why += f"<small>O/U: <b>{e(r['lean_tot'])}</b> (we have {r['ptot']:.0f})</small>" if r.get("ptot") else f"<small>O/U: {e(r['lean_tot'])}</small>"
     note = f"<div class='note'>{e(r['note'])}</div>" if r["note"] else ""
     return f"""<div class="g{' hit' if hit else ''}"><div class="tm">{e(r['t'])}</div>
 <div class="mu"><div>{e(r['away'])}</div><div>@ {e(r['home'])}</div>{note}</div>
@@ -178,16 +180,21 @@ def body(data, day=None):
 <small>{len(rows)} games · {len(plays)} plays</small></h2>
 <div class="plays"><b>{sport} plays</b> <span class="tm">({BAR[sport]})</span><ul>{lst}</ul></div>
 {''.join(_row_html(r) for r in rows)}""")
-        if plays:
-            post.append(f"{sport} plays:")
-            post += [f"{r['pick'] or r['side']} ({r['tier']}): proj {r['away']} {_score(r)[0]}-{_score(r)[1]} {r['home']}"
-                     for r in plays]
+        picks = [r for r in rows if r["side"]]
+        if picks:
+            post.append(f"{sport}:")
+            for r in picks:
+                pa, ph = _score(r)
+                star = f"⭐ {r['tier']} " if r["tier"] else ""
+                ou = f" | {r['lean_tot']}" if r.get("lean_tot") else ""
+                post.append(f"{star}{r['pick'] or r['side']}{ou}  ({r['away']} {pa}-{ph} {r['home']})")
             post.append("")
     if not sections:
         return CSS + f"<div class='sl'><h1>Today's slate</h1><div class='sub'>No CFB or CBB games on {_day(day)}.</div></div>"
-    post_txt = "\n".join([f"🎯 The AlgoHub | {_day(day)}", ""] + post + ["Every game + projected score: thealgohub.com/slate/"])
+    post_txt = "\n".join([f"🎯 The AlgoHub | {_day(day)} | every game, every pick", "⭐ = official play", ""] + post
+                         + ["Full slate: thealgohub.com/slate/"])
     return CSS + f"""<div class="sl"><h1>Today's slate</h1>
-<div class="sub">{_day(day, True)} · projected score for every game · the gold rows are the plays</div>
+<div class="sub">{_day(day, True)} · every game, every pick off our projected score · ⭐ gold rows are the official plays</div>
 <div class="sub">Why isn't every game a play? The model misses the final margin by ~11 pts on average, so a 1-3 pt
 gap between our number and the line is mostly noise (backtested: ~50% ATS). The edge only beats the vig once it's big.</div>
 {''.join(sections)}

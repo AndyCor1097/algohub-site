@@ -100,27 +100,31 @@ def plays_image(rows, day):
 
 
 def short(name, n=16):
-    name = (name.replace("State", "St").replace("University", "").replace("Northern", "N.")
-            .replace("Southern", "S.").replace("Eastern", "E.").replace("Western", "W.").strip())
+    import re
+    name = re.sub(r"\bState\b", "St", str(name)).replace(" University", " U").strip()
+    for a, b in (("Northern ", "N. "), ("Southern ", "S. "), ("Eastern ", "E. "), ("Western ", "W. ")):
+        if len(name) > n and name.startswith(a):          # only shorten when it doesn't fit
+            name = b + name[len(a):]
     return name if len(name) <= n else name[:n - 1].rstrip(" .(") + "."
 
 
-def scores_images(rows, day, per=16, pages=3):
+def scores_images(rows, day, per=18, pages=3):
+    """Every game with a line: our projected score, our spread pick and our O/U pick. Plays get a star."""
     games = [r for r in rows if r["sp"] is not None]
     games.sort(key=lambda r: (r["sport"] != "CFB", r.get("sort", 0), r["away"]))
     out = []
     total_pages = min(pages, (len(games) + per - 1) // per)
     for p in range(total_pages):
         chunk = games[p * per:(p + 1) * per]
-        sub = "model's projected final  ·  gold = a play"
+        sub = "pick off our projected score  ·  ★ = official play"
         if total_pages > 1:
             sub += f"  ·  {p + 1}/{total_pages}"
-        im, d = canvas(day, "PROJECTED SCORES", sub)
+        im, d = canvas(day, "EVERY GAME, EVERY PICK", sub)
         top = 296
         rh = (H - 150 - top - 30) // per
-        d.text((64, top), "GAME", font=F(FB, 18), fill=MU)
-        d.text((640, top), "LINE", font=F(FB, 18), fill=MU)
-        d.text((800, top), "MODEL SIDE", font=F(FB, 18), fill=MU)
+        d.text((64, top), "OUR SCORE", font=F(FB, 18), fill=MU)
+        d.text((590, top), "SPREAD PICK", font=F(FB, 18), fill=MU)
+        d.text((850, top), "O/U PICK", font=F(FB, 18), fill=MU)
         for i, r in enumerate(chunk):
             y = top + 30 + i * rh
             hit = bool(r["tier"])
@@ -129,31 +133,30 @@ def scores_images(rows, day, per=16, pages=3):
                 d.rounded_rectangle((52, y - 6, 58, y + rh - 10), radius=3, fill=TIER.get(r["tier"], GOLD))
             pa, ph = slate._score(r)
             a_win = pa > ph
-            fa = F(FB if a_win else FR, 24)
-            fh = F(FB if not a_win else FR, 24)
+            fa = F(FB if a_win else FR, 22)
+            fh = F(FB if not a_win else FR, 22)
             x = 72
-            tag = r["sport"]
-            d.text((x, y + 4), tag, font=F(FB, 14), fill=MU)
-            x += 44
+            d.text((x, y + 4), r["sport"], font=F(FB, 13), fill=MU)
+            x += 40
             t1 = f"{short(r['away'], 15)} {pa}"
             d.text((x, y), t1, font=fa, fill=TX if a_win else MU)
             x += d.textlength(t1, font=fa)
-            d.text((x, y), "  @  ", font=F(FR, 22), fill=MU)
-            x += d.textlength("  @  ", font=F(FR, 22))
+            d.text((x, y), " @ ", font=F(FR, 20), fill=MU)
+            x += d.textlength(" @ ", font=F(FR, 20))
             t2 = f"{short(r['home'], 15)} {ph}"
-            d.text((x, y), t2, font=fh if x + d.textlength(t2, font=fh) < 620 else fit(d, t2, FB if not a_win else FR, 24, 620 - x, 14),
-                   fill=TX if not a_win else MU)
-            fav, ln_ = (r["home"], r["sp"]) if r["sp"] <= 0 else (r["away"], -r["sp"])
-            lt = "PK" if abs(ln_) < 0.25 else f"{short(fav, 10)} {ln_:g}"
-            d.text((640, y + 2), lt, font=fit(d, lt, FR, 20, 150, 14), fill=MU)
+            fh2 = fh if x + d.textlength(t2, font=fh) < 575 else fit(d, t2, FB if not a_win else FR, 22, 575 - x, 13)
+            d.text((x, y), t2, font=fh2, fill=TX if not a_win else MU)
             side = r["pick"] or r["side"] or ""
             team = side.rsplit(" ", 1)[0]
             ln = side.rsplit(" ", 1)[-1] if " " in side else ""
             label = f"{short(team, 12)} {ln}"
             if hit:
-                d.text((800, y), label, font=fit(d, label, FB, 22, 210, 14), fill=GOLD)
+                label = "★ " + label
+                d.text((590, y), label, font=fit(d, label, FB, 22, 250, 13), fill=GOLD)
             else:
-                d.text((800, y + 2), label, font=fit(d, label, FR, 20, 210, 14), fill=MU)
+                d.text((590, y), label, font=fit(d, label, FB, 21, 250, 13), fill=TX)
+            ou = r.get("lean_tot") or "-"
+            d.text((850, y), ou, font=fit(d, ou, FR, 21, 180, 13), fill=TX if ou != "-" else MU)
         if p == total_pages - 1 and len(games) > per * pages:
             d.text((64, H - 112), f"+{len(games) - per * pages} more games at {SITE}", font=F(FR, 22), fill=MU)
         out.append(im)
@@ -166,7 +169,7 @@ def make(data, out_dirs, day=None):
     if not rows:
         return []
     imgs = [("plays.png", plays_image(rows, day))]
-    imgs += [(f"scores_{i + 1}.png", im) for i, im in enumerate(scores_images(rows, day))]
+    imgs += [(f"picks_{i + 1}.png", im) for i, im in enumerate(scores_images(rows, day))]
     made = []
     for od in out_dirs:
         od = Path(od)

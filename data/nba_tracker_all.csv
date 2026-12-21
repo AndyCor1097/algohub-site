@@ -362,3 +362,13 @@ game_id,date,matchup,score,pick,model_pct,result,ats_pick,ats_edge,ats_result
 401910146,2026-12-19,Magic @ Hawks,91-99,Hawks,63.8,W,Hawks,0.6,W
 401910147,2026-12-19,Bulls @ Mavericks,107-128,Mavericks,67.9,W,Mavericks,0.4,W
 401910148,2026-12-19,Lakers @ Nuggets,114-106,Lakers,57.6,W,Lakers,2.6,W
+401910149,2026-12-20,Wizards @ Nets,102-105,Nets,56.2,W,Wizards,0.1,L
+401910150,2026-12-20,Rockets @ Raptors,106-108,Rockets,71.2,L,Raptors,0.6,W
+401910151,2026-12-20,Suns @ Grizzlies,105-96,Grizzlies,63.4,L,Grizzlies,0.1,L
+401910152,2026-12-20,Jazz @ Cavaliers,115-119,Cavaliers,68.4,W,Jazz,1.5,W
+401910153,2026-12-20,Kings @ Heat,107-119,Heat,84.0,W,Kings,0.3,W
+401910154,2026-12-20,Thunder @ Hawks,120-110,Thunder,51.0,W,Hawks,0.3,L
+401910155,2026-12-20,Spurs @ Pelicans,109-96,Spurs,81.2,W,Spurs,1.0,W
+401910156,2026-12-20,Pistons @ Celtics,115-118,Celtics,70.5,W,Pistons,0.8,W
+401910157,2026-12-20,Warriors @ Bucks,116-101,Warriors,66.0,W,Warriors,0.7,W
+401910158,2026-12-20,Pacers @ Clippers,132-124,Pacers,60.5,W,Clippers,1.5,L
