@@ -99,13 +99,30 @@ def plays_image(rows, day):
     return im
 
 
+NICK = {"Texas A&M-Corpus Christi": "TAMU-CC", "Prairie View A&M": "Prairie View", "UT Rio Grande Valley": "UTRGV",
+        "SIU Edwardsville": "SIUE", "California Baptist": "Cal Baptist", "Stephen F. Austin": "SFA",
+        "Arkansas-Pine Bluff": "UAPB", "Mississippi Valley State": "MVSU", "Florida International": "FIU",
+        "Florida Atlantic": "FAU", "Louisiana-Monroe": "ULM", "Middle Tennessee": "Middle Tenn",
+        "Central Connecticut": "CCSU", "Fairleigh Dickinson": "FDU", "Maryland-Eastern Shore": "UMES",
+        "Bethune-Cookman": "Bethune-Cook.", "Nevada Las Vegas": "UNLV", "Southern Methodist": "SMU",
+        "Brigham Young": "BYU", "South Carolina Upstate": "USC Upstate", "George Washington": "G. Washington",
+        "Abilene Christian": "Abilene Chr.", "Florida Gulf Coast": "FGCU", "Central Florida": "UCF", "Louisiana State": "LSU"}
+
+
 def short(name, n=16):
     import re
-    name = re.sub(r"\bState\b", "St", str(name)).replace(" University", " U").strip()
-    for a, b in (("Northern ", "N. "), ("Southern ", "S. "), ("Eastern ", "E. "), ("Western ", "W. ")):
+    name = NICK.get(str(name), str(name))
+    name = re.sub(r"\bState\b", "St", name).replace(" University", " U").strip()
+    for a, b in (("North ", "N. "), ("South ", "S. "), ("East ", "E. "), ("West ", "W. "), ("Central ", "C. "),
+                 ("Northern ", "N. "), ("Southern ", "S. "), ("Eastern ", "E. "), ("Western ", "W. ")):
         if len(name) > n and name.startswith(a):          # only shorten when it doesn't fit
             name = b + name[len(a):]
-    return name if len(name) <= n else name[:n - 1].rstrip(" .(") + "."
+    if len(name) > n:                                      # keep a trailing "St" so S. Carolina St != S. Carolina
+        st = name.endswith(" St")
+        core = name[:-3] if st else name
+        room = n - (3 if st else 0) - 1
+        name = core[:room].rstrip(" .(-") + "." + (" St" if st else "")
+    return name
 
 
 def scores_images(rows, day, per=18, pages=3):
@@ -163,6 +180,64 @@ def scores_images(rows, day, per=18, pages=3):
     return out
 
 
+def full_slate_image(rows, day, sport="CBB", rh=56):
+    """One tall image: every game of a sport in tip-time order, our score, spread pick, O/U pick."""
+    games = sorted([r for r in rows if r["sport"] == sport],
+                   key=lambda r: (r.get("sort", 0), r["away"]))
+    if not games:
+        return None
+    top, foot = 300, 110
+    h = top + 40 + rh * len(games) + foot
+    im = Image.new("RGB", (W, h), BG)
+    d = ImageDraw.Draw(im)
+    label = "COLLEGE BASKETBALL" if sport == "CBB" else "COLLEGE FOOTBALL"
+    n_play = sum(bool(r["tier"]) for r in games)
+    d.text((64, 60), f"THE ALGOHUB  ·  {day:%a %b} {day.day}".upper(), font=F(FB, 26), fill=MU)
+    d.text((60, 96), label, font=fit(d, label, FC, 104, W - 128), fill=TX)
+    d.text((64, 226), f"every game, every pick  ·  {len(games)} games  ·  ★ = official play ({n_play})",
+           font=F(FR, 26), fill=GOLD)
+    d.line((64, 276, W - 64, 276), fill=LINE, width=2)
+    y0 = top
+    for x, t in ((64, "TIP"), (170, "OUR SCORE"), (640, "SPREAD PICK"), (880, "O/U")):
+        d.text((x, y0), t, font=F(FB, 18), fill=MU)
+    for i, r in enumerate(games):
+        y = y0 + 40 + i * rh
+        hit = bool(r["tier"])
+        if hit:
+            d.rounded_rectangle((52, y - 8, W - 52, y + rh - 12), radius=10, fill=CARD)
+            d.rounded_rectangle((52, y - 8, 58, y + rh - 12), radius=3, fill=TIER.get(r["tier"], GOLD))
+        elif i % 2:
+            d.rectangle((52, y - 8, W - 52, y + rh - 12), fill="#0f131a")
+        d.text((70, y + 3), str(r["t"]).replace(" PM", "p").replace(" AM", "a"), font=F(FR, 19), fill=MU)
+        pa, ph = slate._score(r)
+        a_win = pa > ph
+        fa, fh = F(FB if a_win else FR, 22), F(FB if not a_win else FR, 22)
+        x = 170
+        t1 = f"{short(r['away'], 15)} {pa}"
+        d.text((x, y), t1, font=fa, fill=TX if a_win else MU)
+        x += d.textlength(t1, font=fa)
+        d.text((x, y), " @ ", font=F(FR, 20), fill=MU)
+        x += d.textlength(" @ ", font=F(FR, 20))
+        t2 = f"{short(r['home'], 15)} {ph}"
+        fh2 = fh if x + d.textlength(t2, font=fh) < 625 else fit(d, t2, FB if not a_win else FR, 22, 625 - x, 13)
+        d.text((x, y), t2, font=fh2, fill=TX if not a_win else MU)
+        side = r["pick"] or r["side"] or ""
+        if side:
+            team, ln = (side.rsplit(" ", 1) + [""])[:2] if " " in side else (side, "")
+            label = f"{short(team, 15)} {ln}"
+            if hit:
+                label = "★ " + label
+            d.text((640, y), label, font=fit(d, label, FB, 21, 230, 13), fill=GOLD if hit else TX)
+        else:
+            d.text((640, y + 2), "no line", font=F(FR, 19), fill=MU)
+        ou = r.get("lean_tot") or "-"
+        d.text((880, y), ou, font=fit(d, ou, FR, 20, 150, 13), fill=TX if ou != "-" else MU)
+    d.text((64, h - 70), HANDLE, font=F(FB, 28), fill=TX)
+    f = F(FR, 22)
+    d.text((W - 64 - d.textlength(SITE, font=f), h - 64), SITE, font=f, fill=MU)
+    return im
+
+
 def make(data, out_dirs, day=None):
     day = day or datetime.now(slate.ET).date()
     rows = slate.cfb_rows(data, day) + slate.cbb_rows(data, day)
@@ -170,6 +245,10 @@ def make(data, out_dirs, day=None):
         return []
     imgs = [("plays.png", plays_image(rows, day))]
     imgs += [(f"picks_{i + 1}.png", im) for i, im in enumerate(scores_images(rows, day))]
+    for sp in ("CBB", "CFB"):
+        tall = full_slate_image(rows, day, sp)
+        if tall is not None:
+            imgs.append((f"{sp.lower()}_all.png", tall))
     made = []
     for od in out_dirs:
         od = Path(od)

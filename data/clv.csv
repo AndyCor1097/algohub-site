@@ -1,14 +1,4 @@
 sport,day,game,market,tier,pick,close,clv,unit
-nfl,2026-11-15,BUF @ NYJ,TOTAL,LEAN,UNDER 50.5,50.5,0.0,pts
-nfl,2026-11-15,BUF @ NYJ,ML,VALUE,NYJ ML,20%,-0.5,%
-nfl,2026-11-15,CAR @ NO,TOTAL,LEAN,UNDER 48.5,48.5,0.0,pts
-nfl,2026-11-15,HOU @ CLE,ML,VALUE,CLE ML,36%,-0.2,%
-nfl,2026-11-15,JAX @ TEN,SPREAD,LEAN,TEN +10.5,+10.5,0.0,pts
-nfl,2026-11-15,JAX @ TEN,ML,VALUE,TEN ML,17%,-0.3,%
-nfl,2026-11-15,MIA @ IND,TOTAL,HAMMER,OVER 37.5,37.5,0.0,pts
-nfl,2026-11-15,MIA @ IND,ML,VALUE,MIA ML,33%,-0.2,%
-nfl,2026-11-15,MIN @ GB,SPREAD,LEAN,GB -2.5,-2.5,0.0,pts
-nfl,2026-11-15,MIN @ GB,ML,VALUE,GB ML,57%,-0.3,%
 nfl,2026-11-22,ARI @ KC,ML,VALUE,ARI ML,9%,-0.3,%
 nfl,2026-11-22,MIA @ BUF,SPREAD,LEAN,MIA +16.5,+16.5,0.0,pts
 nfl,2026-11-22,MIA @ BUF,ML,VALUE,MIA ML,8%,-0.0,%
@@ -79,7 +69,6 @@ cbb,2026-12-19,Seton Hall @ Georgetown,SPREAD,LEAN,Seton Hall +2.5,+2.5,0.0,pts
 cbb,2026-12-19,Seton Hall @ Georgetown,ML,VALUE,Seton Hall ML,43%,-1.4,%
 cbb,2026-12-19,Sam Houston @ Utah,ML,VALUE,Sam Houston ML,33%,-3.1,%
 cbb,2026-12-19,Seattle U @ Washington State,ML,VALUE,Washington State ML,36%,-1.4,%
-nba,2026-11-28,76ers @ Rockets,TOTAL,LEAN,OVER 220.5,228.5,8.0,pts
 nba,2026-12-06,Kings @ Nuggets,SPREAD,LEAN,Kings +14.5,+14.5,0.0,pts
 nba,2026-12-08,Spurs @ Grizzlies,SPREAD,LEAN,Grizzlies +8.5,+9.5,-1.0,pts
 nba,2026-12-08,Spurs @ Grizzlies,TOTAL,LEAN,OVER 218.5,218.5,0.0,pts

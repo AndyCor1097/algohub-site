@@ -19,3 +19,6 @@ game_id,date,matchup,score,market,tier,pick,odds,edge,result,units
 2026-12-05_Bournemouth_Hull,2026-12-05,Hull @ Bournemouth,2-0,RESULT,LEAN,Hull ML,628.0,3.9,W,6.28
 2026-12-13_Sunderland_Nott'mForest,2026-12-13,Nott'm Forest @ Sunderland,2-2,RESULT,LEAN,Sunderland ML,268.0,3.9,L,-1.0
 2026-12-14_Hull_Tottenham,2026-12-14,Tottenham @ Hull,0-2,RESULT,HAMMER,Hull ML,351.0,8.4,W,3.51
+2026-12-19_ManCity_Hull,2026-12-19,Hull @ Man City,1-2,RESULT,LEAN,Draw,547.0,3.6,L,-1.0
+2026-12-19_ManCity_Hull,2026-12-19,Hull @ Man City,1-2,TOTAL,PLAY,Under 2.5,188.0,5.0,L,-1.0
+2026-12-21_Chelsea_AstonVilla,2026-12-21,Aston Villa @ Chelsea,2-0,TOTAL,LEAN,Over 2.5,-189.0,3.7,L,-1.0
