@@ -1,6 +1,9 @@
 sport,day,game,market,bet,dk,sharp,ev,model_agrees
-cfb,2027-01-02,Oklahoma @ Wisconsin,Spread,Wisconsin +3.5,-110 (assumed),Novig 55%,5.5,True
-cfb,2026-12-27,Minnesota @ Central Florida,Spread,Central Florida -2.5,-110 (assumed),Novig 55%,5.0,True
-cfb,2026-12-22,Delaware @ Miami Ohio,Spread,Miami Ohio +3.5,-110 (assumed),Novig 54%,2.6,True
-cfb,2026-12-23,Louisiana @ Jacksonville State,Spread,Jacksonville State +3.5,-110 (assumed),Novig 54%,2.6,True
-nfl,2026-12-27,TEN @ LV,Spread,LV -2.5,-110 (assumed),Novig 54%,2.6,False
+cfb,2026-12-31,Florida @ Nebraska,Spread,Nebraska +3.5,-110 (assumed),Novig 57%,9.3,True
+cfb,2027-01-02,Oklahoma @ Wisconsin,Spread,Wisconsin +3.5,-110 (assumed),Novig 56%,7.4,True
+cfb,2026-12-27,Minnesota @ Central Florida,Spread,Central Florida -2.5,-110 (assumed),Novig 55%,4.5,True
+cfb,2026-12-30,Penn State @ Kentucky,Spread,Kentucky -2.5,-110 (assumed),Novig 56%,6.4,False
+nfl,2026-12-25,BUF @ DEN,Spread,DEN +3.5,-110 (assumed),Novig 55%,4.5,False
+nfl,2026-12-27,CAR @ PIT,Spread,CAR -2.5,-110 (assumed),Novig 54%,3.6,False
+nfl,2026-12-24,HOU @ PHI,Spread,HOU -6.5,-110 (assumed),Novig 54%,2.1,False
+nfl,2026-12-27,TEN @ LV,Spread,LV -2.5,-110 (assumed),Novig 54%,2.1,False
