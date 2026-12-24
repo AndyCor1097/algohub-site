@@ -47,7 +47,7 @@ cfb,2026-11-28,Texas State @ Utah State,SPREAD,LEAN,Texas State -7,-6.5,-0.5,pts
 cfb,2026-12-04,San Diego State @ Boise State,SPREAD,LEAN,Boise State -17.5,-17.5,0.0,pts
 cfb,2026-12-04,Texas Tech @ Utah,SPREAD,LEAN,Utah -1.5,-1.5,0.0,pts
 cfb,2026-12-05,North Texas @ UTSA,SPREAD,LEAN,North Texas +4.5,+4.5,0.0,pts
-cfb,2026-12-23,Louisiana @ Jacksonville State,SPREAD,EDGE,Jacksonville State +4,+6.5,-2.5,pts
+cfb,2026-12-23,Louisiana @ Jacksonville State,SPREAD,LEAN,Jacksonville State +4.5,+6.5,-2.0,pts
 nhl,2026-11-27,UTA @ NSH,ML,LEAN,UTA ML,53%,0.8,%
 nhl,2026-11-28,ANA @ LAK,ML,LEAN,ANA ML,43%,-0.2,%
 nhl,2026-11-28,ANA @ LAK,PUCK LINE,LEAN,ANA +1.5,+1.5,-1.7,%

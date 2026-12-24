@@ -230,21 +230,15 @@ document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector
 <header class="ah-hero">
   <a href="/" class="ah-mark" aria-label="The AlgoHub home"><span>The</span>AlgoHub</a>
   <div class="ah-today"><b>Thursday, December 24</b>
-    <span>2 plays on the board across 2 sports</span></div>
+    <span>1 play on the board across 1 sports</span></div>
 </header><section class="ah-board" aria-label="Top plays today">
-  <div class="ah-slip s-low" data-sport="NFL" data-pick="OVER 36.5" data-game="HOU at PHI">
-    <div class="ah-slip-top"><span class="ah-sport">NFL</span><span class="ah-tier">Lean</span></div>
-    <div class="ah-pick">OVER 36.5<span>-110</span></div>
-    <div class="ah-sub">HOU at PHI, Thu</div>
-    <div class="ah-stat"><em>+4.7</em><small>pts edge</small></div>
-  </div>
-  <div class="ah-slip s-low" data-sport="CFB" data-pick="Nevada Las Vegas -2.5" data-game="San Diego State at Nevada Las Vegas">
+  <div class="ah-slip s-low" data-sport="CFB" data-pick="Nevada Las Vegas -3.5" data-game="San Diego State at Nevada Las Vegas">
     <div class="ah-slip-top"><span class="ah-sport">CFB</span><span class="ah-tier">Lean</span></div>
-    <div class="ah-pick">Nevada Las Vegas -2.5<span>-110</span></div>
+    <div class="ah-pick">Nevada Las Vegas -3.5<span>-110</span></div>
     <div class="ah-sub">San Diego State at Nevada Las Vegas</div>
-    <div class="ah-stat"><em>+3.9</em><small>pts edge</small></div>
+    <div class="ah-stat"><em>+3.3</em><small>pts edge</small></div>
   </div></section>
-<nav class="sports" aria-label="Sports"><a href="/nfl/" class="live">NFL</a><a href="/cfb/" class="live">CFB</a><a href="/cbb/" class="">CBB</a><a href="/nba/" class="">NBA</a><a href="/nhl/" class="">NHL</a><a href="/epl/" class="">Premier League</a><a href="/mlb/" class="">MLB</a><a href="/hr/" class="">Home Runs</a><a href="/golf/" class="">Golf</a><a href="/slate/" aria-current=page>Slate</a></nav>
+<nav class="sports" aria-label="Sports"><a href="/nfl/" class="">NFL</a><a href="/cfb/" class="live">CFB</a><a href="/cbb/" class="">CBB</a><a href="/nba/" class="">NBA</a><a href="/nhl/" class="">NHL</a><a href="/epl/" class="">Premier League</a><a href="/mlb/" class="">MLB</a><a href="/hr/" class="">Home Runs</a><a href="/golf/" class="">Golf</a><a href="/slate/" aria-current=page>Slate</a></nav>
 <main><style>
 .sl{max-width:860px;margin:0 auto;padding:8px 12px 40px;color:#e8ecf2;font-family:Inter,system-ui,sans-serif}
 .sl h1{font-size:26px;margin:14px 0 2px}.sl .sub{color:#8a94a6;font-size:13px;margin-bottom:14px}
@@ -266,27 +260,27 @@ document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector
  padding:10px;font:13px ui-monospace,monospace}
 .sl button{background:#f2b134;color:#0b0e13;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer;margin-top:6px}
 @media(max-width:600px){.sl .g{grid-template-columns:1fr 84px;}.sl .tm{grid-column:1/3}.sl .why{grid-column:1/3;text-align:left}}
-</style><div class="sl"><h1>Today's slate</h1><div class="sub">Post graphics: tap to save</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><a href="/slate/plays.png?v=1798132148" download><img src="/slate/plays.png?v=1798132148" alt="plays.png" style="width:31%;min-width:160px;border-radius:10px;border:1px solid #222a35"></a><a href="/slate/picks_1.png?v=1798132148" download><img src="/slate/picks_1.png?v=1798132148" alt="picks_1.png" style="width:31%;min-width:160px;border-radius:10px;border:1px solid #222a35"></a><a href="/slate/cfb_all.png?v=1798132148" download><img src="/slate/cfb_all.png?v=1798132148" alt="cfb_all.png" style="width:31%;min-width:160px;border-radius:10px;border:1px solid #222a35"></a></div>
+</style><div class="sl"><h1>Today's slate</h1><div class="sub">Post graphics: tap to save</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><a href="/slate/plays.png?v=1798132533" download><img src="/slate/plays.png?v=1798132533" alt="plays.png" style="width:31%;min-width:160px;border-radius:10px;border:1px solid #222a35"></a><a href="/slate/picks_1.png?v=1798132533" download><img src="/slate/picks_1.png?v=1798132533" alt="picks_1.png" style="width:31%;min-width:160px;border-radius:10px;border:1px solid #222a35"></a><a href="/slate/cfb_all.png?v=1798132533" download><img src="/slate/cfb_all.png?v=1798132533" alt="cfb_all.png" style="width:31%;min-width:160px;border-radius:10px;border:1px solid #222a35"></a></div>
 <div class="sub">Thursday, December 24 · every game, every pick off our projected score · ⭐ gold rows are the official plays</div>
 <div class="sub">Why isn't every game a play? The model misses the final margin by ~11 pts on average, so a 1-3 pt
 gap between our number and the line is mostly noise (backtested: ~50% ATS). The edge only beats the vig once it's big.</div>
 <h2>College Football
 <small>2 games · 1 plays</small></h2>
-<div class="plays"><b>CFB plays</b> <span class="tm">(LEAN 2+ pts · EDGE 4+ · STRONG 7+)</span><ul><li><b>Nevada Las Vegas -2.5</b> <span class='tag t1'>LEAN</span> <span class='tm'>proj San Diego State 22, Nevada Las Vegas 28</span></li></ul></div>
+<div class="plays"><b>CFB plays</b> <span class="tm">(LEAN 2+ pts · EDGE 4+ · STRONG 7+)</span><ul><li><b>Nevada Las Vegas -3.5</b> <span class='tag t1'>LEAN</span> <span class='tm'>proj San Diego State 22, Nevada Las Vegas 29</span></li></ul></div>
 <div class="g"><div class="tm">2:30 PM</div>
 <div class="mu"><div>Wyoming</div><div>@ Tulane</div></div>
 <div class="proj"><b>24-23</b><small>Tulane +1.5 · O/U 46.5</small></div>
 <div class="why"><b>Tulane +1.5</b><small>0.2 pts off the line (not an official play)</small><small>O/U: <b>Over 46.5</b> (we have 47)</small></div></div><div class="g hit"><div class="tm">7:00 PM</div>
 <div class="mu"><div>San Diego State</div><div>@ Nevada Las Vegas</div><div class='note'>Out: OPT-OUTS Nevada Las Vegas: -0.8 (Elias Rudolph (LB))</div></div>
-<div class="proj"><b>22-28</b><small>Nevada Las Vegas -2.5 · O/U 50.5</small></div>
-<div class="why"><b>★ Nevada Las Vegas -2.5</b><span class='tag t1'>LEAN</span><small>3.9 pts of edge</small><small>O/U: <b>Under 50.5</b> (we have 50)</small></div></div>
+<div class="proj"><b>22-29</b><small>Nevada Las Vegas -3.5 · O/U 50.5</small></div>
+<div class="why"><b>★ Nevada Las Vegas -3.5</b><span class='tag t1'>LEAN</span><small>3.3 pts of edge</small><small>O/U: <b>Over 50.5</b> (we have 51)</small></div></div>
 <h2>Post it <small>copy and paste</small></h2>
 <textarea id="slpost" readonly>🎯 The AlgoHub | Thu Dec 24 | every game, every pick
 ⭐ = official play
 
 CFB:
 Tulane +1.5 | Over 46.5  (Wyoming 24-23 Tulane)
-⭐ LEAN Nevada Las Vegas -2.5 | Under 50.5  (San Diego State 22-28 Nevada Las Vegas)
+⭐ LEAN Nevada Las Vegas -3.5 | Over 50.5  (San Diego State 22-29 Nevada Las Vegas)
 
 Full slate: thealgohub.com/slate/</textarea>
 <button onclick="navigator.clipboard.writeText(document.getElementById('slpost').value);this.textContent='Copied'">Copy</button>
@@ -305,7 +299,7 @@ document.querySelectorAll('.panes button').forEach(b=>b.onclick=()=>{
 const h=location.hash.slice(1); const hb=h&&document.querySelector('.panes button[data-p="'+h+'"]'); if(hb) hb.click();
 </script><script>
 (function(){
-const PICKS=[{"sport": "NFL", "pick": "OVER 36.5", "game": "HOU at PHI"}, {"sport": "CFB", "pick": "Nevada Las Vegas -2.5", "game": "San Diego State at Nevada Las Vegas"}], SP={"CFB": ["football/college-football", "&groups=80"], "NFL": ["football/nfl", ""]};
+const PICKS=[{"sport": "CFB", "pick": "Nevada Las Vegas -3.5", "game": "San Diego State at Nevada Las Vegas"}], SP={"CFB": ["football/college-football", "&groups=80"]};
 const ALIAS={NHL:{TBL:'TB',NJD:'NJ',SJS:'SJ',LAK:'LA',UTA:'UTAH'},MLB:{CWS:'CHW',TBR:'TB',KCR:'KC',SDP:'SD',SFG:'SF',WSN:'WSH'},NFL:{LA:'LAR',WAS:'WSH'},EPL:{'Man United':'Manchester United','Man City':'Manchester City',"Nott'm Forest":'Nottingham Forest',Wolves:'Wolverhampton Wanderers'}};
 const norm=s=>(s||'').toLowerCase().replace(/&/g,'and').replace(/\bstate\b/g,'st').replace(/\bsaint\b/g,'st').replace(/[^a-z0-9]/g,'');
 const keys=t=>[t.abbreviation,t.displayName,t.shortDisplayName,t.location,t.nickname,(t.location||'')+' '+(t.name||'')].filter(Boolean).map(norm);

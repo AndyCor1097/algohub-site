@@ -1,20 +1,9 @@
 sport,day,game,market,bet,dk,sharp,ev,model_agrees
 cfb,2026-12-31,Florida @ Nebraska,Spread,Nebraska +3.5,-110 (assumed),Novig 57%,9.3,True
-cfb,2026-12-25,San Diego State @ Nevada Las Vegas,Moneyline,Nevada Las Vegas ML,-148,Novig 63%,6.0,True
-cfb,2026-12-27,Minnesota @ Central Florida,Spread,Central Florida -2.5,-110 (assumed),Novig 55%,5.5,True
+cfb,2026-12-30,Houston @ Oregon,Spread,Oregon -2.5,-110 (assumed),Novig 55%,5.0,True
 cfb,2026-12-30,Penn State @ Kentucky,Spread,Kentucky -2.5,-110 (assumed),Novig 56%,7.4,False
-nfl,2026-12-24,HOU @ PHI,Moneyline,PHI ML,+308,Novig 27%,11.2,True
 nfl,2026-12-27,SF @ KC,Spread,KC +3.5,-110 (assumed),Novig 54%,3.6,True
-nfl,2026-12-26,CIN @ IND,Total,Under 54.5,-110 (assumed),Novig 54%,3.1,True
-nfl,2026-12-27,CLE @ BAL,Total,Over 40.5,-110 (assumed),Novig 54%,2.1,True
 nfl,2026-12-27,CLE @ BAL,Spread,BAL -2.5,-110 (assumed),Novig 55%,5.0,False
-nfl,2026-12-27,NE @ NYJ,Moneyline,NYJ ML,-120,Novig 57%,5.0,False
-nfl,2026-12-25,LA @ SEA,Total,Under 40.5,-110 (assumed),Novig 55%,4.5,False
-nfl,2026-12-27,JAX @ DAL,Moneyline,DAL ML,+190,Novig 36%,3.7,False
-nfl,2026-12-26,WAS @ MIN,Spread,MIN -6.5,-110 (assumed),Novig 54%,3.6,False
-nfl,2026-12-27,NE @ NYJ,Spread,NYJ -1.5,-110 (assumed),Novig 54%,3.6,False
 nfl,2026-12-27,TEN @ LV,Spread,LV -2.5,-110 (assumed),Novig 54%,3.6,False
-nfl,2026-12-24,HOU @ PHI,Total,Under 36.5,-110 (assumed),Novig 54%,3.1,False
 nfl,2026-12-25,BUF @ DEN,Spread,DEN +3.5,-110 (assumed),Novig 54%,3.1,False
 nfl,2026-12-27,CAR @ PIT,Spread,CAR -2.5,-110 (assumed),Novig 54%,2.6,False
-nfl,2026-12-27,CLE @ BAL,Moneyline,BAL ML,-138,Novig 60%,2.6,False
