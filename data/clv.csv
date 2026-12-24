@@ -47,6 +47,7 @@ cfb,2026-11-28,Texas State @ Utah State,SPREAD,LEAN,Texas State -7,-6.5,-0.5,pts
 cfb,2026-12-04,San Diego State @ Boise State,SPREAD,LEAN,Boise State -17.5,-17.5,0.0,pts
 cfb,2026-12-04,Texas Tech @ Utah,SPREAD,LEAN,Utah -1.5,-1.5,0.0,pts
 cfb,2026-12-05,North Texas @ UTSA,SPREAD,LEAN,North Texas +4.5,+4.5,0.0,pts
+cfb,2026-12-23,Louisiana @ Jacksonville State,SPREAD,EDGE,Jacksonville State +4,+6.5,-2.5,pts
 nhl,2026-11-27,UTA @ NSH,ML,LEAN,UTA ML,53%,0.8,%
 nhl,2026-11-28,ANA @ LAK,ML,LEAN,ANA ML,43%,-0.2,%
 nhl,2026-11-28,ANA @ LAK,PUCK LINE,LEAN,ANA +1.5,+1.5,-1.7,%
@@ -61,7 +62,6 @@ nhl,2026-12-08,SEA @ SJS,ML,LEAN,SEA ML,41%,-3.3,%
 nhl,2026-12-08,SEA @ SJS,PUCK LINE,LEAN,SEA +1.5,+1.5,-1.7,%
 nhl,2026-12-13,BOS @ CAR,ML,LEAN,BOS ML,19%,-0.2,%
 nhl,2026-12-13,BOS @ CAR,PUCK LINE,LEAN,BOS +1.5,+1.5,-0.3,%
-cbb,2026-12-11,Denver @ UTSA,ML,VALUE,Denver ML,47%,-1.3,%
 cbb,2026-12-13,Pepperdine @ Sacramento State,ML,VALUE,Sacramento State ML,39%,-3.4,%
 cbb,2026-12-17,Middle Tennessee @ UAB,ML,VALUE,Middle Tennessee ML,34%,-1.8,%
 cbb,2026-12-19,Syracuse @ Providence,ML,VALUE,Syracuse ML,36%,-0.9,%
